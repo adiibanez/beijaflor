@@ -1,0 +1,5 @@
+# Beija Flor: la portada es para todo el mundo; la página de captura del pulso, no.
+User-agent: *
+Allow: /
+Disallow: /yo
+Disallow: /admin

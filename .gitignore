@@ -1,0 +1,25 @@
+/_build/
+/deps/
+/cover/
+/doc/
+erl_crash.dump
+*.ez
+*.db
+*.db-shm
+*.db-wal
+.DS_Store
+.claves.env
+
+# Muestras y respaldos de voz: se vuelven a generar
+/voz/muestras/
+/voz/respaldo-daniela/
+/voz/__pycache__/
+
+# Registro de conectar.command
+.conexion.log
+
+# Referencias y pruebas de imagen (pesan mucho y hay arte de otros): no van al repositorio
+/themes/
+# Restos
+/_antes/
+tap.sh.nuevo

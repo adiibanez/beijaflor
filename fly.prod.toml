@@ -1,0 +1,30 @@
+# Producción: https://beijaflor.app (app de Fly «beijaflor-prod»).
+# Aquí solo llega lo que ya funcionó en desarrollo (beijaflor.fly.dev). Ver .github/workflows/prod.yml.
+app = "beijaflor-prod"
+primary_region = "cdg"
+kill_signal = "SIGTERM"
+
+[build]
+
+[env]
+  PHX_HOST = "beijaflor.app"
+  PORT = "8080"
+  DATABASE_PATH = "/data/beijaflor.db"
+  # Minutos de retraso con que se publica el pulso. 0 = en directo.
+  RETRASO_MINUTOS = "0"
+
+# Su propia base de datos, aparte de la de desarrollo. La crea el workflow la primera vez.
+[mounts]
+  source = "beijaflor_prod_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

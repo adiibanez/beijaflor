@@ -1,0 +1,37 @@
+# Cada pull request tiene su propia app de prueba en Fly.
+# Duerme cuando nadie la visita y se borra al cerrar el pull request.
+name: Preview · app de prueba por pull request
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+env:
+  FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+  FLY_REGION: cdg
+  FLY_ORG: ${{ vars.FLY_ORG || 'personal' }}
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  preview:
+    name: App de prueba
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pr-${{ github.event.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Crear, actualizar o borrar la app de prueba
+        id: deploy
+        uses: superfly/fly-pr-review-apps@1.2.1
+        with:
+          name: beijaflor-pr-${{ github.event.number }}
+          config: fly.review.toml
+          secrets: SECRET_KEY_BASE=${{ secrets.PREVIEW_SECRET_KEY_BASE }} BEIJAFLOR_TOKEN=${{ secrets.PREVIEW_TOKEN }}
+      - name: Dejar la dirección en el pull request
+        if: github.event.action == 'opened' || github.event.action == 'reopened'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr comment ${{ github.event.number }} --repo ${{ github.repository }} --body "Preview lista: ${{ steps.deploy.outputs.url }}"

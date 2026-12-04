@@ -1,0 +1,374 @@
+// Los colibrís de la página.
+//
+// El tuyo acompaña al ratón (o a donde tocas). No lo persigue pegado: hace lo que hace un
+// colibrí de verdad con una flor. Llega de un tirón y frena en seco, se cierne casi quieto con
+// el cuerpo levantado, da saltitos de un lado a otro, se retira un poco volando hacia atrás y
+// vuelve, y de vez en cuando se escapa a mirar otra cosa y regresa.
+//
+// Los demás son las otras personas que están ahora mismo en la página: cada una con su color,
+// volando por donde tiene el ratón. No se sabe quién es nadie: solo viaja la posición.
+//
+// Cuando son muchos no caben todos delante. Los pocos que se han movido hace menos se ven
+// enteros; los demás pasan al fondo: más pequeños, translúcidos y quietos, y cuantos más son,
+// más tenues. Así se nota que hay gente sin que la bandada tape la página.
+//
+// Quien pide menos movimiento no ve ninguno, y tampoco manda el suyo.
+
+// Cuerpo, cabeza, ala, pecho y cola. El primero es el de siempre.
+const PALETA = [
+  ["#9A9FAB", "#0F52BA", "#C9BCE8", "#D9508A", "#6F7480"],
+  ["#2FA39B", "#0B6E4F", "#BFE8D9", "#F2C14E", "#1F6F69"],
+  ["#E4572E", "#A4161A", "#FFD6A5", "#F2C14E", "#9C3A1E"],
+  ["#F2C14E", "#D98A00", "#FFF1B8", "#E4572E", "#A9842E"],
+  ["#8E5BD9", "#4B2A99", "#E3D4FF", "#F2C14E", "#5E3C94"],
+  ["#E86AA6", "#B0225F", "#FFD3E6", "#2FA39B", "#9C4570"],
+  ["#4DA8E8", "#1B5E9E", "#D4ECFF", "#F28C38", "#2F6E9C"],
+  ["#8BC34A", "#4E7A1E", "#E2F5C4", "#D9508A", "#5B8030"],
+];
+const PARTES = ["cuerpo", "cabeza", "ala", "pecho", "cola"];
+const MAXIMO = 40; // más colibrís ajenos que estos no se pintan
+const DELANTE = 5; // los que se ven enteros; el resto va al fondo
+const ANCLAS = "[id^='panel-'], #quien-texto, #colibries, section[id]";
+
+const azar = (a, b) => a + Math.random() * (b - a);
+const limita = (v, a, b) => Math.max(a, Math.min(b, v));
+
+function pintar(el, color) {
+  const tonos = PALETA[((color % PALETA.length) + PALETA.length) % PALETA.length];
+  PARTES.forEach((p, i) => el.style.setProperty(`--c-${p}`, tonos[i]));
+}
+
+class Colibri {
+  constructor(el, propio) {
+    this.el = el;
+    this.propio = propio;
+    this.x = this.y = this.vx = this.vy = 0; // el centro del pájaro, en coordenadas de la página
+    this.fx = this.fy = 0; // la flor: el ratón de esa persona
+    this.px = this.py = 0; // el punto donde se cierne
+    this.pfx = this.pfy = 0; // la flor para la que eligió ese punto
+    this.lado = 1; // a qué lado de la flor se pone
+    this.mira = -1; // hacia dónde mira: 1 derecha, -1 izquierda
+    this.giro = 0;
+    this.inclina = -20;
+    this.viveza = 15;
+    this.reaccion = this.libre = this.gesto = this.vuelta = this.florT = 0;
+    this.atras = false;
+    this.fase = Math.random() * 10;
+    this.visto = false;
+    this.adios = false;
+    this.fondo = false; // al fondo: pequeño, tenue y sin gestos
+  }
+
+  // La flor se ha movido (o es la primera vez que se la ve).
+  flor(x, y, t) {
+    if (!this.visto) {
+      // Entra volando desde fuera, no aparece de golpe.
+      this.visto = true;
+      const desde = Math.random() < 0.5 ? -1 : 1;
+      this.x = x + desde * azar(160, 260);
+      this.y = y - azar(110, 190);
+      this.pfx = x + 999;
+      this.el.hidden = false;
+    }
+    if (x !== this.fx || y !== this.fy) this.florT = t;
+    this.fx = x;
+    this.fy = y;
+  }
+
+  irALaFlor(t) {
+    this.reaccion = 0;
+    this.vuelta = 0;
+    this.atras = false;
+    // Se queda del lado por el que llega; cerca del borde, del lado donde cabe.
+    if (Math.abs(this.x - this.fx) > 24) this.lado = this.x < this.fx ? -1 : 1;
+    const ancho = document.documentElement.clientWidth;
+    if (this.fx - window.scrollX > ancho - 90) this.lado = -1;
+    if (this.fx - window.scrollX < 90) this.lado = 1;
+    this.pfx = this.fx;
+    this.pfy = this.fy;
+    this.px = this.fx + this.lado * azar(38, 50);
+    this.py = Math.max(this.fy - azar(28, 42), window.scrollY + 24);
+    this.viveza = azar(13, 17);
+    this.libre = t + 170; // no cambia de idea a media arrancada
+    this.gesto = t + azar(1400, 3200);
+  }
+
+  // Lo que hace mientras la flor está quieta.
+  hacerGesto(t) {
+    const quieta = t - this.florT;
+    const r = Math.random();
+    this.gesto = t + azar(1300, 3400);
+    if (quieta > 4500 && r < 0.22) {
+      // Se escapa a mirar otra cosa, sobre todo hacia arriba, y vuelve.
+      const hacia = azar(-Math.PI * 0.95, -Math.PI * 0.05);
+      const lejos = azar(110, 240);
+      this.px = this.fx + Math.cos(hacia) * lejos;
+      this.py = Math.max(this.fy + Math.sin(hacia) * lejos * 0.7, window.scrollY + 24);
+      this.viveza = 14;
+      this.vuelta = t + azar(700, 1400);
+      this.gesto = this.vuelta + azar(1500, 3000);
+    } else if (r < 0.5) {
+      // Un saltito sin cambiar de lado.
+      this.px = this.fx + this.lado * azar(34, 58);
+      this.py = Math.max(this.fy - azar(18, 50), window.scrollY + 24);
+      this.viveza = 20;
+    } else if (r < 0.75) {
+      // Pasa al otro lado de la flor.
+      this.lado = -this.lado;
+      this.px = this.fx + this.lado * azar(38, 50);
+      this.py = Math.max(this.fy - azar(26, 44), window.scrollY + 24);
+      this.viveza = 16;
+    } else {
+      // Se retira volando hacia atrás, sin dejar de mirar la flor, y vuelve.
+      this.px = this.fx + this.lado * azar(78, 104);
+      this.py = this.py + azar(-14, 6);
+      this.atras = true;
+      this.viveza = 12;
+      this.vuelta = t + azar(450, 900);
+      this.gesto = this.vuelta + azar(1300, 3000);
+    }
+  }
+
+  // Se va: sale disparado hacia arriba y desaparece.
+  despedir() {
+    this.adios = true;
+    this.px = this.x + azar(-220, 220);
+    this.py = this.y - 520;
+    this.viveza = 9;
+    this.el.style.opacity = "0";
+    setTimeout(() => this.el.remove(), 650);
+  }
+
+  paso(t, dt) {
+    if (!this.visto) return;
+    if (!this.adios) {
+      if (Math.hypot(this.fx - this.pfx, this.fy - this.pfy) > 30) {
+        // Tarda un instante en darse cuenta, y entonces va de un tirón.
+        if (!this.reaccion) this.reaccion = t + azar(50, 140);
+        if (t >= this.reaccion && t >= this.libre) this.irALaFlor(t);
+      } else if (this.vuelta) {
+        if (t >= this.vuelta) this.irALaFlor(t);
+      } else if (t >= this.gesto && !this.fondo) {
+        this.hacerGesto(t);
+      }
+    }
+
+    // Un muelle con poco freno: arranca fuerte, se pasa un pelo y se asienta.
+    const w = this.viveza, freno = 0.78;
+    this.vx += (w * w * (this.px - this.x) - 2 * freno * w * this.vx) * dt;
+    this.vy += (w * w * (this.py - this.y) - 2 * freno * w * this.vy) * dt;
+    const v = Math.hypot(this.vx, this.vy);
+    this.v = v;
+    if (v > 2800) { this.vx *= 2800 / v; this.vy *= 2800 / v; }
+    this.x += this.vx * dt;
+    this.y += this.vy * dt;
+
+    // Volando mira hacia donde va; cernido, mira a la flor.
+    let quiere = this.mira;
+    if (v > 220 && !this.atras && Math.abs(this.vx) > 90) quiere = Math.sign(this.vx);
+    else if (v < 120 && !this.adios) quiere = Math.sign(this.fx - this.x) || this.mira;
+    if (quiere !== this.mira && t - this.giro > 110) { this.mira = quiere; this.giro = t; }
+
+    // Cernido va con el cuerpo levantado; a toda velocidad se tumba hacia delante.
+    const rapidez = limita(v / 900, 0, 1);
+    const meta = this.atras ? -30 : -22 + 34 * rapidez + limita(this.vy * 0.012, -12, 12);
+    this.inclina += (meta - this.inclina) * Math.min(1, dt * 12);
+
+    // Quieto del todo no se queda nunca: tiembla un poco y deriva.
+    const s = t / 1000 + this.fase, calma = 1 - rapidez;
+    let sx = this.x + (Math.sin(s * 5.2) * 1.6 + Math.sin(s * 1.3) * 2.4) * calma - window.scrollX;
+    let sy = this.y + (Math.sin(s * 10.4) * 1.1 + Math.cos(s * 1.7) * 2.6) * calma - window.scrollY;
+    let escala = this.fondo ? 0.58 : 1;
+    if (!this.propio && !this.adios) {
+      // Quien está más arriba o más abajo de lo que ves se asoma por el borde.
+      const alto = window.innerHeight;
+      const fuera = sy < 14 || sy > alto - 14;
+      if (fuera) { sy = limita(sy, 14, alto - 14); escala *= 0.72; }
+      this.el.classList.toggle("asoma", fuera);
+    }
+    this.el.classList.toggle("al-reves", this.mira < 0);
+    this.el.classList.toggle("veloz", v > 450);
+    this.el.style.transform =
+      `translate(${(sx - 34).toFixed(1)}px, ${(sy - 20).toFixed(1)}px) ` +
+      `rotate(${(this.inclina * this.mira).toFixed(1)}deg) scale(${escala})`;
+  }
+}
+
+// ---------- la bandada ----------
+const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let mio = null; // el colibrí de quien mira
+let raton = null; // dónde está su ratón, en la ventana
+const otros = new Map(); // id -> { ave, sitio }
+let red = null; // el gancho de LiveView, cuando hay conexión
+let volando = false, antes = 0, repaso = 0, enviado = 0, pendiente = null;
+
+// Quién va delante y quién al fondo. Delante, los que se han movido hace menos; si alguien del
+// fondo se mueve, pasa delante y el más quieto le deja el sitio.
+function repartir() {
+  const n = otros.size;
+  const sobran = n - DELANTE;
+  const orden = [...otros.values()].sort((a, b) => b.movido - a.movido);
+  orden.forEach((o, i) => {
+    const fondo = sobran > 0 && i >= DELANTE;
+    if (o.ave.fondo !== fondo) {
+      o.ave.fondo = fondo;
+      o.ave.el.classList.toggle("fondo", fondo);
+    }
+  });
+  // Cuantos más hay al fondo, más tenue cada uno: de 0,42 con uno solo a 0,14 con muchos.
+  const tenue = sobran > 0 ? limita(0.42 - 0.012 * (sobran - 1), 0.14, 0.42) : 0.42;
+  document.documentElement.style.setProperty("--pajaro-tenue", tenue.toFixed(2));
+}
+
+function bucle(t) {
+  if (document.visibilityState !== "visible") { volando = false; return; }
+  // Mientras todos están cernidos, basta con moverlos unas doce veces por segundo: el temblor es
+  // de un par de píxeles y no se nota. En cuanto alguno vuela, se vuelve a cada fotograma.
+  let vuela = Boolean(mio && mio.v > 25);
+  otros.forEach((o) => { if (o.ave.v > 25) vuela = true; });
+  if (!vuela && t - antes < 80) { requestAnimationFrame(bucle); return; }
+  const dt = Math.min(0.032, (t - antes) / 1000 || 0.016);
+  antes = t;
+  // La página cambia de forma (se abre un panel, llega una imagen): cada poco se vuelve a
+  // mirar dónde cae ahora el sitio de cada uno.
+  if (t - repaso > 600) {
+    repaso = t;
+    repartir();
+    otros.forEach((o) => { const p = desanclar(o.sitio); o.ave.flor(p.x, p.y, t); });
+  }
+  if (mio) mio.paso(t, dt);
+  otros.forEach((o) => o.ave.paso(t, dt));
+  requestAnimationFrame(bucle);
+}
+function arrancar() {
+  if (volando || document.visibilityState !== "visible") return;
+  volando = true;
+  antes = performance.now();
+  requestAnimationFrame(bucle);
+}
+
+// Las pantallas y los idiomas no miden igual: la posición viaja como «tal sitio dentro de tal
+// parte de la página», y cada cual la coloca en la suya.
+function anclar(cx, cy) {
+  const raiz = document.documentElement;
+  const sitio = {
+    px: limita((cx + window.scrollX) / raiz.scrollWidth, 0, 1),
+    py: limita((cy + window.scrollY) / raiz.scrollHeight, 0, 1),
+    rtl: raiz.dir === "rtl",
+  };
+  const debajo = document.elementFromPoint(cx, cy);
+  const parte = debajo && debajo.closest(ANCLAS);
+  if (parte && parte.id) {
+    const r = parte.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0) {
+      sitio.a = parte.id;
+      sitio.fx = limita((cx - r.left) / r.width, 0, 1);
+      sitio.fy = limita((cy - r.top) / r.height, 0, 1);
+    }
+  }
+  return sitio;
+}
+function desanclar(sitio) {
+  const raiz = document.documentElement;
+  const espejo = Boolean(sitio.rtl) !== (raiz.dir === "rtl");
+  const de = (f) => (espejo ? 1 - f : f);
+  const parte = sitio.a && document.getElementById(sitio.a);
+  const r = parte && parte.getBoundingClientRect();
+  if (r && r.width > 0 && r.height > 0) {
+    return { x: r.left + de(sitio.fx) * r.width + window.scrollX, y: r.top + sitio.fy * r.height + window.scrollY };
+  }
+  return { x: de(sitio.px) * raiz.scrollWidth, y: sitio.py * raiz.scrollHeight };
+}
+
+// Se cuenta dónde está el ratón unas ocho veces por segundo como mucho.
+function avisar(ya) {
+  if (!red || !raton || quieto) return;
+  const t = performance.now();
+  const falta = ya ? 0 : 125 - (t - enviado);
+  if (falta > 0) {
+    if (!pendiente) pendiente = setTimeout(() => { pendiente = null; avisar(true); }, falta);
+    return;
+  }
+  enviado = t;
+  red.pushEvent("vuelo", anclar(raton.x, raton.y));
+}
+
+function seguir() {
+  if (!mio || !raton) return;
+  mio.flor(raton.x + window.scrollX, raton.y + window.scrollY, performance.now());
+  arrancar();
+  avisar(false);
+}
+
+let puesto = false;
+function iniciar(el) {
+  if (quieto || !el) return;
+  if (!mio || mio.el !== el) mio = new Colibri(el, true);
+  if (puesto) return;
+  puesto = true;
+  const hacia = (e) => { raton = { x: e.clientX, y: e.clientY }; seguir(); };
+  window.addEventListener("pointermove", hacia, { passive: true });
+  window.addEventListener("pointerdown", hacia, { passive: true });
+  // Al deslizar la página, el ratón queda sobre otra cosa: el colibrí va detrás.
+  window.addEventListener("scroll", seguir, { passive: true });
+  document.addEventListener("visibilitychange", arrancar);
+}
+
+function llega({ id, c, ...sitio }) {
+  if (quieto || !mio) return;
+  let o = otros.get(id);
+  if (!o) {
+    if (otros.size >= MAXIMO) return;
+    const el = mio.el.cloneNode(true);
+    el.removeAttribute("id");
+    el.removeAttribute("phx-hook");
+    el.removeAttribute("phx-update");
+    el.classList.add("pajaro-ajeno");
+    el.hidden = true;
+    pintar(el, c);
+    document.body.appendChild(el);
+    o = { ave: new Colibri(el, false), sitio, movido: 0 };
+    otros.set(id, o);
+    // Con la página ya llena, el que llega entra directamente por el fondo.
+    if (otros.size > DELANTE) { o.ave.fondo = true; el.classList.add("fondo"); }
+  }
+  if (sitio.px !== o.sitio.px || sitio.py !== o.sitio.py || !o.movido) o.movido = performance.now();
+  o.sitio = sitio;
+  const p = desanclar(sitio);
+  o.ave.flor(p.x, p.y, performance.now());
+  arrancar();
+}
+
+function sale(id) {
+  const o = otros.get(id);
+  if (!o) return;
+  otros.delete(id);
+  o.ave.despedir();
+  // Sigue en el bucle hasta que se pierde de vista.
+  const hasta = performance.now() + 650;
+  const irse = (t) => { o.ave.paso(t, 0.016); if (t < hasta) requestAnimationFrame(irse); };
+  requestAnimationFrame(irse);
+}
+
+iniciar(document.getElementById("companero"));
+
+// El gancho de LiveView: por aquí se cuenta dónde vuela el propio y llegan los demás.
+export const Bandada = {
+  mounted() {
+    iniciar(this.el);
+    red = this;
+    this.handleEvent("colibri-yo", ({ c }) => pintar(this.el, c));
+    this.handleEvent("colibri", llega);
+    this.handleEvent("colibri-fuera", ({ id }) => sale(id));
+    // Ha entrado alguien: se le dice dónde está uno, para que lo vea sin esperar a que se mueva.
+    this.handleEvent("colibri-nuevo", () => avisar(true));
+  },
+  reconnected() {
+    [...otros.keys()].forEach(sale);
+    avisar(true);
+  },
+  destroyed() {
+    if (red === this) red = null;
+    [...otros.keys()].forEach(sale);
+  },
+};

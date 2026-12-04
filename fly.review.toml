@@ -1,0 +1,23 @@
+# Apps de prueba de los pull requests (beijaflor-pr-<número>.fly.dev).
+# Sin volumen: la base de datos es desechable y se crea al arrancar.
+# PHX_HOST no se fija: sale del nombre de la app (ver config/runtime.exs).
+primary_region = "cdg"
+kill_signal = "SIGTERM"
+
+[build]
+
+[env]
+  PORT = "8080"
+  DATABASE_PATH = "/tmp/beijaflor.db"
+  RETRASO_MINUTOS = "0"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

@@ -1,0 +1,1584 @@
+<div
+  class="papel"
+  style="color: var(--tinta); font-family: 'Nunito', 'Trebuchet MS', system-ui, sans-serif; font-size: 18px; line-height: 1.55"
+>
+  <header style="max-width: 1120px; margin: 0 auto; padding: 22px 24px 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <svg
+        aria-hidden="true"
+        width="40"
+        height="40"
+        viewBox="0 0 40 40"
+        fill="none"
+        stroke="#2A2440"
+        stroke-width="1.4"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+      >
+        <circle cx="20" cy="20" r="18" fill="#F2C14E"></circle>
+        <path d="M10 24 C14 17 22 16 26 19 C28 21 27 25 23 27 C18 29 13 28 10 24 Z" fill="#2FA39B">
+        </path>
+        <path d="M26 19 L36 15 L27 22 Z" fill="#2A2440"></path>
+        <path d="M18 19 C15 12 11 9 7 8 C9 13 12 17 17 21 Z" fill="#C9BCE8"></path>
+      </svg>
+      <span style="font-family: 'Balsamiq Sans', 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.01em">Beija Flor</span>
+    </div>
+    <nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; font-weight: 700; font-size: 16px">
+      <a class="menu-seccion" href="#cuidamos" style="text-decoration: none; padding: 12px 0">
+        {@t["navCare"]}
+      </a>
+      <a class="menu-seccion" href="#como" style="text-decoration: none; padding: 12px 0">
+        {@t["navHow"]}
+      </a>
+      <a class="menu-seccion" href="#sin-miedo" style="text-decoration: none; padding: 12px 0">
+        {@t["navFear"]}
+      </a>
+      <%!-- El idioma: un botón pequeño en la cabecera (globo, idioma de ahora y cuántos hay). Solo al
+           tocarlo sale el árbol de lenguas: en el móvil sube desde abajo; en pantalla grande cae
+           debajo del botón. Arriba van los que pide el navegador; el buscador encuentra por nombre. --%>
+      <details id="lenguas" class="lenguas" phx-update="ignore">
+        <summary class="idioma lenguas-boton" aria-label="Idioma · Language">
+          <svg
+            aria-hidden="true"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <circle cx="12" cy="12" r="9.5" />
+            <path d="M2.5 12h19M12 2.5c3 3 3 16 0 19M12 2.5c-3 3-3 16 0 19" />
+          </svg>
+          <span class="lenguas-nombre" lang={@lang}>{Map.new(@idiomas)[@lang]}</span>
+          <span class="lenguas-codigo" aria-hidden="true">{String.upcase(@lang)}</span>
+          <span class="lenguas-cuenta" title="Idiomas · Languages">{length(@idiomas)}</span>
+        </summary>
+        <div class="lenguas-panel">
+          <button type="button" class="lenguas-cerrar" aria-label={@t["fCerrar"]}>
+            <span aria-hidden="true">✕</span>
+          </button>
+          <p :if={(assigns[:sugeridos] || []) != []} class="lenguas-tuyas">
+            <span aria-hidden="true">★</span>
+            <a
+              :for={codigo <- assigns[:sugeridos] || []}
+              class="idioma"
+              lang={codigo}
+              href={"/?lang=" <> codigo}
+            >{Map.new(@idiomas)[codigo]}</a>
+          </p>
+          <input
+            id="lenguas-busca"
+            type="search"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Buscar idioma · Search language"
+            placeholder="Deutsch · 中文 · العربية · አማርኛ …"
+          />
+          <div class="lenguas-arbol">
+            <section
+              :for={{familia, ramas} <- Beijaflor.I18n.arbol(@lang)}
+              class={["lenguas-familia", match?([{_, [_]}], ramas) && "lenguas-chica"]}
+            >
+              <h3 lang={if @lang in ~w(es de), do: @lang, else: "en"}>{familia}</h3>
+              <div :for={{rama, lenguas} <- ramas} class="lenguas-rama">
+                <span :if={rama} class="lenguas-rama-nombre">{rama}</span>
+                <a
+                  :for={{codigo, nombre} <- lenguas}
+                  class="idioma"
+                  lang={codigo}
+                  href={"/?lang=" <> codigo}
+                  data-busca={Beijaflor.I18n.busca(codigo)}
+                  aria-current={if codigo == @lang, do: "true"}
+                >{nombre}</a>
+              </div>
+            </section>
+          </div>
+          <form class="buzon lenguas-falta" data-gracias={@t["dGracias"]}>
+            <input type="hidden" name="tipo" value="idioma" />
+            <input type="hidden" name="lang" value={@lang} />
+            <input type="text" name="web" tabindex="-1" autocomplete="off" class="buzon-trampa" />
+            <label for="lenguas-falta-texto">{@t["lFalta"]}</label>
+            <input id="lenguas-falta-texto" type="text" name="texto" maxlength="120" required />
+            <button type="submit" class="idioma">{@t["dEnviar"]}</button>
+            <p class="buzon-estado" role="status"></p>
+          </form>
+        </div>
+      </details>
+      <a
+        href="#hablar"
+        style="text-decoration: none; background: var(--tinta); color: var(--papel); padding: 12px 20px; border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px"
+      >{@t["navTalk"]}</a>
+    </nav>
+  </header>
+
+  <nav
+    :if={length(@temas) > 1}
+    class="idiomas"
+    aria-label={@t["tema"]}
+    style="max-width: 800px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px"
+  >
+    <div :if={length(@temas) > 1} class="temas" role="group" aria-label={@t["tema"]}>
+      <span class="temas-nombre" aria-hidden="true">{@t["tema"]}:</span>
+      <a
+        :for={tema <- @temas}
+        class="idioma"
+        href={"/?tema=" <> tema.id}
+        aria-current={if tema.id == @tema, do: "true"}
+      >{tema.nombre}</a>
+    </div>
+    <form
+      :if={length(@temas) > 1}
+      id="idioma-movil"
+      class="idioma-movil"
+      method="get"
+      action="/"
+      phx-update="ignore"
+    >
+      <span class="temas-movil">
+        <label for="tema-elegir">{@t["tema"]}</label>
+        <select id="tema-elegir" name="tema">
+          <option :for={tema <- @temas} value={tema.id} selected={tema.id == @tema}>
+            {tema.nombre}
+          </option>
+        </select>
+      </span>
+      <noscript><button type="submit" class="idioma">OK</button></noscript>
+    </form>
+  </nav>
+
+  <main>
+    <section style="max-width: 1120px; margin: 0 auto; padding: 36px 24px 72px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+      <div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+        <p class="cartela" style="margin: 0">
+          {@t["eyebrow"]}
+        </p>
+        <h1 style="margin: 0; font-family: 'Balsamiq Sans', 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-weight: 800; font-size: clamp(44px, 7vw, 84px); line-height: 0.98; letter-spacing: -0.01em; text-wrap: balance">
+          {@t["h1"]}
+        </h1>
+        <p style="margin: 0; font-size: 21px; max-width: 30em; color: var(--tinta); text-wrap: pretty">
+          {@t["sub"]}
+        </p>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; padding-top: 6px">
+          <a
+            href="#hablar"
+            style="text-decoration: none; background: var(--tinta); color: var(--papel); font-weight: 700; font-size: 19px; padding: 16px 28px; border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; box-shadow: 4px 4px 0 var(--acento)"
+          >{@t["cta"]}</a>
+          <.voz :if={@lang == "es"} clip="saludo" etiqueta="Escúchame" grande />
+          <a href="#como" style="font-weight: 700; padding: 12px 0">{@t["how"]}</a>
+        </div>
+      </div>
+
+      <div
+        id="colibries"
+        phx-update="ignore"
+        class="carrusel"
+        role="group"
+        aria-roledescription="carousel"
+        aria-label={@t["cLabel"]}
+        style="flex: 1 1 380px; min-width: 0"
+      >
+        <div class="carrusel-pista" tabindex="0">
+          <figure class="carrusel-hoja">
+            <img :if={@portada} class="tema-imagen" src={@portada} alt={@t["alt"]} />
+            <svg
+              :if={!@portada}
+              role="img"
+              viewBox="0 0 560 520"
+              style="display: block; width: 100%; height: auto"
+              aria-label={@t["alt"]}
+            >
+              <defs>
+                <clipPath id="vineta">
+                  <rect x="6" y="6" width="548" height="508" rx="26"></rect>
+                </clipPath>
+                <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#6FBFCB"></stop>
+                  <stop offset="0.45" stop-color="#C9EAE3"></stop>
+                  <stop offset="0.72" stop-color="#FBE6C4"></stop>
+                  <stop offset="0.8" stop-color="#F8C9A6"></stop>
+                </linearGradient>
+                <linearGradient id="arena" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#F8E2B4"></stop>
+                  <stop offset="1" stop-color="#EBB77C"></stop>
+                </linearGradient>
+                <pattern id="puntos" width="9" height="9" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="0.7" fill="#2A2440" stroke="none"></circle>
+                  <circle cx="6.5" cy="6" r="0.5" fill="#2A2440" stroke="none"></circle>
+                </pattern>
+              </defs>
+              <g
+                clip-path="url(#vineta)"
+                stroke="#2A2440"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <rect x="0" y="0" width="560" height="520" fill="url(#cielo)" stroke="none">
+                </rect>
+                <path
+                  d="M20 30 h150 M60 40 h220 M300 28 h200 M380 52 h160 M30 62 h90 M200 70 h130 M430 78 h110 M90 92 h60 M330 100 h80"
+                  fill="none"
+                  stroke-width="0.7"
+                  opacity="0.55"
+                >
+                </path>
+                <circle
+                  cx="120"
+                  cy="300"
+                  r="104"
+                  fill="none"
+                  stroke-width="0.8"
+                  stroke-dasharray="2 7"
+                >
+                </circle>
+                <circle cx="120" cy="300" r="88" fill="#FFF2BE" stroke-width="1.2"></circle>
+                <path
+                  d="M488 96 l7 5 l7 -5 M510 118 l6 4 l6 -4 M468 126 l5 4 l5 -4"
+                  fill="none"
+                  stroke-width="1"
+                >
+                </path>
+
+                <path
+                  d="M0 400 L0 352 L38 350 L46 330 L118 328 L126 352 L170 354 L178 400 Z"
+                  fill="#CDBFEA"
+                  stroke-width="1.1"
+                >
+                </path>
+                <path
+                  d="M12 358 v34 M26 356 v38 M58 336 v58 M74 334 v60 M92 334 v60 M108 334 v58 M140 358 v36 M158 360 v34"
+                  fill="none"
+                  stroke-width="0.6"
+                >
+                </path>
+                <path d="M470 400 L478 342 L560 338 L560 400 Z" fill="#CDBFEA" stroke-width="1.1">
+                </path>
+                <path
+                  d="M492 348 v46 M510 346 v48 M528 346 v48 M546 344 v50"
+                  fill="none"
+                  stroke-width="0.6"
+                >
+                </path>
+
+                <path
+                  d="M0 420 L0 190 C6 176 14 150 26 146 C36 150 38 176 44 190 L48 250 C56 244 62 232 70 232 C80 236 80 262 84 280 L92 420 Z"
+                  fill="#EC8E62"
+                >
+                </path>
+                <path
+                  d="M26 146 C36 150 38 176 44 190 L48 250 C56 244 62 232 70 232 C80 236 80 262 84 280 L92 420 L60 420 L56 300 L40 290 L34 200 Z"
+                  fill="#A85F8E"
+                  stroke="none"
+                  opacity="0.75"
+                >
+                </path>
+                <path
+                  d="M8 210 c4 10 2 22 6 32 M14 270 c5 12 1 26 6 40 M6 330 c6 10 4 24 8 36 M24 180 c2 8 0 16 3 24 M22 350 c4 8 2 18 5 28 M64 260 c3 12 1 24 4 38 M72 320 c3 10 1 22 4 34 M46 310 c3 14 1 30 4 46"
+                  fill="none"
+                  stroke-width="0.8"
+                >
+                </path>
+
+                <path
+                  d="M0 404 C120 392 240 410 360 400 C440 394 510 404 560 398 L560 520 L0 520 Z"
+                  fill="url(#arena)"
+                >
+                </path>
+                <path
+                  d="M318 418 L326 350 C330 332 338 318 346 316 C354 320 356 338 360 350 L364 372 C370 362 378 352 386 352 C394 356 396 372 400 384 L408 418 Z"
+                  fill="#EFA070"
+                >
+                </path>
+                <path
+                  d="M346 316 C354 320 356 338 360 350 L364 372 C370 362 378 352 386 352 C394 356 396 372 400 384 L408 418 L384 418 L380 384 L362 392 L350 350 Z"
+                  fill="#A85F8E"
+                  stroke="none"
+                  opacity="0.75"
+                >
+                </path>
+                <path
+                  d="M332 360 c3 10 1 20 4 30 M340 336 c2 8 0 16 3 24 M372 372 c2 10 0 18 3 28 M392 380 c2 8 1 16 3 24"
+                  fill="none"
+                  stroke-width="0.8"
+                >
+                </path>
+                <path
+                  d="M318 418 L408 418 L500 520 L372 520 Z"
+                  fill="#7E5FB0"
+                  stroke="none"
+                  opacity="0.22"
+                >
+                </path>
+                <path
+                  d="M0 420 L92 420 L210 520 L0 520 Z"
+                  fill="#7E5FB0"
+                  stroke="none"
+                  opacity="0.22"
+                >
+                </path>
+                <rect
+                  x="0"
+                  y="430"
+                  width="560"
+                  height="90"
+                  fill="url(#puntos)"
+                  stroke="none"
+                  opacity="0.35"
+                >
+                </rect>
+                <path
+                  d="M0 452 C110 438 230 470 350 450 C440 436 510 456 560 446 M0 492 C140 476 260 506 400 484 C470 474 520 486 560 480"
+                  fill="none"
+                  stroke-width="0.9"
+                >
+                </path>
+                <path
+                  d="M140 428 h46 M214 436 h30 M270 424 h22 M118 476 h58 M300 500 h44 M196 462 h20 M520 430 h26"
+                  fill="none"
+                  stroke-width="0.7"
+                >
+                </path>
+                <ellipse cx="176" cy="446" rx="9" ry="4" fill="#D98A66" stroke-width="1">
+                </ellipse>
+                <ellipse cx="292" cy="470" rx="6" ry="3" fill="#D98A66" stroke-width="1">
+                </ellipse>
+                <ellipse cx="528" cy="490" rx="11" ry="5" fill="#D98A66" stroke-width="1">
+                </ellipse>
+                <path
+                  d="M186 448 l22 6 M299 472 l16 5 M540 493 l14 5"
+                  fill="none"
+                  stroke-width="0.7"
+                >
+                </path>
+
+                <g class="flotante">
+                  <path
+                    d="M292 84 C296 72 316 68 326 78 C332 86 322 98 310 104 C300 100 290 94 292 84 Z"
+                    fill="#EFA070"
+                  >
+                  </path>
+                  <path d="M296 90 C304 96 316 94 324 86" fill="none" stroke-width="0.8"></path>
+                  <path d="M302 110 v6 M310 112 v9 M318 108 v5" fill="none" stroke-width="0.8">
+                  </path>
+                </g>
+                <g class="flotante flotante-2">
+                  <path
+                    d="M510 258 C514 250 528 250 532 258 C534 266 524 272 518 272 C512 270 508 264 510 258 Z"
+                    fill="#CDBFEA"
+                  >
+                  </path>
+                  <path d="M516 278 v5 M523 278 v7" fill="none" stroke-width="0.8"></path>
+                </g>
+                <path
+                  d="M229 432 L245 432 L284 447 L264 447 Z"
+                  fill="#7E5FB0"
+                  stroke="none"
+                  opacity="0.3"
+                >
+                </path>
+                <path d="M249 396 v36" fill="none" stroke-width="1.2"></path>
+                <path
+                  d="M231 406 C228 416 228 424 229 432 L245 432 C246 424 246 416 243 406 Z"
+                  fill="#2FA39B"
+                  stroke-width="1.1"
+                >
+                </path>
+                <circle cx="237" cy="402" r="4" fill="#F4D9A8" stroke-width="1"></circle>
+                <path d="M230 400 L237 384 L244 400 Z" fill="#C2413A" stroke-width="1.1"></path>
+                <path d="M18 520 C14 490 20 468 33 468 C46 468 50 492 46 520 Z" fill="#2FA39B">
+                </path>
+                <path
+                  d="M26 520 C24 498 26 480 31 472 M40 520 C42 498 40 480 36 472"
+                  fill="none"
+                  stroke-width="0.8"
+                >
+                </path>
+                <circle cx="33" cy="462" r="6" fill="#F0806B"></circle>
+                <path d="M52 520 C52 504 56 494 63 494 C70 494 73 506 72 520 Z" fill="#2FA39B">
+                </path>
+                <circle cx="63" cy="489" r="4.5" fill="#F2C14E"></circle>
+                <text
+                  class="zumbido"
+                  x="150"
+                  y="122"
+                  transform="rotate(-20 150 122)"
+                  font-family="'Balsamiq Sans', sans-serif"
+                  font-style="italic"
+                  font-weight="700"
+                  font-size="22"
+                  fill="#2A2440"
+                  stroke="none"
+                  aria-hidden="true"
+                >
+                  bzzz
+                </text>
+
+                <path
+                  d="M458 476 C474 400 432 322 444 244"
+                  fill="none"
+                  stroke="#2A2440"
+                  stroke-width="5"
+                >
+                </path>
+                <path
+                  d="M458 476 C474 400 432 322 444 244"
+                  fill="none"
+                  stroke="#2FA39B"
+                  stroke-width="3"
+                >
+                </path>
+                <path
+                  d="M462 392 C492 372 520 378 534 398 C508 408 482 406 462 392 Z"
+                  fill="#2FA39B"
+                >
+                </path>
+                <path
+                  d="M444 330 C418 306 390 310 376 330 C402 342 426 342 444 330 Z"
+                  fill="#2FA39B"
+                >
+                </path>
+                <ellipse cx="444" cy="170" rx="20" ry="36" fill="#F0806B"></ellipse>
+                <ellipse
+                  cx="444"
+                  cy="170"
+                  rx="20"
+                  ry="36"
+                  fill="#F0806B"
+                  transform="rotate(72 444 208)"
+                >
+                </ellipse>
+                <ellipse
+                  cx="444"
+                  cy="170"
+                  rx="20"
+                  ry="36"
+                  fill="#F0806B"
+                  transform="rotate(144 444 208)"
+                >
+                </ellipse>
+                <ellipse
+                  cx="444"
+                  cy="170"
+                  rx="20"
+                  ry="36"
+                  fill="#F0806B"
+                  transform="rotate(216 444 208)"
+                >
+                </ellipse>
+                <ellipse
+                  cx="444"
+                  cy="170"
+                  rx="20"
+                  ry="36"
+                  fill="#F0806B"
+                  transform="rotate(288 444 208)"
+                >
+                </ellipse>
+                <circle cx="444" cy="208" r="15" fill="#F2C14E"></circle>
+
+                <g class="colibri">
+                  <%!-- Las alas baten tan deprisa que no se ven: un borrón en abanico y, dentro, el ala triangular. --%>
+                  <path
+                    class="ala-abanico"
+                    d="M296 240 L194 130 Q150 220 198 306 Z"
+                    fill="#C9BCE8"
+                    stroke="none"
+                    opacity="0.2"
+                  >
+                  </path>
+                  <g class="ala ala-atras">
+                    <path
+                      d="M306 232 L256 110 Q254 190 282 246 Z"
+                      fill="#E4DCF6"
+                      stroke="none"
+                      opacity="0.4"
+                    >
+                    </path>
+                    <path
+                      d="M306 232 L256 110 Q254 190 282 246 Z"
+                      fill="#E4DCF6"
+                      stroke="none"
+                      opacity="0.4"
+                      transform="rotate(-6 298 242)"
+                    >
+                    </path>
+                    <path
+                      d="M306 232 L256 110 Q254 190 282 246 Z"
+                      fill="#E4DCF6"
+                      stroke="none"
+                      opacity="0.4"
+                      transform="rotate(6 298 242)"
+                    >
+                    </path>
+                  </g>
+                  <path d="M246 262 L196 304 L218 274 L188 278 L240 250 Z" fill="#1F7F7A"></path>
+                  <path
+                    d="M244 252 C262 224 312 220 334 240 C346 252 340 270 322 280 C298 292 266 286 244 252 Z"
+                    fill="#2FA39B"
+                  >
+                  </path>
+                  <path d="M262 268 C280 282 306 282 324 270" fill="none" stroke-width="1.5">
+                  </path>
+                  <g class="ala">
+                    <path
+                      d="M300 232 L192 136 Q214 222 260 258 Z"
+                      fill="#C9BCE8"
+                      stroke="none"
+                      opacity="0.4"
+                    >
+                    </path>
+                    <path
+                      d="M300 232 L192 136 Q214 222 260 258 Z"
+                      fill="#C9BCE8"
+                      stroke="none"
+                      opacity="0.4"
+                      transform="rotate(-7 291 246)"
+                    >
+                    </path>
+                    <path
+                      d="M300 232 L192 136 Q214 222 260 258 Z"
+                      fill="#C9BCE8"
+                      stroke="none"
+                      opacity="0.4"
+                      transform="rotate(7 291 246)"
+                    >
+                    </path>
+                  </g>
+                  <circle cx="340" cy="232" r="20" fill="#2FA39B"></circle>
+                  <path
+                    d="M326 246 C334 254 346 252 354 244 C348 260 332 264 324 254 Z"
+                    fill="#F0806B"
+                  >
+                  </path>
+                  <path d="M357 227 L424 212 L358 237 Z" fill="#2A2440"></path>
+                  <circle cx="345" cy="227" r="3.5" fill="#2A2440"></circle>
+                  <path
+                    class="zumbido"
+                    d="M178 132 C168 144 164 158 166 172 M228 104 C222 112 220 122 220 132"
+                    fill="none"
+                    stroke-width="1.5"
+                  >
+                  </path>
+                </g>
+
+                <path d="M86 474 C88 456 84 446 88 432" fill="none" stroke-width="2"></path>
+                <circle cx="88" cy="426" r="9" fill="#F0806B"></circle>
+                <path d="M250 500 C252 486 248 478 252 468" fill="none" stroke-width="2"></path>
+                <circle cx="252" cy="462" r="7" fill="#F2C14E"></circle>
+              </g>
+              <rect
+                x="6"
+                y="6"
+                width="548"
+                height="508"
+                rx="26"
+                fill="none"
+                stroke="#2A2440"
+                stroke-width="1.8"
+              >
+              </rect>
+            </svg>
+            <figcaption><strong>{@t["c1"]}</strong> {@t["c1t"]}</figcaption>
+          </figure>
+          <.colibri_video n={2} video="fDyNekEz56A" t={@t} />
+          <.colibri_video n={5} video="EZKPL_zJmJs" t={@t} />
+          <.colibri_video n={3} video="QTceLKXwHLY" t={@t} />
+          <.colibri_video n={4} video="1Z_e23_Gn7g" t={@t} />
+        </div>
+        <div class="carrusel-mando">
+          <button type="button" class="carrusel-flecha" data-paso="-1" aria-label={@t["cAntes"]}>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path
+                d="M15 4 L7 12 L15 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+              </path>
+            </svg>
+          </button>
+          <button
+            :for={{n, hoja} <- Enum.with_index([1, 2, 5, 3, 4])}
+            type="button"
+            class="carrusel-punto"
+            data-hoja={hoja}
+            aria-current={hoja == 0 && "true"}
+          >
+            {@t["c#{n}"]}
+          </button>
+          <button type="button" class="carrusel-flecha" data-paso="1" aria-label={@t["cDespues"]}>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path
+                d="M9 4 L17 12 L9 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+              </path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="hablar"
+      style="max-width: 880px; margin: 0 auto; padding: 88px 24px 72px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center"
+    >
+      <.voz clip="hablemos" etiqueta="Escuchar" lang={@lang} t={@t} leer="#hablar" />
+      <h2 style="margin: 0; font-family: 'Balsamiq Sans', 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-weight: 800; font-size: clamp(34px, 5vw, 58px); line-height: 1.02; letter-spacing: 0; text-wrap: balance">
+        {@t["talkH"]}
+      </h2>
+      <p style="margin: 0; font-size: 22px; color: var(--tinta); text-wrap: pretty">
+        {@t["talkP"]}
+      </p>
+      <div
+        class="bocadillo"
+        style="display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 32px; max-width: 620px"
+      >
+        <svg
+          aria-hidden="true"
+          width="64"
+          height="64"
+          viewBox="0 0 64 64"
+          fill="none"
+          stroke="#2A2440"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M10 12 h44 a6 6 0 0 1 6 6 v22 a6 6 0 0 1 -6 6 h-22 l-12 10 v-10 h-10 a6 6 0 0 1 -6 -6 v-22 a6 6 0 0 1 6 -6 Z"
+            fill="#BFE3E0"
+          >
+          </path>
+          <g transform="rotate(-28 32 29)">
+            <rect x="14" y="23" width="36" height="12" rx="6" fill="#F0806B"></rect>
+            <rect x="26" y="23" width="12" height="12" fill="#FFFBF2"></rect>
+            <path d="M30 27 v0.1 M34 27 v0.1 M30 31 v0.1 M34 31 v0.1"></path>
+          </g>
+        </svg>
+        <p style="margin: 0; font-family: 'Balsamiq Sans', 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 26px">
+          {@t["cta"]}
+        </p>
+        <p class="cartela" style="margin: 0; align-self: center">
+          {@t["soon"]}
+        </p>
+        <p style="margin: 0; font-size: 18px; color: var(--tinta); text-wrap: pretty">
+          {@t["soonP"]}
+        </p>
+        <.escribir canales={Beijaflor.Contacto.canales(@t["waMsg"])} t={@t} />
+      </div>
+      <%!-- Para quien no tiene teléfono: escribir o grabar la voz desde cualquier ordenador.
+           Se queda guardado en el servidor; lo recoge priv/static/js/app.js y lo manda a /mensajes. --%>
+      <div id="dejar" class="vineta dejar" phx-update="ignore">
+        <h3>{@t["dH"]}</h3>
+        <p>{@t["dP"]}</p>
+        <form class="buzon" data-gracias={@t["dGracias"]}>
+          <input type="hidden" name="tipo" value="mensaje" />
+          <input type="hidden" name="lang" value={@lang} />
+          <input type="text" name="web" tabindex="-1" autocomplete="off" class="buzon-trampa" />
+          <label for="dejar-texto">{@t["dTexto"]}</label>
+          <textarea id="dejar-texto" name="texto" rows="4" maxlength="2000" dir="auto"></textarea>
+          <div class="dejar-voz" hidden>
+            <button type="button" class="idioma dejar-grabar dejar-audio" aria-pressed="false">
+              <span aria-hidden="true">●</span>
+              <span class="dejar-grabar-texto" data-parar={@t["dParar"]}>{@t["dGrabar"]}</span>
+              <span class="dejar-tiempo" aria-live="off"></span>
+            </button>
+            <button
+              type="button"
+              class="idioma dejar-grabar dejar-video"
+              aria-pressed="false"
+              hidden
+            >
+              <span aria-hidden="true">●</span>
+              <span class="dejar-grabar-texto" data-parar={@t["dParar"]}>{@t["dVideo"]}</span>
+              <span class="dejar-tiempo" aria-live="off"></span>
+            </button>
+            <audio class="dejar-oir" controls hidden></audio>
+            <video class="dejar-ver" controls playsinline hidden></video>
+            <button type="button" class="idioma dejar-quitar" hidden aria-label={@t["fCerrar"]}>
+              ✕
+            </button>
+          </div>
+          <%!-- Pasar a texto lo que se dice, dentro del navegador (priv/static/js/transcribir.js).
+               Solo aparece si el navegador puede y Whisper sabe el idioma de la página. --%>
+          <div class="dejar-trans" data-lang={@lang} hidden>
+            <label class="dejar-trans-si">
+              <input type="checkbox" class="dejar-trans-casilla" />
+              <span>{@t["dTrans"]}</span>
+            </label>
+            <p class="dejar-trans-nota">{@t["dTransNota"]}</p>
+            <p class="dejar-trans-estado" role="status" hidden></p>
+            <p class="dejar-trans-texto" dir="auto" aria-live="polite" hidden></p>
+            <input type="hidden" name="transcripcion" />
+          </div>
+          <label for="dejar-contacto">{@t["dContacto"]}</label>
+          <input id="dejar-contacto" type="text" name="contacto" maxlength="200" dir="auto" />
+          <button type="submit" class="idioma dejar-enviar">{@t["dEnviar"]}</button>
+          <p class="buzon-estado" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section
+      id="cuidamos"
+      style="background: linear-gradient(180deg, #BFE6E2 0%, #E3F1E6 55%, #FBE6C8 100%); border-top: 1.5px solid var(--tinta); border-bottom: 1.5px solid var(--tinta)"
+    >
+      <div style="max-width: 1120px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 36px">
+        <div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+          <.voz clip="cuidamos" etiqueta="Escuchar" lang={@lang} t={@t} leer="#cuidamos" />
+          <h2 style="margin: 0; font-family: 'Balsamiq Sans', 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-weight: 800; font-size: clamp(32px, 4.4vw, 50px); line-height: 1.05; letter-spacing: 0; text-wrap: balance">
+            {@t["careH"]}
+          </h2>
+          <p style="margin: 0; font-size: 20px; color: var(--tinta); text-wrap: pretty">
+            {@t["careP"]}
+          </p>
+        </div>
+        <div
+          class="muro"
+          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 24px"
+        >
+          <article
+            class="vineta"
+            style="padding: 28px; display: flex; flex-direction: column; gap: 12px"
+          >
+            <svg
+              aria-hidden="true"
+              width="52"
+              height="52"
+              viewBox="0 0 52 52"
+              fill="none"
+              stroke="#2A2440"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="17" cy="20" r="9" fill="#F2C14E"></circle>
+              <circle cx="35" cy="20" r="9" fill="#C9BCE8"></circle>
+              <path d="M8 40 h36"></path>
+            </svg>
+            <h3 style="margin: 0; font-family: 'Balsamiq Sans', 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 28px">
+              {@t["v1"]}
+            </h3>
+            <p style="margin: 0; color: var(--tinta)">{@t["v1p"]}</p>
+          </article>
+          <article
+            class="vineta"
+            style="padding: 28px; display: flex; flex-direction: column; gap: 12px"
+          >
+            <svg
+              aria-hidden="true"
+              width="52"
+              height="52"
+              viewBox="0 0 52 52"
+              fill="none"
+              stroke="#2A2440"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="26" cy="13" r="7" fill="#F0806B"></circle>
+              <path d="M26 20 v18 M14 28 h24 M26 38 l-8 10 M26 38 l8 10"></path>
+            </svg>
+            <h3 style="margin: 0; font-family: 'Balsamiq Sans', 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 28px">
+              {@t["v2"]}
+            </h3>
+            <p style="margin: 0; color: var(--tinta)">{@t["v2p"]}</p>
+          </article>
+          <article
+            class="vineta"
+            style="padding: 28px; display: flex; flex-direction: column; gap: 12px"
+          >
+            <svg
+              aria-hidden="true"
+              width="52"
+              height="52"
+              viewBox="0 0 52 52"
+              fill="none"
+              stroke="#2A2440"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M26 44 C10 32 6 24 6 17 C6 10 12 6 17 6 C21 6 24 8 26 12 C28 8 31 6 35 6 C40 6 46 10 46 17 C46 24 42 32 26 44 Z"
+                fill="#2FA39B"
+              >
+              </path>
+            </svg>
+            <h3 style="margin: 0; font-family: 'Balsamiq Sans', 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 28px">
+              {@t["v3"]}
+            </h3>
+            <p style="margin: 0; color: var(--tinta)">{@t["v3p"]}</p>
+          </article>
+          <article
+            class="vineta"
+            style="padding: 28px; display: flex; flex-direction: column; gap: 12px"
+          >
+            <svg
+              aria-hidden="true"
+              width="52"
+              height="52"
+              viewBox="0 0 52 52"
+              fill="none"
+              stroke="#2A2440"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M26 38 V28 C26 20 14 20 12 9 M26 28 C26 20 38 20 40 9"></path>
+              <path d="M7 14 L12 8 L17 14 M35 14 L40 8 L45 14"></path>
+              <circle cx="26" cy="42" r="6" fill="#7FB58A"></circle>
+            </svg>
+            <h3 style="margin: 0; font-family: 'Balsamiq Sans', 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 28px">
+              {@t["v4"]}
+            </h3>
+            <p style="margin: 0; color: var(--tinta)">{@t["v4p"]}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="como"
+      style="max-width: 1120px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 40px"
+    >
+      <div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+        <.voz clip="como" etiqueta="Escuchar" lang={@lang} t={@t} leer="#como" />
+        <h2 style="margin: 0; font-family: 'Balsamiq Sans', 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-weight: 800; font-size: clamp(32px, 4.4vw, 50px); line-height: 1.05; letter-spacing: 0; text-wrap: balance">
+          {@t["howH"]}
+        </h2>
+        <p style="margin: 0; font-size: 20px; color: var(--tinta); text-wrap: pretty">
+          {@t["howP"]}
+        </p>
+      </div>
+      <ol
+        class="muro"
+        style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 28px"
+      >
+        <li class="vineta" style="display: flex; flex-direction: column; gap: 10px; padding: 24px">
+          <span
+            style="font-family: 'Balsamiq Sans', 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-weight: 700"
+            class="numero"
+          >1</span>
+          <h3 style="margin: 0; font-family: 'Balsamiq Sans', 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 26px">
+            {@t["s1"]}
+          </h3>
+          <p style="margin: 0; color: var(--tinta)">{@t["s1p"]}</p>
+        </li>
+        <li class="vineta" style="display: flex; flex-direction: column; gap: 10px; padding: 24px">
+          <span
+            style="font-family: 'Balsamiq Sans', 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-weight: 700"
+            class="numero"
+          >2</span>
+          <h3 style="margin: 0; font-family: 'Balsamiq Sans', 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 26px">
+            {@t["s2"]}
+          </h3>
+          <p style="margin: 0; color: var(--tinta)">{@t["s2p"]}</p>
+        </li>
+        <li class="vineta" style="display: flex; flex-direction: column; gap: 10px; padding: 24px">
+          <span
+            style="font-family: 'Balsamiq Sans', 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-weight: 700"
+            class="numero"
+          >3</span>
+          <h3 style="margin: 0; font-family: 'Balsamiq Sans', 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 26px">
+            {@t["s3"]}
+          </h3>
+          <p style="margin: 0; color: var(--tinta)">{@t["s3p"]}</p>
+        </li>
+      </ol>
+    </section>
+
+    <section
+      id="quien"
+      lang={@t["qLang"]}
+      dir={Beijaflor.I18n.direccion(@t["qLang"])}
+      style="background: linear-gradient(180deg, #D5CBF0 0%, #EADCEF 55%, #F8D8C8 100%); border-bottom: 1.5px solid var(--tinta)"
+    >
+      <div style="max-width: 880px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 20px">
+        <button
+          type="button"
+          class="torito-boton"
+          phx-click="quien"
+          aria-expanded={to_string(@quien)}
+          aria-controls="quien-contenido"
+          aria-label={@t["qH"]}
+        >
+          <svg
+            aria-hidden="true"
+            class="torito"
+            viewBox="0 0 230 150"
+            fill="none"
+            stroke="#2A2440"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          >
+            <ellipse cx="112" cy="138" rx="78" ry="6" fill="#7E5FB0" stroke="none" opacity="0.28">
+            </ellipse>
+            <path d="M48 70 C30 64 24 82 31 96"></path>
+            <path d="M27 96 C29 104 35 104 36 96 Z" fill="#2A2440"></path>
+            <path d="M64 98 L61 134 H73 L76 100 Z" fill="#B9482F"></path>
+            <path d="M134 100 L132 134 H144 L147 100 Z" fill="#B9482F"></path>
+            <path
+              d="M46 72 C46 48 76 40 110 44 C140 40 168 52 166 80 C166 100 146 108 110 106 C76 110 46 100 46 72 Z"
+              fill="#D05A3C"
+            >
+            </path>
+            <path d="M82 102 L80 136 H92 L95 104 Z" fill="#D05A3C"></path>
+            <path d="M150 102 L149 136 H161 L163 100 Z" fill="#D05A3C"></path>
+            <path d="M80 136 h12 M149 136 h12 M61 134 h12 M132 134 h12" stroke-width="3"></path>
+            <path
+              d="M62 62 c6 -6 14 -8 22 -8 M60 72 c8 -6 18 -8 28 -8 M64 84 c8 -4 16 -5 24 -5 M104 52 c6 -1 12 -1 18 1"
+              stroke-width="0.8"
+            >
+            </path>
+            <%!-- El corazón del torito, a la vista por una ventana en el pecho. Late al ritmo
+                 del pulso de Adrián cuando hay uno que se pueda ver; si no, tranquilo. --%>
+            <g
+              class={
+                if apagado?(@sensor), do: "torito-corazon cz-apagado", else: "torito-corazon"
+              }
+              style={duracion_del_latido(@latido)}
+            >
+              <circle class="cz-onda" cx="127" cy="80" r="19" stroke="#FFF8E6" stroke-width="1.6">
+              </circle>
+              <g class="cz-ventana">
+                <clipPath id="torito-ventana">
+                  <circle cx="127" cy="80" r="19"></circle>
+                </clipPath>
+                <circle cx="127" cy="80" r="19" fill="#FFF8E6" stroke="none"></circle>
+                <g clip-path="url(#torito-ventana)">
+                  <svg
+                    x="106.4"
+                    y="58.1"
+                    width="37.5"
+                    height="41.25"
+                    viewBox="0 0 300 330"
+                    stroke-width="7"
+                  >
+                    <.corazon_piezas />
+                  </svg>
+                </g>
+                <circle cx="127" cy="80" r="19" stroke-width="1.4"></circle>
+              </g>
+            </g>
+            <path d="M152 50 C142 44 136 50 140 58 C146 60 152 58 155 55 Z" fill="#D05A3C"></path>
+            <path d="M162 40 C150 30 150 16 160 9 C160 22 166 30 174 35 Z" fill="#FFF2BE"></path>
+            <path d="M186 36 C198 30 208 20 206 8 C196 14 186 22 179 34 Z" fill="#FFF2BE"></path>
+            <path
+              d="M150 54 C150 36 176 28 191 40 C204 51 202 78 188 88 C173 97 152 84 150 66 Z"
+              fill="#DD6E4C"
+            >
+            </path>
+            <ellipse cx="189" cy="75" rx="14" ry="10.5" fill="#F4D9A8"></ellipse>
+            <path d="M184 73 v0.1 M194 73 v0.1" stroke-width="2.6"></path>
+            <path d="M182 80 C186 84 192 84 196 80" stroke-width="1.1"></path>
+            <circle cx="175" cy="56" r="3.2" fill="#2A2440" stroke="none"></circle>
+            <circle cx="176" cy="55" r="1" fill="#FFFDF6" stroke="none"></circle>
+            <path d="M168 49 C172 46 178 46 182 49" stroke-width="1.1"></path>
+            <path d="M200 80 C208 78 214 72 216 64" stroke="#1F7F7A"></path>
+            <circle cx="217" cy="59" r="5.5" fill="#F0806B"></circle>
+            <circle cx="217" cy="59" r="1.6" fill="#F2C14E" stroke-width="0.8"></circle>
+            <g class="flotante">
+              <path d="M92 26 L78 34 L90 30 Z" fill="#1F7F7A" stroke-width="1"></path>
+              <path
+                d="M101 24 L79 1 Q70 20 80 39 Z"
+                fill="#C9BCE8"
+                stroke="none"
+                opacity="0.2"
+              >
+              </path>
+              <g class="ala-mini">
+                <path
+                  d="M102 22 L79 2 Q84 18 94 27 Z"
+                  fill="#C9BCE8"
+                  stroke="none"
+                  opacity="0.4"
+                >
+                </path>
+                <path
+                  d="M102 22 L79 2 Q84 18 94 27 Z"
+                  fill="#C9BCE8"
+                  stroke="none"
+                  opacity="0.4"
+                  transform="rotate(-8 100 25)"
+                >
+                </path>
+                <path
+                  d="M102 22 L79 2 Q84 18 94 27 Z"
+                  fill="#C9BCE8"
+                  stroke="none"
+                  opacity="0.4"
+                  transform="rotate(8 100 25)"
+                >
+                </path>
+              </g>
+              <ellipse cx="102" cy="27" rx="11" ry="6.5" fill="#2FA39B" stroke-width="1.1">
+              </ellipse>
+              <circle cx="113" cy="23" r="5" fill="#2FA39B" stroke-width="1.1"></circle>
+              <path d="M117 22 L132 19 L117 25 Z" fill="#2A2440" stroke-width="0.8"></path>
+              <circle cx="114" cy="22" r="1" fill="#2A2440" stroke="none"></circle>
+            </g>
+          </svg>
+        </button>
+        <div style="display: flex; justify-content: center">
+          <.estado_sensor estado={@sensor} t={@t} />
+        </div>
+        <div
+          :if={@quien}
+          id="quien-contenido"
+          style="display: flex; flex-direction: column; gap: 20px"
+        >
+          <div>
+            <.voz
+              clip={"quien-#{@largo}"}
+              etiqueta="Escuchar"
+              lang={@lang}
+              t={@t}
+              leer="#quien-texto"
+            />
+          </div>
+          <div id="quien-texto" style="display: flex; flex-direction: column; gap: 20px">
+            <h2 style="margin: 0; font-family: 'Balsamiq Sans', 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-weight: 800; font-size: clamp(32px, 4.4vw, 50px); line-height: 1.05; letter-spacing: 0; text-wrap: balance">
+              {@t["qH"]}
+            </h2>
+            <div
+              id="quien-largo"
+              data-no-leer
+              role="group"
+              aria-labelledby="quien-largo-nombre"
+              style="display: flex; flex-direction: column; gap: 10px"
+            >
+              <p id="quien-largo-nombre" style="margin: 0; font-weight: 700; font-size: 16px">
+                {@t["qLargo"]}
+              </p>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px">
+                <button
+                  :for={i <- 1..4}
+                  type="button"
+                  class="idioma"
+                  phx-click="largo"
+                  phx-value-largo={i}
+                  aria-pressed={to_string(i == @largo)}
+                >{@t["qL#{i}"]}</button>
+              </div>
+            </div>
+            <p style="margin: 0; font-size: 22px; text-wrap: pretty">
+              {@t["q1"]}
+            </p>
+            <p
+              :if={@largo >= 2}
+              style="margin: 0; font-size: 20px; color: var(--tinta); text-wrap: pretty"
+            >
+              {@t["q1b"]}
+            </p>
+            <p
+              :if={@largo >= 2}
+              style="margin: 0; font-size: 20px; color: var(--tinta); text-wrap: pretty"
+            >
+              {@t["qFases"]}
+            </p>
+            <p
+              :if={@largo >= 2}
+              style="margin: 0; font-size: 20px; color: var(--tinta); text-wrap: pretty"
+            >
+              {@t["q2"]}
+            </p>
+            <p
+              :if={@largo >= 2}
+              style="margin: 0; font-size: 20px; color: var(--tinta); text-wrap: pretty"
+            >
+              {@t["q3"]}
+            </p>
+            <p
+              :if={@largo >= 3}
+              style="margin: 0; font-size: 20px; color: var(--tinta); text-wrap: pretty"
+            >
+              {@t["q4"]}
+            </p>
+            <p
+              :if={@largo >= 3}
+              style="margin: 0; font-size: 20px; color: var(--tinta); text-wrap: pretty"
+            >
+              {@t["q5"]}
+            </p>
+            <p
+              :if={@largo >= 4}
+              style="margin: 0; font-size: 20px; color: var(--tinta); text-wrap: pretty"
+            >
+              {@t["q6"]}
+            </p>
+            <p
+              :if={@largo >= 4}
+              style="margin: 0; font-size: 20px; color: var(--tinta); text-wrap: pretty"
+            >
+              {@t["q7"]}
+            </p>
+            <p
+              :if={@largo >= 4}
+              style="margin: 0; font-size: 20px; color: var(--tinta); text-wrap: pretty"
+            >
+              {@t["q8"]}
+            </p>
+          </div>
+          <div
+            id="quien-pestanas"
+            style="display: flex; flex-direction: column; gap: 14px; border-top: 1.5px solid var(--tinta); padding-top: 24px; margin-top: 8px"
+          >
+            <%!-- Para escuchar las pestañas: con una abierta, esa; sin ninguna, todas seguidas. --%>
+            <div>
+              <.voz
+                clip={clip_de_pestanas(@panel)}
+                etiqueta="Escuchar"
+                lang={@lang}
+                t={@t}
+                leer={if @panel, do: "#panel-" <> @panel, else: "#quien-pestanas"}
+              />
+            </div>
+            <p style="margin: 0; font-weight: 700; font-size: 19px">
+              {@t["qToca"]}
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px">
+              <button
+                type="button"
+                class="idioma"
+                phx-click="panel"
+                phx-value-id="chispa"
+                aria-pressed={to_string(@panel == "chispa")}
+              >{@t["qBChispa"]}</button>
+              <button
+                type="button"
+                class="idioma"
+                phx-click="panel"
+                phx-value-id="pequeno"
+                aria-pressed={to_string(@panel == "pequeno")}
+              >{@t["qBPequeno"]}</button>
+              <button
+                type="button"
+                class="idioma"
+                phx-click="panel"
+                phx-value-id="torito"
+                aria-pressed={to_string(@panel == "torito")}
+              >{@t["qBTorito"]}</button>
+              <button
+                type="button"
+                class="idioma"
+                phx-click="panel"
+                phx-value-id="bateria"
+                aria-pressed={to_string(@panel == "bateria")}
+              >{@t["qBBateria"]}</button>
+              <button
+                type="button"
+                class="idioma"
+                phx-click="panel"
+                phx-value-id="dinero"
+                aria-pressed={to_string(@panel == "dinero")}
+              >{@t["qBDinero"]}</button>
+              <%!-- Se abre donde ya está escrita; en un idioma aún sin repasar, solo se asoma. --%>
+              <button
+                :if={Beijaflor.I18n.escrito?(@lang, "qHiper1")}
+                type="button"
+                class="idioma"
+                phx-click="panel"
+                phx-value-id="hipersexualidad"
+                aria-pressed={to_string(@panel == "hipersexualidad")}
+              ><span aria-hidden="true">🔒</span> {@t["qBHiper"]}</button>
+              <button
+                :if={!Beijaflor.I18n.escrito?(@lang, "qHiper1")}
+                type="button"
+                class="idioma idioma-cerrada"
+                aria-disabled="true"
+              >
+                <span aria-hidden="true">🔒</span> {@t["qBHiper"]}
+              </button>
+              <button
+                type="button"
+                class="idioma"
+                phx-click="panel"
+                phx-value-id="pulso"
+                aria-pressed={to_string(@panel == "pulso")}
+              >{@t["qBPulso"]}</button>
+            </div>
+            <div
+              :if={@panel == "chispa"}
+              id="panel-chispa"
+              class="vineta"
+              style="padding: 26px; display: flex; flex-direction: column; gap: 14px"
+            >
+              <h3 style="margin: 0; font-family: 'Balsamiq Sans', 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 26px">
+                {@t["qChispaH"]}
+              </h3>
+              <p style="margin: 0; font-size: 19px; color: var(--tinta); text-wrap: pretty">
+                {@t["qChispa1"]}
+              </p>
+              <p style="margin: 0; font-size: 19px; color: var(--tinta); text-wrap: pretty">
+                {@t["qChispa2"]}
+              </p>
+              <p style="margin: 0; font-size: 19px; color: var(--tinta); text-wrap: pretty">
+                {@t["qChispa3"]}
+              </p>
+            </div>
+            <div
+              :if={@panel == "pequeno"}
+              id="panel-pequeno"
+              class="vineta"
+              style="padding: 26px; display: flex; flex-direction: column; gap: 14px"
+            >
+              <h3 style="margin: 0; font-family: 'Balsamiq Sans', 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 26px">
+                {@t["qPequenoH"]}
+              </h3>
+              <p style="margin: 0; font-size: 19px; color: var(--tinta); text-wrap: pretty">
+                {@t["qPequeno1"]}
+              </p>
+              <p style="margin: 0; font-size: 19px; color: var(--tinta); text-wrap: pretty">
+                {@t["qPequeno2"]}
+              </p>
+              <p style="margin: 0; font-size: 19px; color: var(--tinta); text-wrap: pretty">
+                {@t["qPequeno3"]}
+              </p>
+              <p style="margin: 0; font-size: 19px; color: var(--tinta); text-wrap: pretty">
+                <.con_enlace
+                  texto={@t["qPequeno4"]}
+                  nombre="Soft White Underbelly"
+                  href="https://www.youtube.com/@SoftWhiteUnderbelly"
+                />
+              </p>
+              <div class="galeria" style="--n: 3">
+                <button
+                  :for={n <- ~w(moebius-noche van-gogh-farol moebius-7 van-gogh-4 van-gogh-6)}
+                  type="button"
+                  class="galeria-foto"
+                  data-ampliar
+                  aria-label={@t["fAmpliar"] <> ": " <> @t["qPequenoAlt"]}
+                >
+                  <img
+                    src={"/images/quien/perro-#{n}.jpg"}
+                    alt={@t["qPequenoAlt"]}
+                    width="1024"
+                    height="1024"
+                    loading="lazy"
+                  />
+                </button>
+              </div>
+            </div>
+            <div
+              :if={@panel == "torito"}
+              id="panel-torito"
+              class="vineta"
+              style="padding: 26px; display: flex; flex-direction: column; gap: 14px"
+            >
+              <h3 style="margin: 0; font-family: 'Balsamiq Sans', 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 26px">
+                {@t["qToritoH"]}
+              </h3>
+              <p style="margin: 0; font-size: 19px; color: var(--tinta); text-wrap: pretty">
+                {@t["qTorito1"]}
+              </p>
+              <p style="margin: 0; font-size: 19px; color: var(--tinta); text-wrap: pretty">
+                {@t["qTorito2"]}
+              </p>
+              <p style="margin: 0; font-size: 19px; color: var(--tinta); text-wrap: pretty">
+                {@t["qTorito3"]}
+              </p>
+              <div class="galeria" style="--n: 4">
+                <button
+                  :for={
+                    n <-
+                      ~w(moebius-fuego van-gogh-fuego moebius-4 moebius-6 van-gogh-2 van-gogh-3)
+                  }
+                  type="button"
+                  class="galeria-foto"
+                  data-ampliar
+                  aria-label={@t["fAmpliar"] <> ": " <> @t["qToritoAlt"]}
+                >
+                  <img
+                    src={"/images/quien/torito-#{n}.jpg"}
+                    alt={@t["qToritoAlt"]}
+                    width="1024"
+                    height="1024"
+                    loading="lazy"
+                  />
+                </button>
+              </div>
+            </div>
+            <div
+              :if={@panel == "bateria"}
+              id="panel-bateria"
+              class="vineta"
+              style="padding: 26px; display: flex; flex-direction: column; gap: 14px"
+            >
+              <h3 style="margin: 0; font-family: 'Balsamiq Sans', 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 26px">
+                {@t["qBateriaH"]}
+              </h3>
+              <p style="margin: 0; font-size: 19px; color: var(--tinta); text-wrap: pretty">
+                {@t["qBateria1"]}
+              </p>
+              <p style="margin: 0; font-size: 19px; color: var(--tinta); text-wrap: pretty">
+                {@t["qBateria2"]}
+              </p>
+              <p style="margin: 0; font-size: 19px; color: var(--tinta); text-wrap: pretty">
+                {@t["qBateria3"]}
+              </p>
+              <p style="margin: 0; font-size: 19px; color: var(--tinta); text-wrap: pretty">
+                {@t["qBateria4"]}
+              </p>
+            </div>
+            <div
+              :if={@panel == "dinero"}
+              id="panel-dinero"
+              class="vineta"
+              style="padding: 26px; display: flex; flex-direction: column; gap: 14px"
+            >
+              <h3 style="margin: 0; font-family: 'Balsamiq Sans', 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 26px">
+                {@t["qDineroH"]}
+              </h3>
+              <p style="margin: 0; font-size: 19px; color: var(--tinta); text-wrap: pretty">
+                {@t["qDinero1"]}
+              </p>
+              <p style="margin: 0; font-size: 19px; color: var(--tinta); text-wrap: pretty">
+                {@t["qDinero2"]}
+              </p>
+              <p style="margin: 0; font-size: 19px; color: var(--tinta); text-wrap: pretty">
+                {@t["qDinero3"]}
+              </p>
+              <p style="margin: 0; font-size: 19px; color: var(--tinta); text-wrap: pretty">
+                <.con_enlace
+                  texto={@t["qDinero4"]}
+                  nombre="Wörgl"
+                  href={
+                    if @lang in ~w(de gsw wae),
+                      do: "https://de.wikipedia.org/wiki/W%C3%B6rgler_Schwundgeld",
+                      else: "https://en.wikipedia.org/wiki/W%C3%B6rgl#The_W%C3%B6rgl_Experiment"
+                  }
+                />
+              </p>
+              <p style="margin: 0; font-size: 19px; color: var(--tinta); text-wrap: pretty">
+                {@t["qDinero5"]}
+              </p>
+              <p style="margin: 0; font-size: 19px; color: var(--tinta); text-wrap: pretty">
+                {@t["qDinero6"]}
+              </p>
+            </div>
+            <div
+              :if={@panel == "hipersexualidad" and Beijaflor.I18n.escrito?(@lang, "qHiper1")}
+              id="panel-hipersexualidad"
+              class="vineta"
+              style="padding: 26px; display: flex; flex-direction: column; gap: 14px"
+            >
+              <h3 style="margin: 0; font-family: 'Balsamiq Sans', 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 26px">
+                <span aria-hidden="true">🔒</span> {@t["qBHiper"]}
+              </h3>
+              <p style="margin: 0; font-size: 19px; color: var(--tinta); text-wrap: pretty">
+                {@t["qHiper1"]}
+                <a
+                  href={"https://letmegooglethat.com/?q=" <> URI.encode_www_form(@t["qHiperQ"])}
+                  target="_blank"
+                  rel="noopener"
+                  style="font-weight: 700"
+                >{@t["qHiperLink"]}</a>
+              </p>
+              <p style="margin: 0; font-weight: 700; font-size: 19px; color: var(--tinta)">
+                {@t["qHiperCiencia"]}
+              </p>
+              <ul style="margin: 0; padding-inline-start: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 16px">
+                <li :for={{titulo, revista, doi} <- estudios_hiper()} lang="en" dir="ltr">
+                  <a href={"https://doi.org/" <> doi} target="_blank" rel="noopener"><span>{titulo}</span></a>.
+                  <span data-no-leer>{revista}.</span>
+                </li>
+              </ul>
+              <p style="margin: 0; font-size: 19px; color: var(--tinta); text-wrap: pretty">
+                {@t["qHiperPuerta"]}
+              </p>
+              <p style="margin: 0; font-size: 19px; color: var(--tinta); text-wrap: pretty">
+                {@t["qHiperPrecio"]}
+              </p>
+              <p style="margin: 0; font-size: 19px; color: var(--tinta); text-wrap: pretty">
+                {@t["qHiperCoopera"]}
+              </p>
+            </div>
+            <.panel_pulso
+              :if={@panel == "pulso"}
+              pulso={@pulso}
+              vivo={@vivo}
+              sensor={@sensor}
+              t={@t}
+            />
+            <%!-- Sin ninguna pestaña abierta, «Escuchar» cuenta todas: este es el texto, el mismo
+                 que dice la grabación en español y el que lee el navegador en los demás idiomas.
+                 No se ve ni lo anuncian los lectores de pantalla. --%>
+            <div :if={@panel == nil} id="quien-pestanas-texto" hidden>
+              <div :for={pestana <- ~w(Chispa Pequeno Torito Bateria Dinero)}>
+                <h3>{@t["q" <> pestana <> "H"]}</h3>
+                <p :for={n <- 1..6} :if={@t["q#{pestana}#{n}"]}>{@t["q#{pestana}#{n}"]}</p>
+              </div>
+            </div>
+            <p style="margin: 0; font-size: 18px; color: var(--tinta)">{@t["qContar"]}</p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 18px">
+            <div style="flex: 0 0 auto; width: 150px">
+              <.corazon etiqueta={@t["qCorazon"]} pulso={@latido} apagado={apagado?(@sensor)} />
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <p style="margin: 0; font-family: 'Balsamiq Sans', 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 22px">
+                Adrián
+              </p>
+              <.estado_sensor estado={@sensor} t={@t} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="sin-miedo"
+      class="tramado"
+      style="background-color: #F6C833; border-top: 1.5px solid var(--tinta)"
+    >
+      <div style="max-width: 1120px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px">
+        <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+          <.voz clip="sin-miedo" etiqueta="Escuchar" lang={@lang} t={@t} leer="#sin-miedo" />
+          <h2 style="margin: 0; font-family: 'Balsamiq Sans', 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; font-weight: 800; font-size: clamp(32px, 4.4vw, 50px); line-height: 1.05; letter-spacing: 0; text-wrap: balance">
+            {@t["fearH"]}
+          </h2>
+          <p style="margin: 0; font-size: 20px; color: var(--tinta); text-wrap: pretty">
+            {@t["fearP"]}
+          </p>
+        </div>
+        <ul style="flex: 1 1 380px; min-width: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 26px">
+          <li
+            class="globo"
+            style="padding: 18px 24px; display: flex; flex-direction: column; gap: 4px"
+          >
+            <strong style="font-size: 20px">{@t["f1"]}</strong>
+            <span style="color: var(--tinta)">{@t["f1p"]}</span>
+          </li>
+          <li
+            class="globo"
+            style="padding: 18px 24px; display: flex; flex-direction: column; gap: 4px"
+          >
+            <strong style="font-size: 20px">{@t["f2"]}</strong>
+            <span style="color: var(--tinta)">{@t["f2p"]}</span>
+          </li>
+          <li
+            class="globo"
+            style="padding: 18px 24px; display: flex; flex-direction: column; gap: 4px"
+          >
+            <strong style="font-size: 20px">{@t["f3"]}</strong>
+            <span style="color: var(--tinta)">{@t["f3p"]}</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer style="border-top: 1.5px solid var(--tinta)">
+    <div style="max-width: 1120px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 16px; color: var(--tinta)">
+      <span>{@t["foot1"]}</span>
+      <span>{@t["foot2"]}</span>
+      <span lang="en" style="font-weight: 700">beijaflor.fly.dev</span>
+      <span :if={@lang == "es"} style="flex-basis: 100%; font-size: 14px">
+        Voz: «dora» de Kokoro, un modelo libre (licencia Apache 2.0).
+      </span>
+      <span :if={voz_libre?(@lang)} style="flex-basis: 100%; font-size: 14px">
+        🔊 <span lang="en">Kokoro (Apache 2.0)</span>
+      </span>
+      <%!-- El plan gratuito de ElevenLabs pide que se diga de quién es la voz. --%>
+      <span :if={voz_prestada?(@lang)} style="flex-basis: 100%; font-size: 14px">
+        🔊 <a href="https://elevenlabs.io" target="_blank" rel="noopener" lang="en">ElevenLabs</a>
+      </span>
+    </div>
+  </footer>
+  <%!-- El colibrí que acompaña: va detrás del ratón o del dedo. Solo adorno; lo mueve app.js. --%>
+  <%!-- Las imágenes de las pestañas, a pantalla completa. Lo mueve app.js. --%>
+  <dialog id="visor" phx-update="ignore" aria-label={@t["fVisor"]}>
+    <img id="visor-foto" alt="" />
+    <div class="visor-mando">
+      <button type="button" class="visor-boton" data-visor="-1" aria-label={@t["cAntes"]}>
+        <span aria-hidden="true">←</span>
+      </button>
+      <span id="visor-cuenta" aria-live="polite"></span>
+      <button type="button" class="visor-boton" data-visor="1" aria-label={@t["cDespues"]}>
+        <span aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="visor-boton visor-cerrar" data-visor="cerrar">
+        {@t["fCerrar"]}
+      </button>
+    </div>
+  </dialog>
+  <div
+    id="companero"
+    class="pajaro"
+    phx-hook="Bandada"
+    phx-update="ignore"
+    aria-hidden="true"
+    hidden
+  >
+    <svg
+      viewBox="70 0 68 40"
+      width="68"
+      height="40"
+      fill="none"
+      stroke="#2A2440"
+      stroke-width="1.1"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    >
+      <path class="c-cola" d="M92 26 L78 34 L90 30 Z" fill="#6F7480"></path>
+      <path
+        class="c-ala"
+        d="M101 24 L79 1 Q70 20 80 39 Z"
+        fill="#C9BCE8"
+        stroke="none"
+        opacity="0.36"
+      >
+      </path>
+      <g class="ala-mini">
+        <path
+          class="c-ala"
+          d="M102 22 L79 2 Q84 18 94 27 Z"
+          fill="#C9BCE8"
+          stroke="none"
+          opacity="0.78"
+        >
+        </path>
+        <path
+          class="c-ala"
+          d="M102 22 L79 2 Q84 18 94 27 Z"
+          fill="#C9BCE8"
+          stroke="none"
+          opacity="0.78"
+          transform="rotate(-8 100 25)"
+        >
+        </path>
+        <path
+          class="c-ala"
+          d="M102 22 L79 2 Q84 18 94 27 Z"
+          fill="#C9BCE8"
+          stroke="none"
+          opacity="0.78"
+          transform="rotate(8 100 25)"
+        >
+        </path>
+      </g>
+      <ellipse class="c-cuerpo" cx="102" cy="27" rx="11" ry="6.5" fill="#9A9FAB"></ellipse>
+      <circle class="c-cabeza" cx="113" cy="23" r="5" fill="#0F52BA"></circle>
+      <path
+        class="c-pecho"
+        d="M108 28 C111 30 115 29 117 26 C116 31 111 33 108 31 Z"
+        fill="#D9508A"
+        stroke-width="0.7"
+      >
+      </path>
+      <path d="M117 22 L132 19 L117 25 Z" fill="#2A2440" stroke-width="0.8"></path>
+      <circle cx="114" cy="22" r="1" fill="#2A2440" stroke="none"></circle>
+    </svg>
+  </div>
+</div>

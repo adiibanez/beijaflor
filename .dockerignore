@@ -1,0 +1,16 @@
+.git
+.DS_Store
+_build
+deps
+*.db
+*.db-shm
+*.db-wal
+sensores
+_antes
+test
+*.md
+voz
+movil
+themes
+.claves.env
+herramientas

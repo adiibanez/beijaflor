@@ -1,0 +1,49 @@
+# Producción: https://beijaflor.app. Solo sube lo que ya funcionó en desarrollo.
+# Se dispara poniendo una etiqueta prod-* en un commit de main (o a mano, desde Actions).
+name: Prod · desplegar en beijaflor.app
+
+on:
+  push:
+    tags: ["prod-*"]
+  workflow_dispatch:
+
+concurrency:
+  group: desplegar-prod
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+  FLY_ORG: ${{ vars.FLY_ORG || 'personal' }}
+  APP: beijaflor-prod
+
+jobs:
+  desplegar:
+    name: Desplegar en producción
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Solo lo que ya funcionó en desarrollo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bien=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow dev.yml --commit "$GITHUB_SHA" --status success --json databaseId --jq 'length')
+          if [ "${bien:-0}" -lt 1 ]; then
+            echo "::error::Este commit no ha pasado con éxito por desarrollo (beijaflor.fly.dev). No sube a producción."
+            exit 1
+          fi
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - name: La primera vez, crear la app, su volumen y su secreto
+        run: |
+          flyctl status --app "$APP" >/dev/null 2>&1 || flyctl apps create "$APP" --org "$FLY_ORG"
+          flyctl volumes list --app "$APP" --json | grep -q beijaflor_prod_data \
+            || flyctl volumes create beijaflor_prod_data --app "$APP" --region cdg --size 1 --yes
+          flyctl secrets list --app "$APP" --json | grep -q SECRET_KEY_BASE \
+            || flyctl secrets set --app "$APP" --stage SECRET_KEY_BASE="$(openssl rand -hex 64)"
+      # Una sola máquina: la base de datos es SQLite en un volumen.
+      - run: flyctl deploy --remote-only --ha=false --config fly.prod.toml --app "$APP"
+      - name: Certificado de beijaflor.app (no falla si el dominio aún no apunta aquí)
+        run: flyctl certs add beijaflor.app --app "$APP" || true

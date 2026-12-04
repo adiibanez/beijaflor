@@ -1,0 +1,288 @@
+:root{--tinta:#2A2440;--papel:#FBF3E4;--papel-claro:#FFFBF2;--papel-tostado:#F4D9A8;--acento:#F2C14E;--acento-claro:#F7D774;--enlace:#0F6B6B}
+/* Temas: cada uno cambia los colores de la página. Sus imágenes van en priv/static/images/temas/<id>/.
+   Siempre tinta oscura sobre papel claro: lo primero es que se lea. */
+[data-tema="van-gogh"]{--tinta:#1B2A5C;--papel:#F6EBC8;--papel-claro:#FCF5DD;--papel-tostado:#EFD58A;--acento:#F2B21B;--acento-claro:#F7CC4D;--enlace:#7A4A0C}
+.tema-imagen{display:block;width:100%;height:auto;aspect-ratio:560/520;object-fit:cover;border:1.8px solid var(--tinta);border-radius:24px;box-sizing:border-box}
+html{scroll-behavior:smooth}
+[hidden]{display:none !important}
+body{margin:0;background:var(--papel)}
+a{color:var(--tinta)}a:hover{color:var(--enlace)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--enlace);outline-offset:3px}
+.idioma{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:8px 16px;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;transition:transform .12s;border:1.5px solid var(--tinta);background:var(--papel-claro);color:var(--tinta);cursor:pointer}
+.idioma[aria-pressed="true"]{background:var(--tinta);color:var(--papel)}
+.sin-voz .voz-caja{display:none}
+[lang="ar"] *,[lang="ur"] *,[lang="dv"] *{letter-spacing:0 !important}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+.idioma-movil{display:none;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;width:100%}
+.temas{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;width:100%;padding-top:6px}
+.temas-nombre{font-weight:700;font-size:15px;color:var(--tinta)}
+.idioma-movil .temas-movil{display:contents}
+.idioma-movil label{font-weight:700;font-size:16px;color:var(--tinta)}
+.idioma-movil select{font:inherit;font-weight:700;font-size:17px;min-height:48px;min-width:9em;padding:8px 40px 8px 16px;border:1.5px solid var(--tinta);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;background:var(--papel-claro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 9l7 7 7-7' fill='none' stroke='%232A2440' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center/18px;color:var(--tinta);-webkit-appearance:none;appearance:none;box-shadow:3px 3px 0 var(--tinta);cursor:pointer}
+[dir="rtl"] .idioma-movil select{padding:8px 16px 8px 40px;background-position:left 12px center}
+a.idioma{display:inline-flex;align-items:center;text-decoration:none;box-sizing:border-box}
+a.idioma:hover{color:var(--tinta);background:var(--papel-tostado)}
+.idioma[aria-current="true"]{background:var(--tinta);color:var(--papel)}
+/* El pulso */
+.latido{transform-origin:center;transform-box:fill-box;animation:latido var(--latido,1s) steps(3) infinite}
+@keyframes latido{0%,100%{transform:scale(1)}12%{transform:scale(1.22)}24%{transform:scale(1)}36%{transform:scale(1.12)}48%{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){.latido{animation:none}}
+/* Página de captura (/yo) */
+.yo{max-width:560px;margin:0 auto;padding:28px 20px 60px;display:flex;flex-direction:column;gap:18px;color:var(--tinta);font:18px/1.45 'Nunito','Trebuchet MS',system-ui,sans-serif}
+.yo h1{margin:0;font-size:30px;font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif}
+.yo p{margin:0}.yo .gris{color:#3B3552;font-size:16px}
+.yo .caja{background:var(--papel-claro);border:2.5px solid var(--tinta);border-radius:18px;box-shadow:5px 5px 0 var(--tinta);padding:20px;display:flex;flex-direction:column;gap:10px}
+.yo .grande{font-size:72px;font-weight:800;line-height:1}
+.yo .fila{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.yo .barra{height:14px;border:2px solid var(--tinta);border-radius:999px;background:#fff;overflow:hidden}
+.yo .barra div{height:100%;width:0;background:var(--acento);transition:width .2s}
+.yo a{color:var(--tinta);font-weight:700}
+.yo button{font:inherit;font-weight:700;min-height:48px;padding:10px 18px;border-radius:999px;border:2px solid var(--tinta);background:var(--tinta);color:var(--papel);cursor:pointer}
+.yo button.suave{background:var(--papel-claro);color:var(--tinta)}
+.yo input{font:inherit;padding:10px 12px;border:2px solid var(--tinta);border-radius:12px;background:#fff;min-width:0;flex:1}
+.yo input:focus-visible{outline:3px solid var(--enlace);outline-offset:3px}
+/* La voz de Beija Flor */
+.voz-caja{display:inline-flex}
+.voz{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:700;font-size:16px;min-height:46px;padding:8px 20px 8px 14px;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;border:1.5px solid var(--tinta);background:var(--acento-claro);color:var(--tinta);cursor:pointer;box-shadow:3px 3px 0 var(--tinta);transition:transform .08s,box-shadow .08s}
+.voz:hover{background:#F7D37E}
+.voz:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--tinta)}
+.voz:focus-visible{outline:3px solid var(--enlace);outline-offset:3px}
+.voz-grande{font-size:19px;min-height:58px;padding:14px 28px 14px 20px;box-shadow:4px 4px 0 var(--tinta)}
+.voz .voz-sonando{display:none}
+.voz[aria-pressed="true"]{background:#BFE3E0}
+.voz[aria-pressed="true"] .voz-en-reposo{display:none}
+.voz[aria-pressed="true"] .voz-sonando{display:inline}
+.voz[aria-pressed="true"] .voz-onda{animation:voz-onda 1s ease-in-out infinite}
+.voz[aria-pressed="true"] .voz-onda2{animation-delay:.25s}
+@keyframes voz-onda{0%,100%{opacity:.25}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){.voz[aria-pressed="true"] .voz-onda{animation:none}.voz{transition:none}}
+/* Aire de historieta: línea fina, viñetas, cartelas y bocadillos */
+.papel{background-color:var(--papel)}
+.papel section,.papel footer{isolation:isolate}
+/* Cada parte tiene su fondo propio (el del papel, si no dice otro): el muro se mezcla con él. */
+.papel section{background-color:var(--papel)}
+.vineta{position:relative;box-sizing:border-box;background:var(--papel-claro);color:var(--tinta);border:1.5px solid var(--tinta);border-radius:2px}
+/* muro:inicio (lo escribe herramientas/muro.py: para cambiar el muro, toca ese guion) */
+.muro{position:relative}
+.muro::before,.vineta::after{content:"";position:absolute;z-index:-1;pointer-events:none;background:#EEE8DE url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Cdefs%3E%3Cfilter id=%22y%22 filterUnits=%22userSpaceOnUse%22 x=%22-20%22 y=%22-20%22 width=%22440%22 height=%22340%22 color-interpolation-filters=%22sRGB%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.0125 .0167%22 numOctaves=%224%22 seed=%228%22 stitchTiles=%22stitch%22 x=%220%22 y=%220%22 width=%22400%22 height=%22300%22 result=%22r%22/%3E%3CfeTile in=%22r%22 x=%22-20%22 y=%22-20%22 width=%22440%22 height=%22340%22/%3E%3CfeDiffuseLighting surfaceScale=%225.04%22 diffuseConstant=%221.05%22 lighting-color=%22%23fff%22%3E%3CfeDistantLight azimuth=%22235%22 elevation=%2258%22/%3E%3C/feDiffuseLighting%3E%3CfeComponentTransfer%3E%3CfeFuncR type=%22linear%22 slope=%22.5%22 intercept=%22.53%22/%3E%3CfeFuncG type=%22linear%22 slope=%22.5%22 intercept=%22.505%22/%3E%3CfeFuncB type=%22linear%22 slope=%22.54%22 intercept=%22.435%22/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cfilter id=%22m%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22 color-interpolation-filters=%22sRGB%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.02 .0267%22 numOctaves=%224%22 seed=%2221%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 .55 0 0 0 0 .69 0 0 0 0 .53 4.6 0 0 0 -2.55%22/%3E%3C/filter%3E%3Cfilter id=%22g%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22 color-interpolation-filters=%22sRGB%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.9%22 numOctaves=%221%22 seed=%225%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix values=%220 0 0 0 .2 0 0 0 0 .17 0 0 0 0 .26 1.4 0 0 0 -.6%22/%3E%3C/filter%3E%3C/defs%3E%3Crect x=%22-20%22 y=%22-20%22 width=%22440%22 height=%22340%22 filter=%22url(%23y)%22/%3E%3Crect width=%22400%22 height=%22300%22 filter=%22url(%23m)%22 opacity=%220.55%22/%3E%3Crect width=%22400%22 height=%22300%22 filter=%22url(%23g)%22 opacity=%220.36%22/%3E%3Cg fill=%22none%22 stroke=%22%232A2440%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 opacity=%220.26%22%3E%3Cpath d=%22M116 20l8 10l-3 8l9 9l-2 7l7 9l-2 6M127 48l9 2l6 -3M280 156l-7 9l3 7l-8 9l2 8l-6 7M272 181l-9 2M48 114l9 5l7 -2l9 6M330 64l6 9l-2 7l8 8M210 210l-8 6l-2 8l-9 5%22 stroke-width=%221%22/%3E%3Cpath d=%22M182 84l12 -7M187 89l9 -6M68 230l10 -5M72 235l8 -4M322 74l9 -8M230 262l11 -6M235 267l7 -4M150 230l8 7M384 192l8 -6M16 46l8 -5M256 110l10 -4M104 190l7 6M352 140l9 -3%22 stroke-width=%22.8%22/%3E%3C/g%3E%3Cg fill=%22none%22 stroke=%22%236F8F6E%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 opacity=%220.79%22%3E%3Cpath d=%22M26 268Q28.7 253.5 40 244Q32.7 233.1 34 220Q36.7 205.5 48 196Q42.0 185.7 44 174%22 stroke-width=%22.9%22/%3E%3Cg transform=%22translate(31 258) rotate(-150)%22%3E%3Cpath d=%22M0 0C3.0 -4.6 7.5 -4.1 10 0C7.5 4.1 3.0 4.6 0 0Z%22 fill=%22%239DBB97%22/%3E%3Cpath d=%22M1 0H8.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(40 244) rotate(-20)%22%3E%3Cpath d=%22M0 0C3.3 -5 8.2 -4.5 11 0C8.2 4.5 3.3 5 0 0Z%22 fill=%22%239DBB97%22/%3E%3Cpath d=%22M1 0H9.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(35 226) rotate(-160)%22%3E%3Cpath d=%22M0 0C3.0 -4.6 7.5 -4.1 10 0C7.5 4.1 3.0 4.6 0 0Z%22 fill=%22%239DBB97%22/%3E%3Cpath d=%22M1 0H8.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(43 208) rotate(-25)%22%3E%3Cpath d=%22M0 0C3.3 -5 8.2 -4.5 11 0C8.2 4.5 3.3 5 0 0Z%22 fill=%22%239DBB97%22/%3E%3Cpath d=%22M1 0H9.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(48 192) rotate(-150)%22%3E%3Cpath d=%22M0 0C2.7 -4.2 6.8 -3.8 9 0C6.8 3.8 2.7 4.2 0 0Z%22 fill=%22%239DBB97%22/%3E%3Cpath d=%22M1 0H7.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(44 178) rotate(-40)%22%3E%3Cpath d=%22M0 0C2.7 -4.2 6.8 -3.8 9 0C6.8 3.8 2.7 4.2 0 0Z%22 fill=%22%239DBB97%22/%3E%3Cpath d=%22M1 0H7.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(44 174) rotate(-95)%22%3E%3Cpath d=%22M0 0C2.4 -3.8 6.0 -3.4 8 0C6.0 3.4 2.4 3.8 0 0Z%22 fill=%22%239DBB97%22/%3E%3Cpath d=%22M1 0H6.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cpath d=%22M222 44Q231.2 35.0 244 34Q257.4 33.7 268 42Q278.2 32.7 292 32Q304.4 32.0 314 40%22 stroke-width=%22.9%22/%3E%3Cg transform=%22translate(229 41) rotate(-70)%22%3E%3Cpath d=%22M0 0C3.0 -4.6 7.5 -4.1 10 0C7.5 4.1 3.0 4.6 0 0Z%22 fill=%22%23A9C4A0%22/%3E%3Cpath d=%22M1 0H8.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(244 34) rotate(60)%22%3E%3Cpath d=%22M0 0C3.0 -4.6 7.5 -4.1 10 0C7.5 4.1 3.0 4.6 0 0Z%22 fill=%22%23A9C4A0%22/%3E%3Cpath d=%22M1 0H8.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(258 38) rotate(-75)%22%3E%3Cpath d=%22M0 0C3.3 -5 8.2 -4.5 11 0C8.2 4.5 3.3 5 0 0Z%22 fill=%22%23A9C4A0%22/%3E%3Cpath d=%22M1 0H9.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(274 40) rotate(55)%22%3E%3Cpath d=%22M0 0C3.0 -4.6 7.5 -4.1 10 0C7.5 4.1 3.0 4.6 0 0Z%22 fill=%22%23A9C4A0%22/%3E%3Cpath d=%22M1 0H8.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(289 33) rotate(-70)%22%3E%3Cpath d=%22M0 0C3.0 -4.6 7.5 -4.1 10 0C7.5 4.1 3.0 4.6 0 0Z%22 fill=%22%23A9C4A0%22/%3E%3Cpath d=%22M1 0H8.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(304 36) rotate(60)%22%3E%3Cpath d=%22M0 0C2.7 -4.2 6.8 -3.8 9 0C6.8 3.8 2.7 4.2 0 0Z%22 fill=%22%23A9C4A0%22/%3E%3Cpath d=%22M1 0H7.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(314 40) rotate(-10)%22%3E%3Cpath d=%22M0 0C2.7 -4 6.8 -3.6 9 0C6.8 3.6 2.7 4 0 0Z%22 fill=%22%23A9C4A0%22/%3E%3Cpath d=%22M1 0H7.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cpath d=%22M352 250Q342.4 242.2 340 230Q340.4 218.6 348 210Q338.8 203.2 336 192%22 stroke-width=%22.9%22/%3E%3Cg transform=%22translate(349 244) rotate(20)%22%3E%3Cpath d=%22M0 0C2.7 -4.2 6.8 -3.8 9 0C6.8 3.8 2.7 4.2 0 0Z%22 fill=%22%239DBB97%22/%3E%3Cpath d=%22M1 0H7.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(340 230) rotate(-170)%22%3E%3Cpath d=%22M0 0C3.0 -4.6 7.5 -4.1 10 0C7.5 4.1 3.0 4.6 0 0Z%22 fill=%22%239DBB97%22/%3E%3Cpath d=%22M1 0H8.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(346 218) rotate(15)%22%3E%3Cpath d=%22M0 0C2.7 -4.2 6.8 -3.8 9 0C6.8 3.8 2.7 4.2 0 0Z%22 fill=%22%239DBB97%22/%3E%3Cpath d=%22M1 0H7.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(342 202) rotate(-165)%22%3E%3Cpath d=%22M0 0C2.7 -4.2 6.8 -3.8 9 0C6.8 3.8 2.7 4.2 0 0Z%22 fill=%22%239DBB97%22/%3E%3Cpath d=%22M1 0H7.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(336 192) rotate(-100)%22%3E%3Cpath d=%22M0 0C2.4 -3.8 6.0 -3.4 8 0C6.0 3.4 2.4 3.8 0 0Z%22 fill=%22%239DBB97%22/%3E%3Cpath d=%22M1 0H6.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cpath d=%22M132 158Q138.6 151.1 148 150Q156.4 151.5 162 158%22 stroke-width=%22.9%22/%3E%3Cg transform=%22translate(137 155) rotate(-80)%22%3E%3Cpath d=%22M0 0C2.4 -3.8 6.0 -3.4 8 0C6.0 3.4 2.4 3.8 0 0Z%22 fill=%22%23A9C4A0%22/%3E%3Cpath d=%22M1 0H6.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(148 150) rotate(50)%22%3E%3Cpath d=%22M0 0C2.4 -3.8 6.0 -3.4 8 0C6.0 3.4 2.4 3.8 0 0Z%22 fill=%22%23A9C4A0%22/%3E%3Cpath d=%22M1 0H6.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(162 158) rotate(-20)%22%3E%3Cpath d=%22M0 0C2.4 -3.6 6.0 -3.2 8 0C6.0 3.2 2.4 3.6 0 0Z%22 fill=%22%23A9C4A0%22/%3E%3Cpath d=%22M1 0H6.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cpath d=%22M96 36Q92.9 46.2 84 52Q91.2 59.6 92 70Q88.9 80.2 80 86%22 stroke-width=%22.9%22/%3E%3Cg transform=%22translate(92 42) rotate(-30)%22%3E%3Cpath d=%22M0 0C2.7 -4.2 6.8 -3.8 9 0C6.8 3.8 2.7 4.2 0 0Z%22 fill=%22%23A9C4A0%22/%3E%3Cpath d=%22M1 0H7.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(84 52) rotate(170)%22%3E%3Cpath d=%22M0 0C2.7 -4.2 6.8 -3.8 9 0C6.8 3.8 2.7 4.2 0 0Z%22 fill=%22%23A9C4A0%22/%3E%3Cpath d=%22M1 0H7.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(90 62) rotate(-20)%22%3E%3Cpath d=%22M0 0C2.7 -4.2 6.8 -3.8 9 0C6.8 3.8 2.7 4.2 0 0Z%22 fill=%22%23A9C4A0%22/%3E%3Cpath d=%22M1 0H7.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(86 78) rotate(165)%22%3E%3Cpath d=%22M0 0C2.7 -4 6.8 -3.6 9 0C6.8 3.6 2.7 4 0 0Z%22 fill=%22%23A9C4A0%22/%3E%3Cpath d=%22M1 0H7.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(80 86) rotate(100)%22%3E%3Cpath d=%22M0 0C2.4 -3.6 6.0 -3.2 8 0C6.0 3.2 2.4 3.6 0 0Z%22 fill=%22%23A9C4A0%22/%3E%3Cpath d=%22M1 0H6.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cpath d=%22M196 262Q203.6 254.8 214 254Q224.4 254.8 232 262Q239.2 253.8 250 252%22 stroke-width=%22.9%22/%3E%3Cg transform=%22translate(203 259) rotate(-75)%22%3E%3Cpath d=%22M0 0C2.7 -4.2 6.8 -3.8 9 0C6.8 3.8 2.7 4.2 0 0Z%22 fill=%22%239DBB97%22/%3E%3Cpath d=%22M1 0H7.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(214 254) rotate(55)%22%3E%3Cpath d=%22M0 0C2.7 -4.2 6.8 -3.8 9 0C6.8 3.8 2.7 4.2 0 0Z%22 fill=%22%239DBB97%22/%3E%3Cpath d=%22M1 0H7.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(226 260) rotate(-70)%22%3E%3Cpath d=%22M0 0C2.7 -4.2 6.8 -3.8 9 0C6.8 3.8 2.7 4.2 0 0Z%22 fill=%22%239DBB97%22/%3E%3Cpath d=%22M1 0H7.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(240 257) rotate(50)%22%3E%3Cpath d=%22M0 0C2.7 -4 6.8 -3.6 9 0C6.8 3.6 2.7 4 0 0Z%22 fill=%22%239DBB97%22/%3E%3Cpath d=%22M1 0H7.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(250 252) rotate(-15)%22%3E%3Cpath d=%22M0 0C2.4 -3.6 6.0 -3.2 8 0C6.0 3.2 2.4 3.6 0 0Z%22 fill=%22%239DBB97%22/%3E%3Cpath d=%22M1 0H6.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cpath d=%22M374 84Q370.9 94.2 362 100Q369.2 107.6 370 118%22 stroke-width=%22.9%22/%3E%3Cg transform=%22translate(371 90) rotate(-25)%22%3E%3Cpath d=%22M0 0C2.4 -3.8 6.0 -3.4 8 0C6.0 3.4 2.4 3.8 0 0Z%22 fill=%22%239DBB97%22/%3E%3Cpath d=%22M1 0H6.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(362 100) rotate(175)%22%3E%3Cpath d=%22M0 0C2.7 -4.2 6.8 -3.8 9 0C6.8 3.8 2.7 4.2 0 0Z%22 fill=%22%239DBB97%22/%3E%3Cpath d=%22M1 0H7.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(368 110) rotate(-15)%22%3E%3Cpath d=%22M0 0C2.4 -3.8 6.0 -3.4 8 0C6.0 3.4 2.4 3.8 0 0Z%22 fill=%22%239DBB97%22/%3E%3Cpath d=%22M1 0H6.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(370 118) rotate(80)%22%3E%3Cpath d=%22M0 0C2.4 -3.6 6.0 -3.2 8 0C6.0 3.2 2.4 3.6 0 0Z%22 fill=%22%239DBB97%22/%3E%3Cpath d=%22M1 0H6.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cpath d=%22M170 96Q176.6 89.1 186 88Q194.4 89.5 200 96%22 stroke-width=%22.9%22/%3E%3Cg transform=%22translate(176 93) rotate(-80)%22%3E%3Cpath d=%22M0 0C2.4 -3.8 6.0 -3.4 8 0C6.0 3.4 2.4 3.8 0 0Z%22 fill=%22%239DBB97%22/%3E%3Cpath d=%22M1 0H6.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(186 88) rotate(50)%22%3E%3Cpath d=%22M0 0C2.4 -3.8 6.0 -3.4 8 0C6.0 3.4 2.4 3.8 0 0Z%22 fill=%22%239DBB97%22/%3E%3Cpath d=%22M1 0H6.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cg transform=%22translate(200 96) rotate(-20)%22%3E%3Cpath d=%22M0 0C2.4 -3.6 6.0 -3.2 8 0C6.0 3.2 2.4 3.6 0 0Z%22 fill=%22%239DBB97%22/%3E%3Cpath d=%22M1 0H6.5%22 stroke-width=%22.5%22/%3E%3C/g%3E%3Cpath d=%22M300 150q2 -9 -1 -16M304 150q4 -7 6 -14M296 150q-4 -6 -7 -12M118 240q1 -8 -2 -14M122 240q4 -6 5 -12M20 120q2 -8 0 -14M24 120q4 -6 6 -11M262 196q1 -7 -1 -12M266 196q3 -5 5 -10%22 stroke-width=%22.9%22/%3E%3C/g%3E%3C/svg%3E");mix-blend-mode:multiply;box-shadow:inset 0 0 7px 3px #fff}
+.muro::before{top:-24px;left:-22px;right:-22px;bottom:-26px;border-radius:46px 30px 52px 34px/34px 50px 30px 48px}
+.vineta::after{top:-10px;left:-12px;right:-12px;bottom:-10px;border-radius:26px 16px 30px 18px/18px 28px 16px 26px}
+.muro .vineta::after{display:none}
+/* muro:fin */
+.cartela{display:inline-block;align-self:flex-start;background:var(--acento-claro);color:var(--tinta);border:1.5px solid var(--tinta);padding:5px 12px;font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;line-height:1.35}
+.bocadillo{position:relative;box-sizing:border-box;background:var(--papel-claro);border:1.5px solid var(--tinta);border-radius:36px;margin-bottom:26px}
+.bocadillo::after{content:"";position:absolute;left:50%;bottom:-13px;width:24px;height:24px;margin-left:-40px;background:var(--papel-claro);border-right:1.5px solid var(--tinta);border-bottom:1.5px solid var(--tinta);transform:skewX(28deg) rotate(45deg)}
+/* El colibrí: se sostiene en el aire y bate las alas.
+   Todo lo que se mueve sin parar en la página va a saltitos (steps), unas diez veces por segundo:
+   a ese tamaño no se nota, y el navegador no tiene que pintar en cada fotograma. Con movimiento
+   continuo la página llegó a dejar el ordenador sin respuesta. */
+.colibri{animation:colibri-flota 3.2s steps(16) infinite}
+/* Las alas saltan entre dos posturas unas diez veces por segundo, en vez de moverse en cada
+   fotograma: se ve el mismo aleteo y el navegador pinta seis veces menos. */
+.ala{transform-box:view-box;transform-origin:291px 246px;animation:colibri-ala .1s steps(2,jump-none) infinite alternate}
+.ala-atras{transform-origin:298px 242px;animation-delay:-.04s}
+.zumbido{animation:colibri-zumbido .7s steps(4) infinite alternate}
+@keyframes colibri-flota{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-7px)}}
+@keyframes colibri-ala{from{transform:rotate(8deg) scaleY(1)}to{transform:rotate(-6deg) scaleY(-.5)}}
+@keyframes colibri-zumbido{from{opacity:.9}to{opacity:.15}}
+@media (prefers-reduced-motion: reduce){.colibri,.ala,.zumbido{animation:none}}
+/* Más juguetón: letra de historieta, trazo a mano, viñetas torcidas, globos */
+.papel h1,.papel h2,.papel h3{font-family:'Balsamiq Sans','Bricolage Grotesque','Trebuchet MS',sans-serif}
+.idioma:hover{transform:rotate(-2deg) scale(1.05);position:relative;z-index:2}
+/* Sitio para que el botón, al inclinarse, no quede debajo de lo que viene después. */
+.idiomas{padding-bottom:12px !important}
+.vineta{border-radius:14px 3px 12px 4px/4px 12px 3px 14px}
+.cartela{font-family:'Balsamiq Sans','Nunito',sans-serif;border-radius:3px 9px 4px 10px/9px 4px 10px 3px;box-shadow:3px 3px 0 var(--tinta)}
+.numero{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;width:58px;height:58px;font-size:34px;line-height:1;background:#F6C833;color:var(--tinta);border:1.5px solid var(--tinta);border-radius:50% 46% 52% 48%/48% 52% 46% 50%;transform:rotate(-6deg);margin:-44px 0 0 -8px;box-shadow:3px 3px 0 var(--tinta)}
+.globo{position:relative;box-sizing:border-box;background:var(--papel-claro);border:1.5px solid var(--tinta);border-radius:26px 30px 24px 32px/30px 24px 32px 26px}
+.globo::after{content:"";position:absolute;left:34px;bottom:-11px;width:18px;height:18px;background:var(--papel-claro);border-right:1.5px solid var(--tinta);border-bottom:1.5px solid var(--tinta);transform:skewX(24deg) rotate(45deg)}
+.globo:nth-child(even){margin-left:28px}
+.globo:nth-child(even)::after{left:auto;right:40px;transform:skewX(-24deg) rotate(45deg)}
+.torito{display:block;width:100%;height:auto}
+.torito-boton{align-self:center;width:min(320px,78%);padding:0;border:0;background:none;cursor:pointer;transition:transform .18s}
+.torito-boton:hover{transform:rotate(-2deg) scale(1.04)}
+@media (prefers-reduced-motion: reduce){.torito-boton{transition:none}}
+.flotante{animation:flota 5s steps(20) infinite}
+.flotante-2{animation-duration:6.5s;animation-delay:-2s}
+.ala-mini{transform-box:fill-box;transform-origin:100% 100%;animation:colibri-ala .1s steps(2,jump-none) infinite alternate}
+@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion: reduce){.flotante,.ala-mini{animation:none}.idioma{transition:none}}
+/* Carrusel del colibrí: el dibujo y tres vídeos. Se desliza con el dedo, con las flechas o con los nombres.
+   Los vídeos van puestos directamente; cada uno se pide al acercarse a su hoja. */
+.carrusel-pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;border-radius:26px 26px 4px 4px}
+.carrusel-pista::-webkit-scrollbar{display:none}
+.carrusel-pista:focus-visible{outline:3px solid var(--tinta);outline-offset:4px}
+.carrusel-hoja{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:center;display:flex;flex-direction:column}
+.carrusel-hoja figcaption{padding:12px 4px 0;font-size:17px;line-height:1.45;color:var(--tinta);text-wrap:pretty}
+.carrusel-hoja figcaption strong{font-family:'Balsamiq Sans','Trebuchet MS',sans-serif;margin-right:6px}
+.carrusel-mando{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding-top:14px}
+.carrusel-flecha,.carrusel-punto{font:inherit;font-weight:700;font-size:15px;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:6px 14px;border:1.5px solid var(--tinta);background:var(--papel);color:var(--tinta);cursor:pointer;border-radius:255px 15px 225px 15px/15px 225px 15px 255px}
+.carrusel-flecha{padding:6px;border-radius:50%}
+.carrusel-punto[aria-current="true"]{background:var(--tinta);color:var(--papel)}
+.video{aspect-ratio:560/520;border:1.8px solid var(--tinta);border-radius:24px;overflow:hidden;background:var(--tinta);box-sizing:border-box}
+.video iframe{width:100%;height:100%;border:0;display:block}
+@media (prefers-reduced-motion: reduce){.carrusel-pista{scroll-behavior:auto}}
+@media (prefers-contrast: more){.carrusel-flecha,.carrusel-punto,.video{border-width:2.5px}}
+/* El sensor de pulso, dicho a las claras. Sin directo, los corazones siguen latiendo pero en gris. */
+.cz-apagado{filter:grayscale(1);opacity:.55}
+.sensor-estado{display:flex;flex-direction:column;gap:8px}
+.sensor-ahora{margin:0;display:inline-flex;align-items:center;gap:8px;font-size:16px;color:var(--tinta);background:var(--papel-claro);border:1.5px solid var(--tinta);border-radius:999px;padding:4px 14px 4px 10px;align-self:flex-start}
+.sensor-luz{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--tinta);background:#B9B4C4;flex:0 0 auto}
+[data-estado="streaming"] .sensor-luz{background:#2FA39B;animation:sensor-luz 1.2s steps(4) infinite}
+[data-estado="connecting"] .sensor-luz,[data-estado="reconnecting"] .sensor-luz,[data-estado="buffering"] .sensor-luz{background:var(--acento);animation:sensor-luz .7s steps(3) infinite}
+[data-estado="no_contact"] .sensor-luz,[data-estado="lost"] .sensor-luz{background:#F0806B}
+@keyframes sensor-luz{50%{opacity:.35}}
+.sensor-recorrido{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.sensor-recorrido li{font-size:14px;padding:3px 10px;border:1px solid var(--tinta);border-radius:999px;background:var(--papel-claro);color:var(--tinta)}
+.sensor-recorrido li[aria-current="step"]{background:var(--tinta);color:var(--papel);font-weight:700}
+@media (prefers-reduced-motion: reduce){.sensor-luz{animation:none !important}}
+/* El colibrí que acompaña. No se puede tocar ni tapa nada que se pueda pulsar. */
+.pajaro{position:fixed;left:0;top:0;z-index:50;pointer-events:none;will-change:transform;transition:opacity .5s}
+.pajaro-ajeno{z-index:49}
+.pajaro.asoma{opacity:.6}
+/* Cuando hay muchos, los que llevan más rato quietos pasan al fondo: pequeños y translúcidos. */
+.pajaro.fondo{z-index:48;opacity:var(--pajaro-tenue,.4);filter:saturate(.55)}
+.pajaro.fondo .ala-mini{animation-duration:.22s}
+.pajaro svg{display:block;transition:transform .12s}
+.pajaro.al-reves svg{transform:scaleX(-1)}
+.pajaro.veloz .ala-mini{animation-duration:.06s}
+.pajaro .c-cuerpo{fill:var(--c-cuerpo,#9A9FAB)}
+.pajaro .c-cabeza{fill:var(--c-cabeza,#0F52BA)}
+.pajaro .c-ala{fill:var(--c-ala,#C9BCE8)}
+.pajaro .c-pecho{fill:var(--c-pecho,#D9508A)}
+.pajaro .c-cola{fill:var(--c-cola,#6F7480)}
+@media (prefers-reduced-motion: reduce){.pajaro{display:none !important}}
+/* Escribir a Adrián (WhatsApp, Telegram, Instagram) mientras Beija Flor no puede escuchar. */
+.escribir{display:flex;flex-direction:column;align-items:center;gap:14px;border-top:1.5px dashed var(--tinta);padding-top:18px;margin-top:4px}
+.escribir p{margin:0;font-size:18px;color:var(--tinta);text-wrap:pretty}
+.escribir-botones{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.escribir a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:19px;min-height:52px;padding:10px 22px 10px 16px;border:1.5px solid var(--tinta);color:var(--tinta);box-shadow:4px 4px 0 var(--tinta);border-radius:255px 15px 225px 15px/15px 225px 15px 255px}
+.escribir a:hover{color:var(--tinta);filter:brightness(.94)}
+.escribir a:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--tinta)}
+.escribir-whatsapp{background:#BDE8C4}.escribir-telegram{background:#BFE0F5}.escribir-instagram{background:#F6C9DC}
+/* Legibilidad primero: el texto va siempre sobre fondo liso. Con «más contraste» se quita el adorno. */
+@media (prefers-contrast: more){.vineta::after,.muro::before{display:none}.vineta,.globo,.bocadillo,.cartela,.idioma,.voz{border-width:2.5px}.papel section{background-image:none !important}}
+/* En el móvil la cabecera no se come la primera pantalla: del menú queda «Hablemos»
+   (las otras partes vienen justo debajo) y los idiomas van en una lista desplegable. */
+@media (max-width: 640px){
+.menu-seccion{display:none}
+.idiomas>a.idioma,.idiomas>.temas{display:none}
+.idioma-movil{display:flex}
+}
+/* El corazón de «Quién está detrás» late como uno de verdad: primero se encogen las aurículas,
+   después los ventrículos (hacia la base, girando un poco) y con ellos se hinchan las arterias.
+   Un latido dura --latido segundos: ahí se enchufa el pulso real. */
+.corazon{display:block;width:100%;height:auto;overflow:visible}
+.cz-auriculas,.cz-ventriculos,.cz-arterias{transform-box:view-box;animation-duration:var(--latido,.92s);animation-timing-function:steps(3);animation-iteration-count:infinite}
+.cz-auriculas{animation-name:cz-auriculas}
+.cz-ventriculos{transform-origin:170px 132px;animation-name:cz-ventriculos}
+.cz-arterias{transform-origin:170px 128px;animation-name:cz-arterias}
+@keyframes cz-auriculas{0%,100%{transform:scale(1)}10%{transform:scale(.9)}32%{transform:scale(1.05)}64%{transform:scale(1.02)}}
+@keyframes cz-ventriculos{0%,100%{transform:rotate(0deg) scale(1,1)}12%{transform:rotate(0deg) scale(1.035,1.035)}32%{transform:rotate(-2.5deg) scale(.9,.86)}46%{transform:rotate(-1.5deg) scale(.93,.9)}72%{transform:rotate(0deg) scale(1,1)}}
+@keyframes cz-arterias{0%,16%,100%{transform:scale(1)}36%{transform:scale(1.04)}66%{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){.cz-auriculas,.cz-ventriculos,.cz-arterias{animation:none}}
+/* El corazón del torito se ve por una ventana en el pecho. Con cada latido la ventana da
+   un golpecito y sale de ella una onda clara. Va al mismo ritmo que el corazón de dentro. */
+.cz-ventana,.cz-onda{transform-box:view-box;transform-origin:127px 80px;animation-duration:var(--latido,.92s);animation-iteration-count:infinite}
+.cz-ventana{animation-name:cz-ventana;animation-timing-function:steps(3)}
+.cz-onda{opacity:0;animation-name:cz-onda;animation-timing-function:steps(5)}
+@keyframes cz-ventana{0%,14%,100%{transform:scale(1)}32%{transform:scale(1.07)}56%{transform:scale(1)}}
+@keyframes cz-onda{0%,26%{transform:scale(1);opacity:0}34%{opacity:.75}100%{transform:scale(1.55);opacity:0}}
+@media (prefers-reduced-motion: reduce){.cz-ventana,.cz-onda{animation:none}}
+.galeria{--n:3;--hueco:14px;--por-fila:2;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--hueco);margin-top:6px}
+.galeria-foto{display:block;flex:0 0 auto;width:calc((100% - (var(--por-fila) - 1)*var(--hueco))/var(--por-fila) - .5px);min-width:0;padding:0;margin:0;border:1.8px solid var(--tinta);border-radius:18px;overflow:hidden;background:var(--papel-tostado);cursor:zoom-in;box-sizing:border-box}
+.galeria-foto img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.galeria-foto:hover,.galeria-foto:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+@media(min-width:760px){.galeria{--por-fila:var(--n)}}
+@media(max-width:420px){.galeria{--hueco:10px}.galeria-foto{border-radius:14px}}
+#visor{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0C0A14;color:var(--tinta);overflow:hidden}
+#visor[open]{display:flex;flex-direction:column}
+#visor::backdrop{background:#0C0A14}
+#visor-foto{flex:1 1 0;min-height:0;width:100%;object-fit:contain;cursor:zoom-out;touch-action:pan-y}
+.visor-mando{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--papel);border-top:1.8px solid var(--tinta);font-weight:700;font-size:18px}
+.visor-boton{min-width:52px;min-height:48px;padding:6px 16px;border:1.8px solid var(--tinta);border-radius:999px;background:var(--papel-claro);color:var(--tinta);font:inherit;font-size:20px;cursor:pointer}
+.visor-boton:hover,.visor-boton:focus-visible{background:var(--tinta);color:var(--papel)}
+.visor-cerrar{font-size:18px;margin-inline-start:10px}
+#visor-cuenta{min-width:3.2em;text-align:center}
+.idioma-cerrada{cursor:default}
+.idioma-cerrada:hover{transform:none}
+/* El selector de idioma: un botón pequeño en la cabecera. El árbol de lenguas solo sale al tocarlo:
+   en pantalla grande cae debajo del botón; en el móvil sube desde abajo como una hoja. */
+.lenguas{position:relative}
+.lenguas-boton{display:inline-flex;align-items:center;gap:7px;list-style:none;font-size:15px;min-height:44px;padding:6px 10px 6px 12px;user-select:none}
+.lenguas-boton::-webkit-details-marker{display:none}
+.lenguas-codigo{display:none}
+.lenguas-cuenta{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--tinta);color:var(--papel);font-size:13px;box-sizing:border-box}
+.lenguas[open] .lenguas-boton{background:var(--tinta);color:var(--papel)}
+.lenguas[open] .lenguas-cuenta{background:var(--papel);color:var(--tinta)}
+.lenguas-panel{position:absolute;top:calc(100% + 10px);inset-inline-end:0;z-index:60;width:min(720px,calc(100vw - 48px));max-height:min(74vh,640px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;padding:18px;display:flex;flex-direction:column;gap:14px;text-align:start;font-weight:400;background:var(--papel-claro);border:1.8px solid var(--tinta);border-radius:18px;box-shadow:5px 6px 0 rgba(42,36,64,.22);animation:lenguas-cae .16s ease-out}
+@keyframes lenguas-cae{from{opacity:0;transform:translateY(-8px)}}
+@keyframes lenguas-sube{from{transform:translateY(100%)}}
+@keyframes lenguas-velo{from{opacity:0}}
+.lenguas-cerrar{display:none}
+.lenguas-tuyas{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:20px}
+.lenguas-tuyas .idioma{font-size:18px;min-height:48px;padding:8px 20px}
+#lenguas-busca{font:inherit;font-size:17px;min-height:46px;width:100%;box-sizing:border-box;padding:8px 14px;border:1.5px solid var(--tinta);border-radius:14px;background:var(--papel);color:var(--tinta)}
+.lenguas-arbol{display:flex;flex-wrap:wrap;gap:14px 22px}
+.lenguas-familia{flex:1 1 300px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.lenguas-chica{flex:1 1 105px}
+.lenguas-familia h3{margin:0;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.lenguas-rama{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-inline-start:6px;padding-inline-start:16px;border-inline-start:2px solid var(--tinta)}
+.lenguas-rama::before{content:"";position:absolute;inset-inline-start:0;top:22px;width:11px;border-top:2px solid var(--tinta)}
+.lenguas-rama-nombre{flex-basis:100%;font-size:13px;font-weight:700;opacity:.75}
+.lenguas [hidden]{display:none !important}
+@media (max-width:900px){.lenguas-nombre{display:none}.lenguas-codigo{display:inline}}
+@media (max-width:640px){
+.lenguas{position:static}
+.lenguas[open]::before{content:"";position:fixed;inset:0;z-index:59;background:rgba(42,36,64,.5);animation:lenguas-velo .2s ease-out}
+.lenguas-panel{position:fixed;inset:auto 0 0 0;top:auto;width:100%;max-height:86vh;padding:16px 16px calc(18px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;border-width:1.8px 0 0;box-shadow:0 -6px 24px rgba(42,36,64,.25);animation:lenguas-sube .24s cubic-bezier(.2,.8,.2,1)}
+.lenguas-panel::before{content:"";align-self:center;flex:none;width:44px;height:5px;border-radius:999px;background:var(--tinta);opacity:.35}
+.lenguas-cerrar{display:grid;place-items:center;position:absolute;top:10px;inset-inline-end:12px;width:44px;height:44px;border:0;background:none;color:var(--tinta);font:inherit;font-size:20px;cursor:pointer}
+.lenguas-rama .idioma{font-size:16px}
+html.lenguas-abierta{overflow:hidden}
+}
+@media (prefers-reduced-motion: reduce){.lenguas-panel,.lenguas[open]::before{animation:none}}
+/* El buzón: dejar un mensaje escrito o de voz sin teléfono, y pedir un idioma que falta. */
+.buzon-trampa{position:absolute !important;left:-9999px;width:1px;height:1px;opacity:0}
+.buzon-estado{margin:0;min-height:1.2em;font-weight:700}
+.buzon-estado:empty{display:none}
+.lenguas-falta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:12px;border-top:1.5px dashed var(--tinta)}
+.lenguas-falta label{font-weight:700;font-size:16px}
+.lenguas-falta input[type=text]{flex:1 1 180px;min-width:0}
+.lenguas-falta .buzon-estado{flex-basis:100%}
+.buzon input[type=text],.buzon textarea{font:inherit;font-size:17px;min-height:46px;box-sizing:border-box;padding:8px 14px;border:1.5px solid var(--tinta);border-radius:14px;background:var(--papel);color:var(--tinta)}
+.dejar{width:100%;max-width:620px;box-sizing:border-box;padding:26px;display:flex;flex-direction:column;gap:12px;text-align:start}
+.dejar h3{margin:0;font-family:'Balsamiq Sans','Bricolage Grotesque','Trebuchet MS',sans-serif;font-weight:700;font-size:26px}
+.dejar p{margin:0;font-size:18px;text-wrap:pretty}
+.dejar form{display:flex;flex-direction:column;gap:10px}
+.dejar label{font-weight:700;font-size:16px}
+.dejar textarea{width:100%;resize:vertical}
+.dejar input[type=text]{width:100%}
+.dejar-voz{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.dejar-voz[hidden]{display:none}
+.dejar-grabar{display:inline-flex;align-items:center;gap:8px}
+.dejar-grabar>span:first-child{color:#C8322B}
+.dejar-grabar[aria-pressed="true"]>span:first-child{animation:dejar-late 1s ease-in-out infinite}
+@keyframes dejar-late{50%{opacity:.25}}
+.dejar-oir{flex:1 1 220px;min-width:0;height:44px}
+.dejar-ver{flex:1 1 100%;width:100%;max-width:360px;border:1.5px solid var(--tinta);border-radius:14px;background:#000}
+.admin video{width:100%;max-width:480px;border-radius:14px;background:#000}
+.dejar-trans{display:flex;flex-direction:column;gap:6px}
+.dejar-trans[hidden]{display:none}
+.dejar-trans-si{display:flex;align-items:center;gap:10px;cursor:pointer}
+.dejar-trans-si input{width:22px;height:22px;accent-color:var(--tinta)}
+.dejar .dejar-trans-nota{font-size:15px;opacity:.75}
+.dejar .dejar-trans-estado{font-size:15px;font-weight:700}
+.dejar .dejar-trans-texto{padding:10px 14px;border:1.5px dashed var(--tinta);border-radius:14px;white-space:pre-wrap;max-height:220px;overflow:auto}
+.admin-trans{white-space:pre-wrap;border-inline-start:3px solid var(--tinta);padding-inline-start:12px}
+.dejar-enviar{align-self:flex-start;font-size:17px;padding:10px 24px}
+@media (prefers-reduced-motion: reduce){.dejar-grabar[aria-pressed="true"]>span:first-child{animation:none}}
+/* La trastienda (/admin) */
+.admin{max-width:760px}
+.admin .fila{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.admin-dentro{display:flex;flex-direction:column;gap:16px}
+.admin input[type=password]{font:inherit;min-height:46px;padding:8px 14px;border:1.5px solid var(--tinta);border-radius:14px}
+.admin-texto{white-space:pre-wrap;font-size:19px}
+.admin-visto{opacity:.6}
+.admin-pedido{display:inline-block;margin:0 10px 6px 0}
+.admin audio{width:100%}
