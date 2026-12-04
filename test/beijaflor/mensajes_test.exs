@@ -183,11 +183,11 @@ defmodule Beijaflor.MensajesTest do
 
     html = conn |> get("/?lang=de") |> html_response(200)
     assert html =~ ~s(id="dejar")
-    assert html =~ "Kein Telefon? Schreib hier"
-    # Con móvil y sin móvil van en dos pestañas de la misma caja.
+    assert html =~ "Kein Telefon, oder du willst WhatsApp"
+    # «Por una app» y «aquí mismo» van en dos pestañas de la misma caja.
     assert html =~ ~s(id="contacto")
-    assert html =~ "Mit Handy"
-    assert html =~ "Ohne Handy"
+    assert html =~ "Per App"
+    assert html =~ "Gleich hier"
     assert html =~ ~s(aria-controls="dejar")
     assert html =~ "Fehlt deine Sprache?"
     assert html =~ ~s(name="tipo" value="idioma")

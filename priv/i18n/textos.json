@@ -150,7 +150,7 @@
   "dEnviar": "إرسال",
   "dGracias": "شكرًا. وصلت الرسالة.",
   "dH": "اترك لنا رسالة",
-  "dP": "بلا هاتف؟ اكتب هنا أو سجّل صوتك من أي حاسوب. تبقى الرسالة محفوظة لـ Beija Flor.",
+  "dP": "بلا هاتف، أو لا تريد استعمال واتساب وما شابهه؟ اكتب هنا أو سجّل صوتك أو فيديو من أي حاسوب. تبقى الرسالة محفوظة لـ Beija Flor.",
   "dTexto": "رسالتك",
   "dContacto": "كيف نردّ عليك (إن شئت)",
   "dGrabar": "سجّل صوتك",
@@ -158,8 +158,8 @@
   "dVideo": "سجّل فيديو",
   "dTrans": "اكتب ما أقوله وأنا أتكلم",
   "dTransNota": "يتمّ ذلك على هذا الحاسوب: صوتك لا يُرسَل إلى أي شركة. في المرة الأولى يُنزَّل نحو 100 ميغابايت وقد يستغرق ذلك وقتًا. قد يحتوي النص على أخطاء.",
-  "cCon": "معي هاتف",
-  "cSin": "بلا هاتف"
+  "cCon": "عبر تطبيق",
+  "cSin": "هنا مباشرة"
  },
  "ca": {
   "alt": "Un colibrí s'acosta a una flor en un paisatge ampli i tranquil, amb altiplans al fons i un sol gran",
@@ -312,7 +312,7 @@
   "dEnviar": "Envia",
   "dGracias": "Gràcies. Ha arribat.",
   "dH": "Deixa'ns un missatge",
-  "dP": "Sense telèfon? Escriu aquí o grava la teva veu, des de qualsevol ordinador. El missatge queda guardat per a Beija Flor.",
+  "dP": "No tens telèfon, o prefereixes no fer servir WhatsApp i aquestes apps? Escriu aquí o grava't, amb veu o amb vídeo, des de qualsevol ordinador. El missatge queda guardat per a Beija Flor.",
   "dTexto": "El teu missatge",
   "dContacto": "Com et responem (si vols)",
   "dGrabar": "Grava la veu",
@@ -320,8 +320,8 @@
   "dVideo": "Grava vídeo",
   "dTrans": "Escriure el que dic mentre parlo",
   "dTransNota": "Es fa en aquest ordinador: la teva veu no s'envia a cap empresa. La primera vegada descarrega uns 100 MB i pot trigar. El text pot tenir errors.",
-  "cCon": "Amb mòbil",
-  "cSin": "Sense mòbil"
+  "cCon": "Per una app",
+  "cSin": "Aquí mateix"
  },
  "de": {
   "alt": "Ein Kolibri nähert sich einer Blume in einer weiten, ruhigen Landschaft mit Tafelbergen im Hintergrund und einer großen Sonne",
@@ -474,7 +474,7 @@
   "dEnviar": "Senden",
   "dGracias": "Danke. Ist angekommen.",
   "dH": "Hinterlass uns eine Nachricht",
-  "dP": "Kein Telefon? Schreib hier oder nimm deine Stimme auf, von jedem Computer aus. Die Nachricht bleibt für Beija Flor gespeichert.",
+  "dP": "Kein Telefon, oder du willst WhatsApp und Co. lieber nicht benutzen? Schreib hier oder nimm dich auf, mit Stimme oder Video, von jedem Computer aus. Die Nachricht bleibt für Beija Flor gespeichert.",
   "dTexto": "Deine Nachricht",
   "dContacto": "Wie wir dir antworten können (wenn du willst)",
   "dGrabar": "Stimme aufnehmen",
@@ -482,8 +482,8 @@
   "dVideo": "Video aufnehmen",
   "dTrans": "Mitschreiben, was ich sage",
   "dTransNota": "Das passiert auf diesem Computer: Deine Stimme geht an keine Firma. Beim ersten Mal werden etwa 100 MB geladen, das kann dauern. Der Text kann Fehler enthalten.",
-  "cCon": "Mit Handy",
-  "cSin": "Ohne Handy"
+  "cCon": "Per App",
+  "cSin": "Gleich hier"
  },
  "en": {
   "alt": "A hummingbird approaches a flower in a wide, calm landscape with mesas in the distance and a large sun",
@@ -636,7 +636,7 @@
   "dEnviar": "Send",
   "dGracias": "Thank you. It arrived.",
   "dH": "Leave us a message",
-  "dP": "No phone? Write here or record your voice, from any computer. The message stays saved for Beija Flor.",
+  "dP": "No phone, or you'd rather not use WhatsApp and those apps? Write here or record yourself, voice or video, from any computer. The message stays saved for Beija Flor.",
   "dTexto": "Your message",
   "dContacto": "How we can answer you (if you want)",
   "dGrabar": "Record voice",
@@ -644,8 +644,8 @@
   "dVideo": "Record video",
   "dTrans": "Write down what I say as I speak",
   "dTransNota": "This happens on this computer: your voice is not sent to any company. The first time it downloads about 100 MB and may take a while. The text may contain mistakes.",
-  "cCon": "With a phone",
-  "cSin": "Without a phone"
+  "cCon": "With an app",
+  "cSin": "Right here"
  },
  "es": {
   "alt": "Un colibrí se acerca a una flor en un paisaje amplio y tranquilo, con mesetas al fondo y un sol grande",
@@ -798,7 +798,7 @@
   "dEnviar": "Enviar",
   "dGracias": "Gracias. Ha llegado.",
   "dH": "Déjanos un mensaje",
-  "dP": "¿Sin teléfono? Escribe aquí o graba tu voz, desde cualquier ordenador. El mensaje se queda guardado para Beija Flor.",
+  "dP": "¿No tienes teléfono, o prefieres no usar WhatsApp y esas apps? Escribe aquí o grábate, con voz o con vídeo, desde cualquier ordenador. El mensaje se queda guardado para Beija Flor.",
   "dTexto": "Tu mensaje",
   "dContacto": "Cómo te respondemos (si quieres)",
   "dGrabar": "Grabar voz",
@@ -806,8 +806,8 @@
   "dVideo": "Grabar vídeo",
   "dTrans": "Escribir lo que digo mientras hablo",
   "dTransNota": "Se hace en este ordenador: tu voz no se manda a ninguna empresa. La primera vez descarga unos 100 MB y puede tardar. El texto puede tener errores.",
-  "cCon": "Con móvil",
-  "cSin": "Sin móvil"
+  "cCon": "Por una app",
+  "cSin": "Aquí mismo"
  },
  "fr": {
   "alt": "Un colibri s'approche d'une fleur dans un paysage vaste et calme, avec des mesas au loin et un grand soleil",
@@ -960,7 +960,7 @@
   "dEnviar": "Envoyer",
   "dGracias": "Merci. C'est arrivé.",
   "dH": "Laisse-nous un message",
-  "dP": "Pas de téléphone ? Écris ici ou enregistre ta voix, depuis n'importe quel ordinateur. Le message reste gardé pour Beija Flor.",
+  "dP": "Pas de téléphone, ou tu préfères ne pas utiliser WhatsApp et ces applis ? Écris ici ou enregistre-toi, en audio ou en vidéo, depuis n'importe quel ordinateur. Le message reste gardé pour Beija Flor.",
   "dTexto": "Ton message",
   "dContacto": "Comment te répondre (si tu veux)",
   "dGrabar": "Enregistrer la voix",
@@ -968,8 +968,8 @@
   "dVideo": "Enregistrer une vidéo",
   "dTrans": "Écrire ce que je dis pendant que je parle",
   "dTransNota": "Cela se fait sur cet ordinateur : ta voix n'est envoyée à aucune entreprise. La première fois, environ 100 Mo sont téléchargés et cela peut prendre du temps. Le texte peut contenir des erreurs.",
-  "cCon": "Avec téléphone",
-  "cSin": "Sans téléphone"
+  "cCon": "Par une appli",
+  "cSin": "Ici même"
  },
  "hi": {
   "alt": "एक हमिंगबर्ड खुले, शांत परिदृश्य में एक फूल के पास आ रही है; दूर पठार और एक बड़ा सूरज",
@@ -1122,7 +1122,7 @@
   "dEnviar": "भेजें",
   "dGracias": "धन्यवाद। संदेश पहुँच गया।",
   "dH": "हमारे लिए संदेश छोड़िए",
-  "dP": "फ़ोन नहीं है? किसी भी कंप्यूटर से यहाँ लिखिए या अपनी आवाज़ रिकॉर्ड कीजिए। संदेश Beija Flor के लिए सुरक्षित रहेगा।",
+  "dP": "फ़ोन नहीं है, या WhatsApp जैसे ऐप इस्तेमाल नहीं करना चाहते? किसी भी कंप्यूटर से यहाँ लिखिए या अपनी आवाज़ या वीडियो रिकॉर्ड कीजिए। संदेश Beija Flor के लिए सुरक्षित रहेगा।",
   "dTexto": "आपका संदेश",
   "dContacto": "हम आपको कैसे जवाब दें (अगर चाहें)",
   "dGrabar": "आवाज़ रिकॉर्ड करें",
@@ -1130,8 +1130,8 @@
   "dVideo": "वीडियो रिकॉर्ड करें",
   "dTrans": "जो मैं बोलूँ उसे लिखते जाएँ",
   "dTransNota": "यह इसी कंप्यूटर पर होता है: आपकी आवाज़ किसी कंपनी को नहीं भेजी जाती। पहली बार लगभग 100 MB डाउनलोड होता है और समय लग सकता है। लिखे हुए में गलतियाँ हो सकती हैं।",
-  "cCon": "फ़ोन है",
-  "cSin": "फ़ोन नहीं है"
+  "cCon": "ऐप से",
+  "cSin": "यहीं पर"
  },
  "it": {
   "alt": "Un colibrì si avvicina a un fiore in un paesaggio ampio e tranquillo, con altopiani sullo sfondo e un grande sole",
@@ -1284,7 +1284,7 @@
   "dEnviar": "Invia",
   "dGracias": "Grazie. È arrivato.",
   "dH": "Lasciaci un messaggio",
-  "dP": "Senza telefono? Scrivi qui o registra la tua voce, da qualsiasi computer. Il messaggio resta salvato per Beija Flor.",
+  "dP": "Non hai il telefono, o preferisci non usare WhatsApp e quelle app? Scrivi qui o registrati, con la voce o in video, da qualsiasi computer. Il messaggio resta salvato per Beija Flor.",
   "dTexto": "Il tuo messaggio",
   "dContacto": "Come possiamo risponderti (se vuoi)",
   "dGrabar": "Registra la voce",
@@ -1292,8 +1292,8 @@
   "dVideo": "Registra un video",
   "dTrans": "Scrivere quello che dico mentre parlo",
   "dTransNota": "Avviene su questo computer: la tua voce non viene inviata a nessuna azienda. La prima volta scarica circa 100 MB e può volerci un po'. Il testo può contenere errori.",
-  "cCon": "Con il telefono",
-  "cSin": "Senza telefono"
+  "cCon": "Con un'app",
+  "cSin": "Proprio qui"
  },
  "ja": {
   "alt": "広く穏やかな風景の中で、ハチドリが花に近づいている。遠くに台地、大きな太陽",
@@ -1446,7 +1446,7 @@
   "dEnviar": "送信",
   "dGracias": "ありがとうございます。届きました。",
   "dH": "メッセージを残す",
-  "dP": "電話がなくても大丈夫。どのパソコンからでも、ここに書くか声を録音できます。メッセージはBeija Florのために保存されます。",
+  "dP": "電話がない、またはWhatsAppなどのアプリを使いたくない方へ。どのパソコンからでも、ここに書くか、声や動画を録ることができます。メッセージはBeija Florのために保存されます。",
   "dTexto": "あなたのメッセージ",
   "dContacto": "お返事の届け先（よければ）",
   "dGrabar": "声を録音",
@@ -1454,8 +1454,8 @@
   "dVideo": "動画を録画",
   "dTrans": "話した内容を文字にする",
   "dTransNota": "このパソコンの中で行われます。声はどの会社にも送られません。初回は約100MBをダウンロードするため、時間がかかることがあります。文字には誤りがあるかもしれません。",
-  "cCon": "スマホあり",
-  "cSin": "スマホなし"
+  "cCon": "アプリで",
+  "cSin": "このページで"
  },
  "ko": {
   "alt": "넓고 평온한 풍경 속에서 벌새가 꽃에 다가가고, 멀리 고원과 큰 해가 보인다",
@@ -1608,7 +1608,7 @@
   "dEnviar": "보내기",
   "dGracias": "고맙습니다. 잘 도착했습니다.",
   "dH": "메시지를 남겨 주세요",
-  "dP": "전화가 없나요? 어느 컴퓨터에서든 여기에 글을 쓰거나 목소리를 녹음하세요. 메시지는 Beija Flor를 위해 저장됩니다.",
+  "dP": "전화가 없거나 WhatsApp 같은 앱을 쓰고 싶지 않으신가요? 어느 컴퓨터에서든 여기에 글을 쓰거나 목소리나 영상을 녹화하세요. 메시지는 Beija Flor를 위해 저장됩니다.",
   "dTexto": "당신의 메시지",
   "dContacto": "답장받을 방법 (원하시면)",
   "dGrabar": "목소리 녹음",
@@ -1616,8 +1616,8 @@
   "dVideo": "영상 녹화",
   "dTrans": "말하는 내용을 글로 적기",
   "dTransNota": "이 컴퓨터 안에서 처리됩니다. 목소리는 어떤 회사에도 보내지지 않습니다. 처음에는 약 100MB를 내려받아 시간이 걸릴 수 있습니다. 글에 오류가 있을 수 있습니다.",
-  "cCon": "휴대폰 있음",
-  "cSin": "휴대폰 없음"
+  "cCon": "앱으로",
+  "cSin": "바로 여기서"
  },
  "pt": {
   "alt": "Um beija-flor aproxima-se de uma flor numa paisagem ampla e tranquila, com planaltos ao fundo e um sol grande",
@@ -1770,7 +1770,7 @@
   "dEnviar": "Enviar",
   "dGracias": "Obrigado. Chegou.",
   "dH": "Deixa-nos uma mensagem",
-  "dP": "Sem telefone? Escreve aqui ou grava a tua voz, a partir de qualquer computador. A mensagem fica guardada para a Beija Flor.",
+  "dP": "Não tens telefone, ou preferes não usar o WhatsApp e essas apps? Escreve aqui ou grava-te, com voz ou vídeo, a partir de qualquer computador. A mensagem fica guardada para a Beija Flor.",
   "dTexto": "A tua mensagem",
   "dContacto": "Como te respondemos (se quiseres)",
   "dGrabar": "Gravar voz",
@@ -1778,8 +1778,8 @@
   "dVideo": "Gravar vídeo",
   "dTrans": "Escrever o que digo enquanto falo",
   "dTransNota": "É feito neste computador: a tua voz não é enviada a nenhuma empresa. Da primeira vez descarrega cerca de 100 MB e pode demorar. O texto pode ter erros.",
-  "cCon": "Com telemóvel",
-  "cSin": "Sem telemóvel"
+  "cCon": "Por uma app",
+  "cSin": "Aqui mesmo"
  },
  "ru": {
   "alt": "Колибри подлетает к цветку на фоне широкого спокойного пейзажа со столовыми горами вдали и большим солнцем",
@@ -1932,7 +1932,7 @@
   "dEnviar": "Отправить",
   "dGracias": "Спасибо. Сообщение дошло.",
   "dH": "Оставьте нам сообщение",
-  "dP": "Нет телефона? Напишите здесь или запишите голос с любого компьютера. Сообщение сохранится для Beija Flor.",
+  "dP": "Нет телефона или не хотите пользоваться WhatsApp и подобными приложениями? Напишите здесь или запишите голос или видео с любого компьютера. Сообщение сохранится для Beija Flor.",
   "dTexto": "Ваше сообщение",
   "dContacto": "Как вам ответить (если хотите)",
   "dGrabar": "Записать голос",
@@ -1940,8 +1940,8 @@
   "dVideo": "Записать видео",
   "dTrans": "Записывать текстом то, что я говорю",
   "dTransNota": "Это происходит на этом компьютере: ваш голос не отправляется ни одной компании. В первый раз загружается около 100 МБ, это может занять время. В тексте могут быть ошибки.",
-  "cCon": "С телефоном",
-  "cSin": "Без телефона"
+  "cCon": "Через приложение",
+  "cSin": "Прямо здесь"
  },
  "zh": {
   "alt": "一只蜂鸟在开阔宁静的风景中靠近一朵花,远处有平顶山和一轮大太阳",
@@ -2094,7 +2094,7 @@
   "dEnviar": "发送",
   "dGracias": "谢谢。已经收到。",
   "dH": "给我们留言",
-  "dP": "没有电话？在任何一台电脑上都可以在这里写字或录下你的声音。留言会为 Beija Flor 保存下来。",
+  "dP": "没有电话，或者不想用 WhatsApp 这类应用？在任何一台电脑上都可以在这里写字，或录下你的声音或视频。留言会为 Beija Flor 保存下来。",
   "dTexto": "你的留言",
   "dContacto": "我们怎么回复你（如果你愿意）",
   "dGrabar": "录音",
@@ -2102,8 +2102,8 @@
   "dVideo": "录视频",
   "dTrans": "把我说的话写成文字",
   "dTransNota": "这在这台电脑上完成：你的声音不会发给任何公司。第一次需要下载约 100 MB，可能要等一会儿。文字可能有错误。",
-  "cCon": "有手机",
-  "cSin": "没有手机"
+  "cCon": "用应用",
+  "cSin": "就在这里"
  },
  "uk": {
   "alt": "Колібрі підлітає до квітки серед широкого спокійного краєвиду зі столовими горами вдалині та великим сонцем",
@@ -2256,7 +2256,7 @@
   "dEnviar": "Надіслати",
   "dGracias": "Дякуємо. Повідомлення дійшло.",
   "dH": "Залиште нам повідомлення",
-  "dP": "Немає телефону? Напишіть тут або запишіть голос з будь-якого комп'ютера. Повідомлення збережеться для Beija Flor.",
+  "dP": "Немає телефону або не хочете користуватися WhatsApp і подібними застосунками? Напишіть тут або запишіть голос чи відео з будь-якого комп'ютера. Повідомлення збережеться для Beija Flor.",
   "dTexto": "Ваше повідомлення",
   "dContacto": "Як вам відповісти (якщо хочете)",
   "dGrabar": "Записати голос",
@@ -2264,8 +2264,8 @@
   "dVideo": "Записати відео",
   "dTrans": "Записувати текстом те, що я кажу",
   "dTransNota": "Це відбувається на цьому комп'ютері: ваш голос не надсилається жодній компанії. Першого разу завантажується близько 100 МБ, це може зайняти час. У тексті можуть бути помилки.",
-  "cCon": "З телефоном",
-  "cSin": "Без телефону"
+  "cCon": "Через застосунок",
+  "cSin": "Просто тут"
  },
  "ur": {
   "alt": "ایک ہمنگ برڈ ایک کھلے اور پُرسکون منظر میں پھول کے قریب آ رہی ہے، پیچھے ہموار چوٹیوں والے پہاڑ اور ایک بڑا سورج ہے",
@@ -2418,7 +2418,7 @@
   "dEnviar": "بھیجیں",
   "dGracias": "شکریہ۔ پیغام پہنچ گیا۔",
   "dH": "ہمارے لیے پیغام چھوڑیں",
-  "dP": "فون نہیں ہے؟ کسی بھی کمپیوٹر سے یہاں لکھیے یا اپنی آواز ریکارڈ کیجیے۔ پیغام Beija Flor کے لیے محفوظ رہے گا۔",
+  "dP": "فون نہیں ہے، یا WhatsApp جیسی ایپس استعمال نہیں کرنا چاہتے؟ کسی بھی کمپیوٹر سے یہاں لکھیے یا اپنی آواز یا ویڈیو ریکارڈ کیجیے۔ پیغام Beija Flor کے لیے محفوظ رہے گا۔",
   "dTexto": "آپ کا پیغام",
   "dContacto": "ہم آپ کو کیسے جواب دیں (اگر چاہیں)",
   "dGrabar": "آواز ریکارڈ کریں",
@@ -2426,8 +2426,8 @@
   "dVideo": "ویڈیو ریکارڈ کریں",
   "dTrans": "جو میں بولوں اسے لکھتے جائیں",
   "dTransNota": "یہ اسی کمپیوٹر پر ہوتا ہے: آپ کی آواز کسی کمپنی کو نہیں بھیجی جاتی۔ پہلی بار تقریباً 100 MB ڈاؤن لوڈ ہوتا ہے اور وقت لگ سکتا ہے۔ تحریر میں غلطیاں ہو سکتی ہیں۔",
-  "cCon": "فون ہے",
-  "cSin": "فون نہیں ہے"
+  "cCon": "ایپ سے",
+  "cSin": "یہیں پر"
  },
  "dv": {
   "alt": "ފުޅާ، ހަމަހިމޭން މަންޒަރެއްގެ ތެރޭގައި ހަމިންގބާރޑެއް މަލަކާ ކައިރިވަނީ. ދުރުގައި ފަރުބަދަތަކާއި ބޮޑު އިރެއް",
@@ -2714,7 +2714,7 @@
   "dEnviar": "ይላኩ",
   "dGracias": "እናመሰግናለን። ደርሷል።",
   "dH": "መልእክት ይተዉልን",
-  "dP": "ስልክ የለዎትም? ከማንኛውም ኮምፒውተር እዚህ ይጻፉ ወይም ድምፅዎን ይቅረጹ። መልእክቱ ለ Beija Flor ተቀምጦ ይቆያል።",
+  "dP": "ስልክ የለዎትም? ወይስ ዋትስአፕና መሰል መተግበሪያዎችን መጠቀም አይፈልጉም? ከማንኛውም ኮምፒውተር እዚህ ይጻፉ ወይም ድምፅዎን ወይም ቪዲዮ ይቅረጹ። መልእክቱ ለ Beija Flor ተቀምጦ ይቆያል።",
   "dTexto": "መልእክትዎ",
   "dContacto": "እንዴት እንመልስልዎ (ከፈለጉ)",
   "dGrabar": "ድምፅ ይቅረጹ",
@@ -2722,8 +2722,8 @@
   "dVideo": "ቪዲዮ ይቅረጹ",
   "dTrans": "የምናገረውን በጽሑፍ ይጻፉ",
   "dTransNota": "ይህ በዚህ ኮምፒውተር ላይ ይከናወናል፦ ድምፅዎ ለማንም ኩባንያ አይላክም። ለመጀመሪያ ጊዜ 100 ሜባ ያህል ያወርዳል፤ ጊዜ ሊወስድ ይችላል። ጽሑፉ ስህተት ሊኖረው ይችላል።",
-  "cCon": "ስልክ አለኝ",
-  "cSin": "ስልክ የለኝም"
+  "cCon": "በመተግበሪያ",
+  "cSin": "እዚሁ"
  },
  "ti": {
   "alt": "ሓንቲ ሃሚንግበርድ ኣብ ሰፊሕን ህዱእን መልክዐ-ምድሪ ናብ ዕምባባ ትቐርብ፣ ኣብ ርሑቕ ኣምባታትን ዓባይ ጸሓይን ይረኣያ",
@@ -2869,14 +2869,14 @@
   "dEnviar": "ስደዱ",
   "dGracias": "የቐንየልና። በጺሑ ኣሎ።",
   "dH": "መልእኽቲ ግደፉልና",
-  "dP": "ተሌፎን የብልኩምን? ካብ ዝኾነ ኮምፒዩተር ኣብዚ ጽሓፉ ወይ ድምጽኹም ቅረጹ። እቲ መልእኽቲ ን Beija Flor ተዓቂቡ ይጸንሕ።",
+  "dP": "ተሌፎን የብልኩምን? ወይስ ዋትስኣፕን ከምኡ ዝኣመሰሉ ኣፕታትን ክትጥቀሙ ኣይትደልዩን? ካብ ዝኾነ ኮምፒዩተር ኣብዚ ጽሓፉ ወይ ድምጽኹም ወይ ቪድዮ ቅረጹ። እቲ መልእኽቲ ን Beija Flor ተዓቂቡ ይጸንሕ።",
   "dTexto": "መልእኽትኹም",
   "dContacto": "ብኸመይ ንምልሰልኩም (እንተደሊኹም)",
   "dGrabar": "ድምጺ ቅረጹ",
   "dParar": "ኣቋርጹ",
   "dVideo": "ቪድዮ ቅረጹ",
-  "cCon": "ተሌፎን ኣለኒ",
-  "cSin": "ተሌፎን የብለይን"
+  "cCon": "ብኣፕ",
+  "cSin": "ኣብዚ"
  },
  "gsw": {
   "alt": "E Kolibri flügt zo nere Blueme, i nere wiite, ruhige Landschaft mit Tafelbärge im Hendergrond ond nere grosse Sonne",
@@ -3022,7 +3022,7 @@
   "dEnviar": "Schecke",
   "dGracias": "Merci. Esch acho.",
   "dH": "Loh üs e Nochrecht do",
-  "dP": "Kes Telefon? Schriib do oder nimm dini Stemm uf, vo jedem Computer us. D Nochrecht bliibt för d Beija Flor gspeicheret.",
+  "dP": "Kes Telefon, oder wotsch WhatsApp und Co. lieber ned bruuche? Schriib do oder nimm di uf, met Stemm oder Video, vo jedem Computer us. D Nochrecht bliibt för d Beija Flor gspeicheret.",
   "dTexto": "Dini Nochrecht",
   "dContacto": "Wie mer der chönd antworte (wenn d wotsch)",
   "dGrabar": "Stemm ufnäh",
@@ -3030,8 +3030,8 @@
   "dVideo": "Video ufnäh",
   "dTrans": "Uufschriibe, was i säge",
   "dTransNota": "Das passiert uf däm Computer: Dini Stemm goht a kei Firma. Bim erschte Mol wärde öppe 100 MB glade, das cha duure. De Täxt cha Fähler ha.",
-  "cCon": "Met Handy",
-  "cSin": "Ohni Handy"
+  "cCon": "Per App",
+  "cSin": "Grad do"
  },
  "wae": {
   "alt": "En Kolibri flügt zer Blüema, in ener wiitu, rüewigu Landschaft mit Tafelbärgu im Hinnergrund und ener grossu Sunna",
@@ -3177,7 +3177,7 @@
   "dEnviar": "Schicku",
   "dGracias": "Merci. Ischt acho.",
   "dH": "Lah ünsch en Nachricht da",
-  "dP": "Keis Telefon? Schriib hie oder nimm diini Stimm üf, va jedum Computer üs. D Nachricht bliibt fer d Beija Flor gspeichrut.",
+  "dP": "Keis Telefon, oder willt WhatsApp und settigs lieber nit brüüchu? Schriib hie oder nimm di üf, mit Stimm oder Video, va jedum Computer üs. D Nachricht bliibt fer d Beija Flor gspeichrut.",
   "dTexto": "Diini Nachricht",
   "dContacto": "Wie wier dier chänne antwortu (wenn d willt)",
   "dGrabar": "Stimm üfnäh",
@@ -3185,7 +3185,7 @@
   "dVideo": "Video üfnäh",
   "dTrans": "Üfschriibu, was i sägu",
   "dTransNota": "Das passiert uf dischum Computer: Diini Stimm geit a kei Firma. Bim erschtu Mal wärdunt öppa 100 MB gladu, das cha düüru. Der Täxt cha Fähler ha.",
-  "cCon": "Mit Natel",
-  "cSin": "Ohni Natel"
+  "cCon": "Per App",
+  "cSin": "Grad hie"
  }
 }

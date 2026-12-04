@@ -674,8 +674,9 @@
           {@t["soonP"]}
         </p>
       </div>
-      <%!-- Cómo dejar el mensaje, en dos pestañas para que ocupe poco: con móvil (WhatsApp,
-           Telegram, Instagram) o sin móvil (escribir o grabarse desde cualquier ordenador; se
+      <%!-- Cómo dejar el mensaje, en dos pestañas para que ocupe poco: por una app (WhatsApp,
+           Telegram, Instagram) o aquí mismo, para quien no tiene teléfono o no quiere usar
+           esas apps (escribir o grabarse desde cualquier ordenador; se
            queda en el servidor, lo manda priv/static/js/app.js a /mensajes). Sin JavaScript se
            ven las dos cosas, una debajo de otra. --%>
       <div id="contacto" class="vineta contacto" phx-update="ignore">
@@ -688,7 +689,7 @@
             aria-controls="escribir"
             aria-selected="true"
           >
-            <span aria-hidden="true">📱</span> {@t["cCon"]}
+            <span aria-hidden="true">💬</span> {@t["cCon"]}
           </button>
           <button
             type="button"
@@ -698,7 +699,7 @@
             aria-controls="dejar"
             aria-selected="false"
           >
-            <span aria-hidden="true">💻</span> {@t["cSin"]}
+            <span aria-hidden="true">✍️</span> {@t["cSin"]}
           </button>
         </div>
         <.escribir canales={Beijaflor.Contacto.canales(@t["waMsg"])} t={@t} />
