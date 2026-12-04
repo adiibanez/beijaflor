@@ -218,7 +218,14 @@ class Colibri {
     if (v > 220 && !this.atras && Math.abs(this.vx) > 90) quiere = Math.sign(this.vx);
     else if (v < 120 && !this.adios) quiere = Math.sign(this.fx - this.x) || this.mira;
     if (this.bebe && v < 260) quiere = this.bebe.mira;
-    if (quiere !== this.mira && t - this.giro > 110) { this.mira = quiere; this.giro = t; }
+    if (quiere !== this.mira && t - this.giro > 300) {
+      this.mira = quiere;
+      this.giro = t;
+      // Da la vuelta enseñando el pecho un instante (ver .girando en app.css).
+      const el = this.el;
+      el.classList.remove("girando");
+      requestAnimationFrame(() => el.classList.add("girando"));
+    }
 
     // Cernido va con el cuerpo levantado; a toda velocidad se tumba hacia delante.
     const rapidez = limita(v / 900, 0, 1);

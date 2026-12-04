@@ -143,7 +143,19 @@ a.idioma:hover{color:var(--tinta);background:var(--papel-tostado)}
 /* Cuando hay muchos, los que llevan más rato quietos pasan al fondo: pequeños y translúcidos. */
 .pajaro.fondo{z-index:48;opacity:var(--pajaro-tenue,.4);filter:saturate(.55)}
 .pajaro.fondo .ala-mini{animation-duration:.22s}
-.pajaro svg{display:block;transition:transform .12s}
+.pajaro svg{display:block}
+.pajaro .lado{transition:transform .24s ease-in-out}
+/* El giro: el de lado se estrecha y se va, asoma el de frente, y vuelve el de lado mirando al
+   otro lado. Un cuarto de segundo, sin 3D de verdad: dos dibujos y una animación. */
+.pajaro .frente{position:absolute;left:0;top:0;opacity:0}
+.pajaro.girando .lado{animation:pajaro-gira-lado .24s linear}
+.pajaro.girando .frente{animation:pajaro-gira-frente .24s linear}
+.ala-frente{transform-box:fill-box;transform-origin:50% 60%;animation:pajaro-ala-frente .1s steps(2,jump-none) infinite alternate}
+.pajaro-brillo{opacity:.75;animation:pajaro-brillo 2.8s ease-in-out infinite}
+@keyframes pajaro-gira-lado{0%{opacity:1}30%{opacity:0}70%{opacity:0}100%{opacity:1}}
+@keyframes pajaro-gira-frente{0%{opacity:0;transform:scaleX(.4)}30%{opacity:1;transform:scaleX(.8)}50%{opacity:1;transform:scaleX(1)}70%{opacity:1;transform:scaleX(.8)}100%{opacity:0;transform:scaleX(.4)}}
+@keyframes pajaro-ala-frente{from{transform:scaleY(1)}to{transform:scaleY(.35)}}
+@keyframes pajaro-brillo{0%,100%{opacity:.2}50%{opacity:.85}}
 /* Las flores que brotan junto a los botones cuando un colibrí se acerca (colibries.js). */
 .flor{position:absolute;z-index:47;width:0;height:0;pointer-events:none}
 .flor.abajo svg{left:-17px;top:0;transform-origin:17px 0}
@@ -168,7 +180,7 @@ a.idioma:hover{color:var(--tinta);background:var(--papel-tostado)}
 @keyframes flor-polen{0%{opacity:0;transform:translateY(0)}20%{opacity:.9}100%{opacity:0;transform:translateY(-16px)}}
 @keyframes flor-polen-cae{0%{opacity:0;transform:translateY(0)}20%{opacity:.9}100%{opacity:0;transform:translateY(12px)}}
 @keyframes flor-deshoja{to{opacity:0;transform:translateY(14px) rotate(50deg) scale(1.15)}}
-.pajaro.al-reves svg{transform:scaleX(-1)}
+.pajaro.al-reves .lado{transform:scaleX(-1)}
 .pajaro.veloz .ala-mini{animation-duration:.06s}
 .pajaro .c-cuerpo{fill:var(--c-cuerpo,#9A9FAB)}
 .pajaro .c-cabeza{fill:var(--c-cabeza,#0F52BA)}

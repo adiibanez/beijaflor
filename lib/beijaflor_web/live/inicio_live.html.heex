@@ -1547,64 +1547,146 @@
     aria-hidden="true"
     hidden
   >
+    <%!-- El colibrí del cursor. De lado: el centro está en (104, 20) y la punta del pico en
+         (132, 19); priv/static/js/colibries.js cuenta con esas medidas para beber de las flores.
+         De frente: solo se ve un instante, a mitad de cada giro, para que dé la vuelta como un
+         pájaro y no como un papel. --%>
     <svg
+      class="lado"
       viewBox="70 0 68 40"
       width="68"
       height="40"
       fill="none"
       stroke="#2A2440"
-      stroke-width="1.1"
+      stroke-width="0.9"
       stroke-linejoin="round"
       stroke-linecap="round"
     >
-      <path class="c-cola" d="M92 26 L78 34 L90 30 Z" fill="#6F7480"></path>
+      <path class="c-cola" d="M93 26.5 L76 30.5 L88 30 Z" fill="#6F7480"></path>
+      <path class="c-cola" d="M93 27.5 L77.5 35.5 L89.5 31.5 Z" fill="#6F7480"></path>
+      <path class="c-cola" d="M94 28.5 L81.5 38.5 L91.5 32.5 Z" fill="#6F7480"></path>
       <path
         class="c-ala"
         d="M101 24 L79 1 Q70 20 80 39 Z"
         fill="#C9BCE8"
         stroke="none"
-        opacity="0.36"
+        opacity="0.3"
       >
       </path>
       <g class="ala-mini">
         <path
           class="c-ala"
-          d="M102 22 L79 2 Q84 18 94 27 Z"
+          d="M103 22 L80 2 Q80.5 8 83 11 Q83 15 86.5 17 Q87 21 91 22.5 Q92.5 26 97 26.5 Z"
           fill="#C9BCE8"
           stroke="none"
-          opacity="0.78"
-        >
-        </path>
-        <path
-          class="c-ala"
-          d="M102 22 L79 2 Q84 18 94 27 Z"
-          fill="#C9BCE8"
-          stroke="none"
-          opacity="0.78"
+          opacity="0.8"
           transform="rotate(-8 100 25)"
         >
         </path>
         <path
           class="c-ala"
-          d="M102 22 L79 2 Q84 18 94 27 Z"
+          d="M103 22 L80 2 Q80.5 8 83 11 Q83 15 86.5 17 Q87 21 91 22.5 Q92.5 26 97 26.5 Z"
           fill="#C9BCE8"
           stroke="none"
-          opacity="0.78"
+          opacity="0.8"
           transform="rotate(8 100 25)"
         >
         </path>
       </g>
-      <ellipse class="c-cuerpo" cx="102" cy="27" rx="11" ry="6.5" fill="#9A9FAB"></ellipse>
-      <circle class="c-cabeza" cx="113" cy="23" r="5" fill="#0F52BA"></circle>
       <path
-        class="c-pecho"
-        d="M108 28 C111 30 115 29 117 26 C116 31 111 33 108 31 Z"
-        fill="#D9508A"
-        stroke-width="0.7"
+        class="c-cuerpo"
+        d="M91 27.5 C92.5 22 99 19.5 106 20 C112 20.4 116.5 22.5 117 25.5 C116 30.5 108 33.8 100 32.6 C95.5 32 92 30.3 91 27.5 Z"
+        fill="#9A9FAB"
       >
       </path>
-      <path d="M117 22 L132 19 L117 25 Z" fill="#2A2440" stroke-width="0.8"></path>
-      <circle cx="114" cy="22" r="1" fill="#2A2440" stroke="none"></circle>
+      <path
+        d="M96 30.8 C101 33 109 32.3 114.5 28 C112 29.8 104 31.2 96 30.8 Z"
+        fill="#FFFDF6"
+        stroke="none"
+        opacity="0.55"
+      >
+      </path>
+      <path
+        d="M93 25 C96 21.5 101 20.3 106 20.5 C101 21.3 97 22.8 93 25 Z"
+        fill="#2A2440"
+        stroke="none"
+        opacity="0.18"
+      >
+      </path>
+      <path d="M103 32.5 l-1 2 M106 32.3 l-0.6 2" stroke-width="0.7"></path>
+      <path
+        class="c-cabeza"
+        d="M109.500 21.5 C110 17.8 113.500 16 116.500 17 C119 17.8 120.2 20 119.6 22.2 C119 24.3 117 25.8 114.500 25.8 C111.8 25.8 109.3 24 109.500 21.5 Z"
+        fill="#0F52BA"
+      >
+      </path>
+      <path
+        class="c-pecho"
+        d="M110.500 24.3 C112.500 26.2 116.8 26 119.3 22.8 C119.3 27.8 114 31 109.3 28.2 C109.3 26.8 109.8 25.3 110.500 24.3 Z"
+        fill="#D9508A"
+        stroke-width="0.6"
+      >
+      </path>
+      <path
+        class="pajaro-brillo"
+        d="M112 27.3 C114 28 116.500 27 118 25"
+        stroke="#FFFDF6"
+        stroke-width="0.9"
+      >
+      </path>
+      <path
+        d="M119.3 20.3 C124 19.6 128.500 19.2 132 19 C128.500 20.2 124 21.3 119.4 22 Z"
+        fill="#2A2440"
+        stroke-width="0.5"
+      >
+      </path>
+      <circle cx="115.8" cy="20.3" r="1.25" fill="#2A2440" stroke="none"></circle>
+      <circle cx="116.2" cy="19.9" r="0.4" fill="#FFFDF6" stroke="none"></circle>
+    </svg>
+    <svg
+      class="frente"
+      viewBox="70 0 68 40"
+      width="68"
+      height="40"
+      fill="none"
+      stroke="#2A2440"
+      stroke-width="0.9"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    >
+      <g class="ala-frente">
+        <path
+          class="c-ala"
+          d="M99 20 Q84 6 76 12 Q82 18 80 26 Q90 27 99 23 Z"
+          fill="#C9BCE8"
+          stroke="none"
+          opacity="0.55"
+        >
+        </path>
+        <path
+          class="c-ala"
+          d="M109 20 Q124 6 132 12 Q126 18 128 26 Q118 27 109 23 Z"
+          fill="#C9BCE8"
+          stroke="none"
+          opacity="0.55"
+        >
+        </path>
+      </g>
+      <path class="c-cola" d="M101 31 L104 38 L107 31 Z" fill="#6F7480"></path>
+      <ellipse class="c-cuerpo" cx="104" cy="24.5" rx="6.2" ry="8" fill="#9A9FAB"></ellipse>
+      <ellipse cx="104" cy="27.5" rx="3.8" ry="4.3" fill="#FFFDF6" stroke="none" opacity="0.5">
+      </ellipse>
+      <circle class="c-cabeza" cx="104" cy="14.5" r="5" fill="#0F52BA"></circle>
+      <path
+        class="c-pecho"
+        d="M99.500 18 C101 21.5 107 21.5 108.500 18 C108.6 24 99.4 24 99.500 18 Z"
+        fill="#D9508A"
+        stroke-width="0.6"
+      >
+      </path>
+      <circle cx="101.3" cy="13.8" r="1.1" fill="#2A2440" stroke="none"></circle>
+      <circle cx="106.7" cy="13.8" r="1.1" fill="#2A2440" stroke="none"></circle>
+      <path d="M103 16 L104 19.6 L105 16 Z" fill="#2A2440" stroke-width="0.5"></path>
     </svg>
   </div>
 </div>
