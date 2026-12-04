@@ -61,6 +61,34 @@ if (lenguas) {
   });
 }
 
+// ---------- Con móvil / sin móvil ----------
+// Las dos maneras de dejar un mensaje comparten caja; se ve una cada vez.
+(() => {
+  const lista = document.querySelector(".contacto-pestanas");
+  if (!lista) return;
+  const pestanas = [...lista.querySelectorAll("[role=tab]")];
+  const paneles = pestanas.map((p) => document.getElementById(p.getAttribute("aria-controls")));
+  if (paneles.some((p) => !p)) return; // falta una de las dos (no hay canales): se queda como está
+  const elegir = (cual, foco) => pestanas.forEach((p, i) => {
+    const si = p === cual;
+    p.setAttribute("aria-selected", String(si));
+    p.tabIndex = si ? 0 : -1;
+    paneles[i].hidden = !si;
+    if (si && foco) p.focus();
+  });
+  pestanas.forEach((p, i) => {
+    p.addEventListener("click", () => elegir(p));
+    p.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      elegir(pestanas[(i + (e.key === "ArrowRight" ? 1 : pestanas.length - 1)) % pestanas.length], true);
+    });
+  });
+  lista.hidden = false;
+  // Quien llega con un enlace a #dejar va directo a «sin móvil».
+  elegir(location.hash === "#dejar" ? pestanas[1] : pestanas[0]);
+})();
+
 // ---------- El buzón ----------
 // Los formularios con class="buzon" se mandan a /mensajes sin salir de la página: un idioma que
 // falta (en el selector) o un mensaje escrito, de voz o de vídeo (en «Hablemos»). Se graba aquí

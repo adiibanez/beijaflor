@@ -251,7 +251,24 @@ html.lenguas-abierta{overflow:hidden}
 .lenguas-falta input[type=text]{flex:1 1 180px;min-width:0}
 .lenguas-falta .buzon-estado{flex-basis:100%}
 .buzon input[type=text],.buzon textarea{font:inherit;font-size:17px;min-height:46px;box-sizing:border-box;padding:8px 14px;border:1.5px solid var(--tinta);border-radius:14px;background:var(--papel);color:var(--tinta)}
-.dejar{width:100%;max-width:620px;box-sizing:border-box;padding:26px;display:flex;flex-direction:column;gap:12px;text-align:start}
+/* Con móvil / sin móvil: dos pestañas en una sola caja. */
+.contacto{width:100%;max-width:620px;box-sizing:border-box;padding:18px 22px 22px;display:flex;flex-direction:column;gap:16px}
+.contacto-pestanas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.contacto-pestanas[hidden]{display:none}
+.contacto-pestanas .idioma{font-size:17px;min-height:48px;padding:8px 20px}
+.contacto-pestanas .idioma[aria-selected="true"]{background:var(--tinta);color:var(--papel)}
+.contacto .escribir{border-top:0;padding-top:0;margin-top:0}
+.contacto [role=tabpanel][hidden]{display:none}
+@media (max-width:560px){
+.contacto{padding:14px 14px 18px;gap:12px}
+.contacto-pestanas{flex-wrap:nowrap;gap:8px}
+.contacto-pestanas .idioma{flex:1 1 0;min-width:0;padding:8px 6px;font-size:15px;white-space:nowrap}
+.contacto .escribir{gap:12px}
+.contacto .escribir p{font-size:16px}
+.contacto .escribir-botones{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.contacto .escribir a{flex-direction:column;gap:4px;justify-content:center;font-size:14px;min-height:64px;padding:8px 4px;box-shadow:3px 3px 0 var(--tinta)}
+}
+.dejar{display:flex;flex-direction:column;gap:12px;text-align:start}
 .dejar h3{margin:0;font-family:'Balsamiq Sans','Bricolage Grotesque','Trebuchet MS',sans-serif;font-weight:700;font-size:26px}
 .dejar p{margin:0;font-size:18px;text-wrap:pretty}
 .dejar form{display:flex;flex-direction:column;gap:10px}

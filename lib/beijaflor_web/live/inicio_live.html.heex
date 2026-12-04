@@ -673,58 +673,83 @@
         <p style="margin: 0; font-size: 18px; color: var(--tinta); text-wrap: pretty">
           {@t["soonP"]}
         </p>
-        <.escribir canales={Beijaflor.Contacto.canales(@t["waMsg"])} t={@t} />
       </div>
-      <%!-- Para quien no tiene teléfono: escribir o grabar la voz desde cualquier ordenador.
-           Se queda guardado en el servidor; lo recoge priv/static/js/app.js y lo manda a /mensajes. --%>
-      <div id="dejar" class="vineta dejar" phx-update="ignore">
-        <h3>{@t["dH"]}</h3>
-        <p>{@t["dP"]}</p>
-        <form class="buzon" data-gracias={@t["dGracias"]}>
-          <input type="hidden" name="tipo" value="mensaje" />
-          <input type="hidden" name="lang" value={@lang} />
-          <input type="text" name="web" tabindex="-1" autocomplete="off" class="buzon-trampa" />
-          <label for="dejar-texto">{@t["dTexto"]}</label>
-          <textarea id="dejar-texto" name="texto" rows="4" maxlength="2000" dir="auto"></textarea>
-          <div class="dejar-voz" hidden>
-            <button type="button" class="idioma dejar-grabar dejar-audio" aria-pressed="false">
-              <span aria-hidden="true">●</span>
-              <span class="dejar-grabar-texto" data-parar={@t["dParar"]}>{@t["dGrabar"]}</span>
-              <span class="dejar-tiempo" aria-live="off"></span>
-            </button>
-            <button
-              type="button"
-              class="idioma dejar-grabar dejar-video"
-              aria-pressed="false"
-              hidden
-            >
-              <span aria-hidden="true">●</span>
-              <span class="dejar-grabar-texto" data-parar={@t["dParar"]}>{@t["dVideo"]}</span>
-              <span class="dejar-tiempo" aria-live="off"></span>
-            </button>
-            <audio class="dejar-oir" controls hidden></audio>
-            <video class="dejar-ver" controls playsinline hidden></video>
-            <button type="button" class="idioma dejar-quitar" hidden aria-label={@t["fCerrar"]}>
-              ✕
-            </button>
-          </div>
-          <%!-- Pasar a texto lo que se dice, dentro del navegador (priv/static/js/transcribir.js).
+      <%!-- Cómo dejar el mensaje, en dos pestañas para que ocupe poco: con móvil (WhatsApp,
+           Telegram, Instagram) o sin móvil (escribir o grabarse desde cualquier ordenador; se
+           queda en el servidor, lo manda priv/static/js/app.js a /mensajes). Sin JavaScript se
+           ven las dos cosas, una debajo de otra. --%>
+      <div id="contacto" class="vineta contacto" phx-update="ignore">
+        <div class="contacto-pestanas" role="tablist" hidden>
+          <button
+            type="button"
+            class="idioma"
+            role="tab"
+            id="contacto-con"
+            aria-controls="escribir"
+            aria-selected="true"
+          >
+            <span aria-hidden="true">📱</span> {@t["cCon"]}
+          </button>
+          <button
+            type="button"
+            class="idioma"
+            role="tab"
+            id="contacto-sin"
+            aria-controls="dejar"
+            aria-selected="false"
+          >
+            <span aria-hidden="true">💻</span> {@t["cSin"]}
+          </button>
+        </div>
+        <.escribir canales={Beijaflor.Contacto.canales(@t["waMsg"])} t={@t} />
+        <div id="dejar" class="dejar" role="tabpanel" aria-labelledby="contacto-sin">
+          <p>{@t["dP"]}</p>
+          <form class="buzon" data-gracias={@t["dGracias"]}>
+            <input type="hidden" name="tipo" value="mensaje" />
+            <input type="hidden" name="lang" value={@lang} />
+            <input type="text" name="web" tabindex="-1" autocomplete="off" class="buzon-trampa" />
+            <label for="dejar-texto">{@t["dTexto"]}</label>
+            <textarea id="dejar-texto" name="texto" rows="4" maxlength="2000" dir="auto"></textarea>
+            <div class="dejar-voz" hidden>
+              <button type="button" class="idioma dejar-grabar dejar-audio" aria-pressed="false">
+                <span aria-hidden="true">●</span>
+                <span class="dejar-grabar-texto" data-parar={@t["dParar"]}>{@t["dGrabar"]}</span>
+                <span class="dejar-tiempo" aria-live="off"></span>
+              </button>
+              <button
+                type="button"
+                class="idioma dejar-grabar dejar-video"
+                aria-pressed="false"
+                hidden
+              >
+                <span aria-hidden="true">●</span>
+                <span class="dejar-grabar-texto" data-parar={@t["dParar"]}>{@t["dVideo"]}</span>
+                <span class="dejar-tiempo" aria-live="off"></span>
+              </button>
+              <audio class="dejar-oir" controls hidden></audio>
+              <video class="dejar-ver" controls playsinline hidden></video>
+              <button type="button" class="idioma dejar-quitar" hidden aria-label={@t["fCerrar"]}>
+                ✕
+              </button>
+            </div>
+            <%!-- Pasar a texto lo que se dice, dentro del navegador (priv/static/js/transcribir.js).
                Solo aparece si el navegador puede y Whisper sabe el idioma de la página. --%>
-          <div class="dejar-trans" data-lang={@lang} hidden>
-            <label class="dejar-trans-si">
-              <input type="checkbox" class="dejar-trans-casilla" />
-              <span>{@t["dTrans"]}</span>
-            </label>
-            <p class="dejar-trans-nota">{@t["dTransNota"]}</p>
-            <p class="dejar-trans-estado" role="status" hidden></p>
-            <p class="dejar-trans-texto" dir="auto" aria-live="polite" hidden></p>
-            <input type="hidden" name="transcripcion" />
-          </div>
-          <label for="dejar-contacto">{@t["dContacto"]}</label>
-          <input id="dejar-contacto" type="text" name="contacto" maxlength="200" dir="auto" />
-          <button type="submit" class="idioma dejar-enviar">{@t["dEnviar"]}</button>
-          <p class="buzon-estado" role="status"></p>
-        </form>
+            <div class="dejar-trans" data-lang={@lang} hidden>
+              <label class="dejar-trans-si">
+                <input type="checkbox" class="dejar-trans-casilla" />
+                <span>{@t["dTrans"]}</span>
+              </label>
+              <p class="dejar-trans-nota">{@t["dTransNota"]}</p>
+              <p class="dejar-trans-estado" role="status" hidden></p>
+              <p class="dejar-trans-texto" dir="auto" aria-live="polite" hidden></p>
+              <input type="hidden" name="transcripcion" />
+            </div>
+            <label for="dejar-contacto">{@t["dContacto"]}</label>
+            <input id="dejar-contacto" type="text" name="contacto" maxlength="200" dir="auto" />
+            <button type="submit" class="idioma dejar-enviar">{@t["dEnviar"]}</button>
+            <p class="buzon-estado" role="status"></p>
+          </form>
+        </div>
       </div>
     </section>
 

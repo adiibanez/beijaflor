@@ -175,7 +175,7 @@ defmodule Beijaflor.MensajesTest do
   end
 
   test "la portada trae el buzón y el idioma que falta, en cada idioma", %{conn: conn} do
-    claves = ~w(lFalta dEnviar dGracias dH dP dTexto dContacto dGrabar dVideo dParar)
+    claves = ~w(lFalta dEnviar dGracias dH dP dTexto dContacto dGrabar dVideo dParar cCon cSin)
 
     for {codigo, _} <- Beijaflor.I18n.idiomas(), codigo != "dv", clave <- claves do
       assert Beijaflor.I18n.escrito?(codigo, clave), "falta #{clave} en #{codigo}"
@@ -183,7 +183,12 @@ defmodule Beijaflor.MensajesTest do
 
     html = conn |> get("/?lang=de") |> html_response(200)
     assert html =~ ~s(id="dejar")
-    assert html =~ "Hinterlass uns eine Nachricht"
+    assert html =~ "Kein Telefon? Schreib hier"
+    # Con móvil y sin móvil van en dos pestañas de la misma caja.
+    assert html =~ ~s(id="contacto")
+    assert html =~ "Mit Handy"
+    assert html =~ "Ohne Handy"
+    assert html =~ ~s(aria-controls="dejar")
     assert html =~ "Fehlt deine Sprache?"
     assert html =~ ~s(name="tipo" value="idioma")
     assert html =~ ~s(name="tipo" value="mensaje")

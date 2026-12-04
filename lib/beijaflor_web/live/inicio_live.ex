@@ -486,7 +486,13 @@ defmodule BeijaflorWeb.InicioLive do
 
   def escribir(assigns) do
     ~H"""
-    <div :if={@canales != []} id="escribir" class="escribir">
+    <div
+      :if={@canales != []}
+      id="escribir"
+      class="escribir"
+      role="tabpanel"
+      aria-labelledby="contacto-con"
+    >
       <p>{@t["waP"]}</p>
       <div class="escribir-botones">
         <a
