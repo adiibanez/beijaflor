@@ -144,6 +144,27 @@ a.idioma:hover{color:var(--tinta);background:var(--papel-tostado)}
 .pajaro.fondo{z-index:48;opacity:var(--pajaro-tenue,.4);filter:saturate(.55)}
 .pajaro.fondo .ala-mini{animation-duration:.22s}
 .pajaro svg{display:block;transition:transform .12s}
+/* Las flores que brotan junto a los botones cuando un colibrí se acerca (colibries.js). */
+.flor{position:absolute;z-index:47;width:0;height:0;pointer-events:none}
+.flor.abajo{transform:scaleY(-1)}
+.flor svg{position:absolute;left:-15px;top:-34px;overflow:visible;transform-origin:15px 33px;animation:flor-mece 2.6s ease-in-out .9s infinite alternate}
+.flor-tallo{stroke:#3E7A3A;stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;animation:flor-crece .38s ease-out forwards}
+.flor-hoja{fill:#8BC34A;stroke-width:.8;transform-origin:15px 27px;transform:scale(0);animation:flor-abre .3s ease-out .22s forwards}
+.flor-cabeza{transform-origin:15px 11px;transform:scale(0);animation:flor-abre .5s cubic-bezier(.3,1.7,.5,1) .3s forwards}
+.flor-petalos{fill:var(--flor-petalo,#F0806B);stroke-width:.8}
+.flor-centro{fill:var(--flor-centro,#FFE58A);stroke-width:.8}
+.flor-polen circle{fill:#F2C14E;opacity:0;animation:flor-polen 1.5s ease-out 1s infinite}
+.flor-polen circle:nth-child(2){animation-delay:1.45s}
+.flor-polen circle:nth-child(3){animation-delay:1.9s}
+.flor.se-va svg{animation:none}
+.flor.se-va .flor-polen{display:none}
+.flor.se-va .flor-petalos{transform-origin:15px 11px;animation:flor-deshoja .8s ease-in forwards}
+.flor.se-va .flor-centro,.flor.se-va .flor-tallo,.flor.se-va .flor-hoja{transition:opacity .5s .35s;opacity:0}
+@keyframes flor-crece{to{stroke-dashoffset:0}}
+@keyframes flor-abre{to{transform:scale(1)}}
+@keyframes flor-mece{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes flor-polen{0%{opacity:0;transform:translateY(0)}20%{opacity:.9}100%{opacity:0;transform:translateY(-16px)}}
+@keyframes flor-deshoja{to{opacity:0;transform:translateY(14px) rotate(50deg) scale(1.15)}}
 .pajaro.al-reves svg{transform:scaleX(-1)}
 .pajaro.veloz .ala-mini{animation-duration:.06s}
 .pajaro .c-cuerpo{fill:var(--c-cuerpo,#9A9FAB)}
