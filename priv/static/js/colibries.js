@@ -41,6 +41,10 @@ const PETALOS = [
   ["#F0806B", "#FFE58A"], ["#E86AA6", "#FFE58A"], ["#F2C14E", "#E4572E"],
   ["#8E5BD9", "#FFE58A"], ["#4DA8E8", "#FFF1B8"], ["#FF9F6B", "#FFF1B8"],
 ];
+// Las que cuelgan son orquídeas: pétalos claros y el labio de otro color.
+const ORQUIDEAS = [
+  ["#FFFDF6", "#D9508A"], ["#F6C9DC", "#B0225F"], ["#E3D4FF", "#8E5BD9"], ["#FFF1B8", "#E4572E"],
+];
 
 const azar = (a, b) => a + Math.random() * (b - a);
 const limita = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -254,9 +258,11 @@ let volando = false, antes = 0, repaso = 0, olfato = 0, enviado = 0, pendiente =
 const flores = new Set(); // las que están abiertas ahora
 const descanso = new WeakMap(); // botón -> hasta cuándo no vuelve a florecer
 
-// (x, y) es donde nace el tallo. Hacia arriba, o colgando hacia abajo si arriba no cabe.
+// (x, y) es donde nace el tallo. Hacia arriba crece una flor de prado; si arriba no cabe,
+// cuelga hacia abajo una orquídea, que es como crecen de verdad: en vara arqueada.
 function plantar(x, y, mira, t, abajo) {
-  const [petalo, centro] = PETALOS[Math.floor(Math.random() * PETALOS.length)];
+  const colores = abajo ? ORQUIDEAS : PETALOS;
+  const [petalo, centro] = colores[Math.floor(Math.random() * colores.length)];
   const el = document.createElement("div");
   el.className = abajo ? "flor abajo" : "flor";
   el.setAttribute("aria-hidden", "true");
@@ -264,16 +270,35 @@ function plantar(x, y, mira, t, abajo) {
   el.style.top = `${y.toFixed(1)}px`;
   el.style.setProperty("--flor-petalo", petalo);
   el.style.setProperty("--flor-centro", centro);
-  const petalos = [0, 72, 144, 216, 288]
-    .map((g) => `<ellipse cx="15" cy="6.2" rx="3.3" ry="4.6" transform="rotate(${g} 15 11)"/>`)
-    .join("");
-  el.innerHTML =
-    `<svg viewBox="0 0 30 34" width="30" height="34" fill="none" stroke="#2A2440" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">` +
-    `<path class="flor-tallo" pathLength="1" d="M15 33 C13 27 17 22 15 15"/>` +
-    `<path class="flor-hoja" d="M15 27 C10 26 8 23 8 20 C12 20 15 23 15 27 Z"/>` +
-    `<g class="flor-cabeza"><g class="flor-petalos">${petalos}</g><circle class="flor-centro" cx="15" cy="11" r="2.6"/></g>` +
-    `<g class="flor-polen" stroke="none"><circle cx="15" cy="9" r="1"/><circle cx="12" cy="8" r="0.8"/><circle cx="18" cy="8" r="0.9"/></g>` +
-    `</svg>`;
+  const trazo = `fill="none" stroke="#2A2440" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"`;
+  if (abajo) {
+    // Orquídea: tres sépalos finos, dos pétalos anchos a los lados, el labio abajo y un capullo.
+    const sepalos = [0, 128, 232]
+      .map((g) => `<ellipse cx="17" cy="16.6" rx="2.5" ry="5.6" transform="rotate(${g} 17 23)"/>`)
+      .join("");
+    el.innerHTML =
+      `<svg viewBox="0 0 34 36" width="34" height="36" ${trazo}>` +
+      `<path class="flor-tallo" pathLength="1" d="M17 0 C23 5 24 11 20 17"/>` +
+      `<ellipse class="flor-hoja flor-capullo" cx="23.4" cy="8.4" rx="1.9" ry="2.9" transform="rotate(-24 23.4 8.4)" style="transform-origin:22px 6px"/>` +
+      `<g class="flor-cabeza" style="transform-origin:19px 17px">` +
+      `<g class="flor-petalos" style="transform-origin:17px 23px">${sepalos}` +
+      `<ellipse cx="11" cy="21.8" rx="5.2" ry="4.3"/><ellipse cx="23" cy="21.8" rx="5.2" ry="4.3"/></g>` +
+      `<path class="flor-centro" d="M17 23 C13.6 24.6 14 29.4 17 30.6 C20 29.4 20.400 24.6 17 23 Z"/>` +
+      `<circle cx="17" cy="22.6" r="1.5" fill="#FFE58A" stroke-width="0.7"/></g>` +
+      `<g class="flor-polen" stroke="none"><circle cx="17" cy="27" r="1"/><circle cx="14" cy="26" r="0.8"/><circle cx="20" cy="26" r="0.9"/></g>` +
+      `</svg>`;
+  } else {
+    const petalos = [0, 72, 144, 216, 288]
+      .map((g) => `<ellipse cx="15" cy="6.2" rx="3.3" ry="4.6" transform="rotate(${g} 15 11)"/>`)
+      .join("");
+    el.innerHTML =
+      `<svg viewBox="0 0 30 34" width="30" height="34" ${trazo}>` +
+      `<path class="flor-tallo" pathLength="1" d="M15 33 C13 27 17 22 15 15"/>` +
+      `<path class="flor-hoja" d="M15 27 C10 26 8 23 8 20 C12 20 15 23 15 27 Z"/>` +
+      `<g class="flor-cabeza"><g class="flor-petalos">${petalos}</g><circle class="flor-centro" cx="15" cy="11" r="2.6"/></g>` +
+      `<g class="flor-polen" stroke="none"><circle cx="15" cy="9" r="1"/><circle cx="12" cy="8" r="0.8"/><circle cx="18" cy="8" r="0.9"/></g>` +
+      `</svg>`;
+  }
   document.body.appendChild(el);
   const flor = {
     x, // la cabeza de la flor, en coordenadas de la página

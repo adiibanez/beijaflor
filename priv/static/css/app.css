@@ -146,7 +146,9 @@ a.idioma:hover{color:var(--tinta);background:var(--papel-tostado)}
 .pajaro svg{display:block;transition:transform .12s}
 /* Las flores que brotan junto a los botones cuando un colibrí se acerca (colibries.js). */
 .flor{position:absolute;z-index:47;width:0;height:0;pointer-events:none}
-.flor.abajo{transform:scaleY(-1)}
+.flor.abajo svg{left:-17px;top:0;transform-origin:17px 0}
+.flor.abajo .flor-capullo{fill:var(--flor-petalo,#FFFDF6)}
+.flor.abajo .flor-polen circle{animation-name:flor-polen-cae}
 .flor svg{position:absolute;left:-15px;top:-34px;overflow:visible;transform-origin:15px 33px;animation:flor-mece 2.6s ease-in-out .9s infinite alternate}
 .flor-tallo{stroke:#3E7A3A;stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;animation:flor-crece .38s ease-out forwards}
 .flor-hoja{fill:#8BC34A;stroke-width:.8;transform-origin:15px 27px;transform:scale(0);animation:flor-abre .3s ease-out .22s forwards}
@@ -164,6 +166,7 @@ a.idioma:hover{color:var(--tinta);background:var(--papel-tostado)}
 @keyframes flor-abre{to{transform:scale(1)}}
 @keyframes flor-mece{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 @keyframes flor-polen{0%{opacity:0;transform:translateY(0)}20%{opacity:.9}100%{opacity:0;transform:translateY(-16px)}}
+@keyframes flor-polen-cae{0%{opacity:0;transform:translateY(0)}20%{opacity:.9}100%{opacity:0;transform:translateY(12px)}}
 @keyframes flor-deshoja{to{opacity:0;transform:translateY(14px) rotate(50deg) scale(1.15)}}
 .pajaro.al-reves svg{transform:scaleX(-1)}
 .pajaro.veloz .ala-mini{animation-duration:.06s}
