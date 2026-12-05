@@ -1,6 +1,6 @@
 defmodule Beijaflor.I18n do
   @moduledoc """
-  Los textos de la página, en veinte idiomas, leídos de `priv/i18n/textos.json`
+  Los textos de la página, en veintiún idiomas, leídos de `priv/i18n/textos.json`
   al compilar. Para añadir o corregir un texto se edita ese archivo.
   """
   @archivo Path.expand("../../priv/i18n/textos.json", __DIR__)
@@ -16,6 +16,7 @@ defmodule Beijaflor.I18n do
     {"pt", "Português"},
     {"ru", "Русский"},
     {"uk", "Українська"},
+    {"pl", "Polski"},
     {"ca", "Català"},
     {"ja", "日本語"},
     {"ko", "한국어"},
@@ -44,7 +45,7 @@ defmodule Beijaflor.I18n do
      [
        {%{"es" => "Románicas", "en" => "Romance", "de" => "Romanisch"}, ~w(es ca pt fr it)},
        {%{"es" => "Germánicas", "en" => "Germanic", "de" => "Germanisch"}, ~w(en de gsw wae)},
-       {%{"es" => "Eslavas", "en" => "Slavic", "de" => "Slawisch"}, ~w(ru uk)},
+       {%{"es" => "Eslavas", "en" => "Slavic", "de" => "Slawisch"}, ~w(ru uk pl)},
        {%{"es" => "Indoarias", "en" => "Indo-Aryan", "de" => "Indoarisch"}, ~w(hi ur dv)}
      ]},
     {%{"es" => "Afroasiática", "en" => "Afro-Asiatic", "de" => "Afroasiatisch"},
@@ -69,6 +70,7 @@ defmodule Beijaflor.I18n do
     "wae" => "wallisertitsch walliserdeutsch walser lötschental wallis valais suizo alemán",
     "ru" => "русский ruso russian russisch russkiy",
     "uk" => "українська ucraniano ukrainian ukrainisch ukrainska",
+    "pl" => "polski polaco polish polnisch polen polska polonia",
     "hi" => "हिन्दी hindi",
     "ur" => "اردو urdu",
     "dv" => "ދިވެހި dhivehi divehi maldivo maldivian maldives",
