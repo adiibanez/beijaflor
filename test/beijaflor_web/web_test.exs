@@ -71,7 +71,7 @@ defmodule BeijaflorWeb.WebTest do
     assert Beijaflor.Temas.imagen("no-existe", "portada") == nil
   end
 
-  test "WhatsApp, Telegram e Instagram salen en los veinte idiomas", %{conn: conn} do
+  test "WhatsApp, Telegram e Instagram salen en todos los idiomas", %{conn: conn} do
     alias Beijaflor.Contacto
     assert Contacto.canales("Hola", nil, nil) == []
     assert [%{id: "instagram"}] = Contacto.canales("Hola", "sin cifras", "alguien")
@@ -347,7 +347,7 @@ defmodule BeijaflorWeb.WebTest do
     assert %{"puntos" => [], "pausado" => true} = conn |> get("/api/pulso") |> json_response(200)
   end
 
-  test "el canal que se nombra en «El mundo pequeño» lleva enlace en los veinte idiomas" do
+  test "el canal que se nombra en «El mundo pequeño» lleva enlace en todos los idiomas" do
     canal = "https://www.youtube.com/@SoftWhiteUnderbelly"
 
     for {codigo, _nombre} <- Beijaflor.I18n.idiomas() do
@@ -437,7 +437,7 @@ defmodule BeijaflorWeb.WebTest do
     assert pintada =~ ~r/class="corazon"[^>]*style="--latido: 0\.6s"/s
   end
 
-  test "«Una frase» es una sola frase en los veinte idiomas, y lo demás viene después" do
+  test "«Una frase» es una sola frase en todos los idiomas, y lo demás viene después" do
     for {codigo, _nombre} <- Beijaflor.I18n.idiomas() do
       textos = Beijaflor.I18n.textos(codigo)
       # Un solo punto final (o su equivalente en japonés, chino, hindi, urdu o amárico),
@@ -477,7 +477,7 @@ defmodule BeijaflorWeb.WebTest do
     assert pintar.(2) =~ "No es mi primer rodeo"
   end
 
-  test "«La batería» está en los veinte idiomas y se abre con su botón" do
+  test "«La batería» está en todos los idiomas y se abre con su botón" do
     for {codigo, _nombre} <- Beijaflor.I18n.idiomas() do
       textos = Beijaflor.I18n.textos(codigo)
 
@@ -671,9 +671,9 @@ defmodule BeijaflorWeb.WebTest do
     assert %{"total" => 30} = conn |> con_token() |> get("/api/pulso/yo") |> json_response(200)
   end
 
-  test "el cuarto valor, la libertad de elegir, está en los veinte idiomas", %{conn: conn} do
+  test "el cuarto valor, la libertad de elegir, está en todos los idiomas", %{conn: conn} do
     textos = "priv/i18n/textos.json" |> File.read!() |> Jason.decode!()
-    assert map_size(textos) == 20
+    assert map_size(textos) == 21
 
     for {idioma, t} <- textos, clave <- ~w(v1 v2 v3 v4 v1p v2p v3p v4p) do
       assert is_binary(t[clave]) and t[clave] != "", "falta #{clave} en #{idioma}"
