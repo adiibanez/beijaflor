@@ -16,5 +16,6 @@ Adrián solo habla. Tú haces el resto y le enseñas el resultado.
 - Nunca subas secretos. Las claves viven en `.claves.env` (ignorado por git) y en los secretos de GitHub y de Fly.
 - Después de cada despliegue comprueba que la página carga y dile en una frase qué cambió.
 - La app usa SQLite en un volumen: una sola máquina, siempre `--ha=false`.
+- En los workflows, todo lo que llama a `flyctl` lleva tope de tiempo (`timeout-minutes`, o `timeout` delante de la orden): `flyctl` no pone límite a sus llamadas y una sin respuesta deja el job colgado hasta seis horas.
 - El nombre es Beija Flor (B-E-I-J-A), nunca «Bella».
 - Responde en el idioma en que habla, con frases cortas.

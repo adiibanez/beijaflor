@@ -16,6 +16,7 @@ jobs:
     name: Pruebas
     if: github.event.action != 'closed'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     env:
       MIX_ENV: test
     steps:
@@ -37,6 +38,8 @@ jobs:
   preview:
     name: App de prueba
     runs-on: ubuntu-latest
+    # Si una llamada de flyctl se queda sin respuesta, que no tenga el job colgado seis horas.
+    timeout-minutes: 20
     concurrency:
       group: pr-${{ github.event.number }}
     env:
@@ -48,9 +51,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: superfly/flyctl-actions/setup-flyctl@master
+      # Con tope de tiempo y tres intentos. flyctl no pone límite a sus llamadas: la primera vez
+      # una se quedó sin respuesta y el paso estuvo esperando sin fin. Repetido tres veces en las
+      # mismas condiciones, el mismo borrado tardó un segundo cada vez.
       - name: Al cerrar el pull request, borrar la app de prueba
         if: github.event.action == 'closed'
-        run: flyctl apps destroy "$APP" --yes || true
+        timeout-minutes: 5
+        run: |
+          for intento in 1 2 3; do
+            timeout 60 flyctl apps destroy "$APP" --yes </dev/null && exit 0
+            # Si ya no existe (nunca se creó, o se borró en un intento que no llegó a contestar), vale.
+            salida=$(timeout 30 flyctl status --app "$APP" </dev/null 2>&1) || case "$salida" in
+              *"ould not find"*|*"not found"*) echo "$APP ya no existe."; exit 0;;
+            esac
+            echo "Intento $intento: no se pudo borrar $APP."
+            sleep 10
+          done
+          echo "::error::No se pudo borrar la app de prueba $APP en tres intentos."
+          exit 1
       - name: La primera vez, crear la app y sus secretos
         if: github.event.action != 'closed'
         env:

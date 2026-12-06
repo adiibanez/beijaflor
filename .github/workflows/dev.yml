@@ -14,6 +14,7 @@ jobs:
   pruebas:
     name: Pruebas
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     env:
       MIX_ENV: test
     steps:
@@ -36,6 +37,9 @@ jobs:
     name: Desplegar
     needs: pruebas
     runs-on: ubuntu-latest
+    # flyctl no pone límite a sus llamadas. Sin este tope, un despliegue que se quedara esperando
+    # una respuesta tendría parados hasta seis horas todos los que vienen detrás, que van en fila.
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: superfly/flyctl-actions/setup-flyctl@master
