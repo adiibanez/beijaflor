@@ -175,6 +175,10 @@ defmodule BeijaflorWeb.AdminLive do
             <span :if={m.contacto}>· responder a: <b>{m.contacto}</b></span>
           </p>
           <p :if={m.texto} dir="auto" class="admin-texto">{m.texto}</p>
+          <p :if={is_integer(m.letras) and m.letras > Mensajes.vista()} class="gris">
+            … sigue. Aquí se ve el principio: el mensaje tiene {m.letras} letras.
+            <a href={"/admin/texto/#{m.id}"} target="_blank" rel="noopener">Ver entero</a>
+          </p>
           <div :if={m.transcripcion}>
             <p class="gris">
               Lo que dice la grabación (escrito por la máquina, puede tener errores):

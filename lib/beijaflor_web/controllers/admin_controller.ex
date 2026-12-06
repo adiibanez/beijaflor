@@ -47,6 +47,20 @@ defmodule BeijaflorWeb.AdminController do
     end
   end
 
+  @doc "Lo escrito en un mensaje, entero: la lista solo enseña el principio de los muy largos."
+  def texto(conn, %{"id" => id}) do
+    with true <- AdminLive.sello_bueno?(get_session(conn, :admin)),
+         {n, ""} <- Integer.parse(id),
+         escrito when is_binary(escrito) <- Mensajes.texto(n) do
+      conn
+      |> put_resp_content_type("text/plain")
+      |> put_resp_header("cache-control", "private, no-store")
+      |> send_resp(200, escrito)
+    else
+      _ -> send_resp(conn, 404, "")
+    end
+  end
+
   # Entero, o el trozo que pida el reproductor (Safari no reproduce vídeo sin esto).
   defp trozo(conn, bytes) do
     total = byte_size(bytes)

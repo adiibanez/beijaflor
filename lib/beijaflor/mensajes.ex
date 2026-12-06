@@ -6,19 +6,30 @@ defmodule Beijaflor.Mensajes do
   Todo se guarda en la misma base de datos SQLite, el audio incluido. Es deliberadamente
   sencillo: sin usuarios, sin colas. Para que no lo llenen de basura hay tres frenos: tamaños
   máximos, un tope de mensajes guardados y un límite de envíos por dirección cada diez minutos.
+
+  Lo que una persona escribe no se recorta nunca. Si el mensaje o el contacto no caben, el
+  envío se rechaza entero (`:largo`) y la página lo deja como estaba, con el contador a la
+  vista. Antes se cortaba en silencio a las 2.000 letras, y alguien perdió así el final de lo
+  que había escrito.
   """
   import Ecto.Query
   alias Beijaflor.Mensajes.Mensaje
   alias Beijaflor.Repo
 
-  @max_texto 2_000
+  # Un millón de letras para el mensaje. Y sitio de sobra para el contacto: es lo que permite
+  # responder.
+  @max_texto 1_000_000
   @max_idioma 120
-  @max_contacto 200
+  @max_contacto 2_000
   @max_transcripcion 20_000
+  # Hasta aquí (en bytes) un escrito entra siempre. Los más largos comparten sitio con lo grabado.
+  @texto_corto 20_000
+  # La trastienda enseña el principio de cada escrito; el resto se pide aparte (`texto/1`).
+  @vista 20_000
   # Diez minutos de voz (24 kbps) o de vídeo pequeño (unos 130 kbps), con holgura.
   @max_audio 2_500_000
   @max_video 14_000_000
-  # Todo lo grabado junto no pasa de aquí: el disco del servidor es pequeño.
+  # Lo grabado y los escritos largos, todo junto, no pasa de aquí: el disco del servidor es pequeño.
   @max_grabado 600_000_000
   @max_guardados 5_000
   @audios ~w(audio/webm audio/ogg audio/mp4 audio/mpeg audio/wav audio/x-wav audio/aac video/webm video/mp4)
@@ -28,6 +39,9 @@ defmodule Beijaflor.Mensajes do
 
   def max_audio, do: @max_audio
   def max_video, do: @max_video
+  def max_texto, do: @max_texto
+  def max_contacto, do: @max_contacto
+  def vista, do: @vista
 
   @doc "Crea la tabla del freno. Se llama una vez, al arrancar la aplicación."
   def preparar do
@@ -60,11 +74,17 @@ defmodule Beijaflor.Mensajes do
   @doc """
   Guarda un mensaje o una sugerencia de idioma. `datos` lleva `tipo` ("mensaje" o "idioma"),
   `texto`, `contacto`, `lang` y, si hay voz, `audio` (los bytes) y `audio_tipo`.
-  Devuelve `{:ok, mensaje}` o `{:error, motivo}`.
+  Devuelve `{:ok, mensaje}` o `{:error, motivo}`. Un mensaje o un contacto que no cabe da
+  `{:error, :largo}` y no se guarda nada: ni entero ni un trozo.
   """
   def guardar(datos) do
     tipo = datos[:tipo]
-    texto = limpio(datos[:texto], if(tipo == "idioma", do: @max_idioma, else: @max_texto))
+
+    # El nombre de un idioma es corto y se recorta. Un mensaje y su contacto, nunca.
+    texto =
+      if tipo == "idioma", do: limpio(datos[:texto], @max_idioma), else: entero(datos[:texto])
+
+    contacto = entero(datos[:contacto])
     audio = if is_binary(datos[:audio]) and datos[:audio] != "", do: datos[:audio]
     audio_tipo = audio && datos[:audio_tipo] |> to_string() |> String.split(";") |> hd()
 
@@ -78,13 +98,17 @@ defmodule Beijaflor.Mensajes do
       is_nil(texto) and is_nil(audio) ->
         {:error, :vacio}
 
+      largo?(texto, @max_texto) or largo?(contacto, @max_contacto) ->
+        {:error, :largo}
+
       audio && audio_tipo not in @audios ->
         {:error, :audio_tipo}
 
       audio && byte_size(audio) > if(video?(audio_tipo), do: @max_video, else: @max_audio) ->
         {:error, :audio_grande}
 
-      audio && grabado() + byte_size(audio) > @max_grabado ->
+      # Un escrito corto entra siempre. Lo grabado y los escritos largos comparten el sitio.
+      ocupa_sitio?(audio, texto) and ocupado() + pesa(audio) + pesa(texto) > @max_grabado ->
         {:error, :lleno}
 
       Repo.aggregate(Mensaje, :count) >= @max_guardados ->
@@ -94,7 +118,7 @@ defmodule Beijaflor.Mensajes do
         Repo.insert(%Mensaje{
           tipo: tipo,
           texto: texto,
-          contacto: limpio(datos[:contacto], @max_contacto),
+          contacto: contacto,
           lang: limpio(datos[:lang], 8),
           audio: audio,
           audio_tipo: audio_tipo,
@@ -107,11 +131,30 @@ defmodule Beijaflor.Mensajes do
   @doc "¿Es vídeo lo grabado? El vídeo va en la misma columna que la voz; lo distingue su tipo."
   def video?(tipo), do: is_binary(tipo) and String.starts_with?(tipo, "video/")
 
-  # Cuántos bytes de voz y vídeo hay guardados.
-  defp grabado do
-    Repo.one(from m in Mensaje, select: sum(fragment("length(?)", m.audio))) || 0
+  # Cuántos bytes hay guardados entre lo grabado y lo escrito.
+  defp ocupado do
+    Repo.one(
+      from m in Mensaje,
+        select:
+          sum(
+            fragment(
+              "coalesce(length(?), 0) + coalesce(length(cast(? as blob)), 0)",
+              m.audio,
+              m.texto
+            )
+          )
+    ) || 0
   end
 
+  defp pesa(dato) when is_binary(dato), do: byte_size(dato)
+  defp pesa(_), do: 0
+
+  # ¿Cuenta para el sitio compartido? Lo grabado, siempre; lo escrito, solo si es largo.
+  defp ocupa_sitio?(audio, texto), do: is_binary(audio) or pesa(texto) > @texto_corto
+
+  # Sin espacios en los bordes y recortado a `max` letras; lo vacío es nil. Solo para lo que no
+  # es la palabra de alguien: el nombre de un idioma, el código de la página, lo que transcribe
+  # la máquina (la grabación se guarda entera).
   defp limpio(texto, max) when is_binary(texto) do
     case texto |> String.trim() |> String.slice(0, max) do
       "" -> nil
@@ -121,8 +164,30 @@ defmodule Beijaflor.Mensajes do
 
   defp limpio(_, _), do: nil
 
-  @doc "Los mensajes de un tipo, los más nuevos primero, sin lo grabado (solo si lo hay)."
+  # Sin espacios en los bordes; lo vacío es nil. No recorta nada.
+  defp entero(texto) when is_binary(texto) do
+    case String.trim(texto) do
+      "" -> nil
+      t -> t
+    end
+  end
+
+  defp entero(_), do: nil
+
+  # ¿Tiene más de `max` letras? Mirar antes los bytes evita contarlas casi siempre.
+  defp largo?(texto, max) when is_binary(texto),
+    do: byte_size(texto) > max and String.length(texto) > max
+
+  defp largo?(_, _), do: false
+
+  @doc """
+  Los mensajes de un tipo, los más nuevos primero, sin lo grabado (solo si lo hay). De cada
+  escrito viene el principio (`texto`, hasta `vista/0` letras) y cuántas letras tiene entero
+  (`letras`): uno muy largo no debe pesar en la lista. El resto se pide con `texto/1`.
+  """
   def listar(tipo, cuantos \\ 200) do
+    vista = @vista
+
     Repo.all(
       from m in Mensaje,
         where: m.tipo == ^tipo,
@@ -130,7 +195,8 @@ defmodule Beijaflor.Mensajes do
         limit: ^cuantos,
         select: %{
           id: m.id,
-          texto: m.texto,
+          texto: fragment("substr(?, 1, ?)", m.texto, ^vista),
+          letras: fragment("length(?)", m.texto),
           contacto: m.contacto,
           lang: m.lang,
           visto: m.visto,
@@ -142,6 +208,9 @@ defmodule Beijaflor.Mensajes do
     )
     |> Enum.map(&Map.put(&1, :con_video, &1.con_audio and video?(&1.audio_tipo)))
   end
+
+  @doc "Lo escrito en un mensaje, entero, o nil. La lista solo trae el principio de los muy largos."
+  def texto(id), do: Repo.one(from m in Mensaje, where: m.id == ^id, select: m.texto)
 
   @doc "Lo grabado en un mensaje, `{tipo, bytes}`, o nil. Lo sirve la trastienda."
   def medio(id) do

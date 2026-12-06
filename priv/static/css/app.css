@@ -290,7 +290,8 @@ html.lenguas-abierta{overflow:hidden}
 }
 @media (prefers-reduced-motion: reduce){.lenguas-panel,.lenguas[open]::before{animation:none}}
 /* El buzón: dejar un mensaje escrito o de voz sin teléfono, y pedir un idioma que falta. */
-.buzon-trampa{position:absolute !important;left:-9999px;width:1px;height:1px;opacity:0}
+/* Fuera de la vista hacia el lado donde empieza la línea: con left, en árabe, urdu y dhivehi la página se podía arrastrar de lado hacia el vacío. */
+.buzon-trampa{position:absolute !important;inset-inline-start:-9999px;width:1px;height:1px;opacity:0}
 .buzon-estado{margin:0;min-height:1.2em;font-weight:700}
 .buzon-estado:empty{display:none}
 .lenguas-falta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:12px;border-top:1.5px dashed var(--tinta)}
@@ -322,6 +323,12 @@ html.lenguas-abierta{overflow:hidden}
 .dejar label{font-weight:700;font-size:16px}
 .dejar textarea{width:100%;resize:vertical}
 .dejar input[type=text]{width:100%}
+/* Cuánto va escrito y cuánto cabe (lo pinta app.js): a la vista, para que nada se corte sin avisar. */
+.dejar .dejar-cuenta{margin:-4px 2px 0;font-size:14px;line-height:1.2;text-align:right;opacity:.75;font-variant-numeric:tabular-nums}
+[dir=rtl] .dejar .dejar-cuenta{text-align:left}
+.dejar .dejar-cuenta:empty{display:none}
+.dejar .dejar-cuenta.sobra{opacity:1;font-weight:700;color:#C8322B}
+.buzon [aria-invalid=true]{border-color:#C8322B;outline:2px solid #C8322B;outline-offset:1px}
 .dejar-voz{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .dejar-voz[hidden]{display:none}
 .dejar-grabar{display:inline-flex;align-items:center;gap:8px}
@@ -346,7 +353,7 @@ html.lenguas-abierta{overflow:hidden}
 .admin .fila{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .admin-dentro{display:flex;flex-direction:column;gap:16px}
 .admin input[type=password]{font:inherit;min-height:46px;padding:8px 14px;border:1.5px solid var(--tinta);border-radius:14px}
-.admin-texto{white-space:pre-wrap;font-size:19px}
+.admin-texto{white-space:pre-wrap;overflow-wrap:anywhere;font-size:19px;max-height:70vh;overflow:auto}
 .admin-visto{opacity:.6}
 .admin-pedido{display:inline-block;margin:0 10px 6px 0}
 .admin audio{width:100%}
