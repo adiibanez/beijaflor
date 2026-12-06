@@ -9,7 +9,7 @@ defmodule BeijaflorWeb.AdminLive do
   este navegador entra directo. Si se cambia `BEIJAFLOR_TOKEN`, todos los sellos caducan.
   """
   use BeijaflorWeb, :live_view
-  alias Beijaflor.{Mensajes, Pulso}
+  alias Beijaflor.{Mensajes, Modelos, Pulso}
 
   @impl true
   def mount(params, session, socket) do
@@ -25,7 +25,9 @@ defmodule BeijaflorWeb.AdminLive do
         mensajes: [],
         pedidos: [],
         sin_ver: %{},
-        sonando: nil
+        sonando: nil,
+        respuesta: nil,
+        fallo_modelo: nil
       )
 
     {:ok, if(dentro, do: cargar(socket), else: socket)}
@@ -48,7 +50,7 @@ defmodule BeijaflorWeb.AdminLive do
   @impl true
   def handle_event(_evento, _datos, %{assigns: %{dentro: false}} = socket), do: {:noreply, socket}
 
-  def handle_event("pestana", %{"id" => id}, socket) when id in ~w(mensaje idioma),
+  def handle_event("pestana", %{"id" => id}, socket) when id in ~w(mensaje idioma modelo),
     do: {:noreply, socket |> assign(pestana: id, sonando: nil) |> cargar()}
 
   def handle_event("oir", %{"id" => id}, socket) do
@@ -66,6 +68,27 @@ defmodule BeijaflorWeb.AdminLive do
   end
 
   def handle_event("recargar", _datos, socket), do: {:noreply, cargar(socket)}
+
+  # Probar el modelo propio. Espera la respuesta aquí mismo: es solo para quien tiene la clave.
+  def handle_event("preguntar", %{"texto" => texto}, socket) when is_binary(texto) do
+    case String.trim(texto) do
+      "" ->
+        {:noreply, socket}
+
+      limpio ->
+        case Modelos.preguntar(limpio) do
+          {:ok, dicho} -> {:noreply, assign(socket, respuesta: dicho, fallo_modelo: nil)}
+          {:error, motivo} -> {:noreply, assign(socket, respuesta: nil, fallo_modelo: motivo)}
+        end
+    end
+  end
+
+  defp fallo_dicho(:sin_modelo),
+    do: "Todavía no hay servidor de modelos puesto (falta MODELO_URL)."
+
+  defp fallo_dicho({:estado, n}), do: "El servidor respondió con un error (#{n})."
+  defp fallo_dicho(:respuesta_rara), do: "El servidor respondió algo que no se entiende."
+  defp fallo_dicho(_), do: "No se pudo llegar al servidor."
 
   defp cargar(socket) do
     assign(socket,
@@ -98,7 +121,13 @@ defmodule BeijaflorWeb.AdminLive do
       <div :if={@dentro} class="admin-dentro">
         <div class="fila">
           <button
-            :for={{id, nombre} <- [{"mensaje", "Mensajes"}, {"idioma", "Idiomas que piden"}]}
+            :for={
+              {id, nombre} <- [
+                {"mensaje", "Mensajes"},
+                {"idioma", "Idiomas que piden"},
+                {"modelo", "Modelo propio"}
+              ]
+            }
             type="button"
             class="idioma"
             phx-click="pestana"
@@ -124,7 +153,21 @@ defmodule BeijaflorWeb.AdminLive do
           </p>
         </div>
 
-        <p :if={@mensajes == []} class="gris">Todavía no hay nada.</p>
+        <div :if={@pestana == "modelo"} class="caja" id="probar-modelo">
+          <strong>Probar el modelo propio</strong>
+          <p class="gris">
+            Sin filtros añadidos: sale lo que el modelo responde. Cada prueba se apunta en
+            <a href="/consumo">lo que cuesta</a>.
+          </p>
+          <form phx-submit="preguntar">
+            <input name="texto" type="text" autocomplete="off" aria-label="Pregunta" />
+            <button type="submit" class="idioma" phx-disable-with="Pensando…">Preguntar</button>
+          </form>
+          <p :if={@fallo_modelo} role="alert">{fallo_dicho(@fallo_modelo)}</p>
+          <p :if={@respuesta} dir="auto" class="admin-texto">{@respuesta}</p>
+        </div>
+
+        <p :if={@pestana != "modelo" and @mensajes == []} class="gris">Todavía no hay nada.</p>
 
         <article :for={m <- @mensajes} id={"m-#{m.id}"} class={["caja", m.visto && "admin-visto"]}>
           <p class="gris">

@@ -48,6 +48,8 @@ defmodule BeijaflorWeb.Router do
       live "/", InicioLive
       live "/yo", YoLive
       live "/admin", AdminLive
+      # La cuenta a la vista: lo que cuesta usar los modelos propios.
+      live "/consumo", ConsumoLive
     end
 
     # La clave de la trastienda se mete una vez y este navegador se queda dentro.
