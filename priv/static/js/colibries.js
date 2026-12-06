@@ -34,17 +34,121 @@ const PARTES = ["cuerpo", "cabeza", "ala", "pecho", "cola"];
 const MAXIMO = 40; // más colibrís ajenos que estos no se pintan
 const DELANTE = 5; // los que se ven enteros; el resto va al fondo
 const ANCLAS = "[id^='panel-'], #quien-texto, #colibries, section[id]";
-const FLORECE = "a[href], button, summary, [role=tab]"; // junto a qué brotan las flores
+// Junto a qué brotan las flores: todo lo que se puede tocar o enfocar.
+const FLORECE =
+  "a[href], button, summary, [role=tab], input:not([type=hidden]), textarea, select, [tabindex]:not([tabindex='-1'])";
 const FLORES_A_LA_VEZ = 5;
-// Pétalos y corazón de cada flor.
-const PETALOS = [
-  ["#F0806B", "#FFE58A"], ["#E86AA6", "#FFE58A"], ["#F2C14E", "#E4572E"],
-  ["#8E5BD9", "#FFE58A"], ["#4DA8E8", "#FFF1B8"], ["#FF9F6B", "#FFF1B8"],
+// ---------- el jardín ----------
+// Cada flor es un dibujo pequeño con su tallo, sus pétalos (.flor-petalos), su corazón
+// (.flor-centro) y a veces un tercer color (--flor-otro) para estambres. Las de pie caben en
+// un lienzo de 30×34 con el tallo naciendo en (15, 33) y la flor en (15, 11); las que cuelgan,
+// en uno de 34×36 con el tallo en (17, 0) y la flor en (17, 23). Ahí es donde bebe el colibrí.
+// Colores: [pétalo, corazón, otro].
+const gira = (cuantos, cx, cy, forma) =>
+  Array.from({ length: cuantos }, (_, i) => forma.replace("G", `rotate(${(360 / cuantos) * i} ${cx} ${cy})`)).join("");
+const TALLO_PIE =
+  `<path class="flor-tallo" pathLength="1" d="M15 33 C13 27 17 22 15 15"/>` +
+  `<path class="flor-hoja" d="M15 27 C10 26 8 23 8 20 C12 20 15 23 15 27 Z"/>`;
+const POLEN_PIE = `<g class="flor-polen" stroke="none"><circle cx="15" cy="9" r="1"/><circle cx="12" cy="8" r="0.8"/><circle cx="18" cy="8" r="0.9"/></g>`;
+const POLEN_CUELGA = `<g class="flor-polen" stroke="none"><circle cx="17" cy="27" r="1"/><circle cx="14" cy="26" r="0.8"/><circle cx="20" cy="26" r="0.9"/></g>`;
+const DE_PIE = [
+  {
+    // Flor de prado: cinco pétalos redondos.
+    colores: [["#F0806B", "#FFE58A"], ["#E86AA6", "#FFE58A"], ["#F2C14E", "#E4572E"], ["#8E5BD9", "#FFE58A"], ["#4DA8E8", "#FFF1B8"], ["#FF9F6B", "#FFF1B8"]],
+    dibujo:
+      TALLO_PIE +
+      `<g class="flor-cabeza"><g class="flor-petalos">${gira(5, 15, 11, `<ellipse cx="15" cy="6.2" rx="3.3" ry="4.6" transform="G"/>`)}</g>` +
+      `<circle class="flor-centro" cx="15" cy="11" r="2.6"/></g>` + POLEN_PIE,
+  },
+  {
+    // Hibisco: pétalos anchos, garganta oscura y el estambre largo que tanto les gusta.
+    colores: [["#E4572E", "#8C1C3A", "#FFE58A"], ["#F58FB4", "#B0225F", "#FFE58A"], ["#FFD23F", "#C2410C", "#FFFDF6"], ["#FFFDF6", "#D9508A", "#F2C14E"]],
+    dibujo:
+      TALLO_PIE +
+      `<g class="flor-cabeza"><g class="flor-petalos">${gira(5, 15, 11, `<path d="M15 11 C10 9.2 9 3.4 15 1.6 C21 3.4 20 9.2 15 11 Z" transform="G"/>`)}</g>` +
+      `<circle class="flor-centro" cx="15" cy="11" r="2"/>` +
+      `<path d="M15 11 C17 8.2 19 5.6 21.6 3.4" stroke-width="1.3" style="stroke:var(--flor-otro)"/>` +
+      `<g stroke="none" fill="#F2C14E"><circle cx="21.8" cy="3.2" r="1"/><circle cx="20.2" cy="5.4" r="0.8"/><circle cx="22.6" cy="5.2" r="0.8"/></g></g>` + POLEN_PIE,
+  },
+  {
+    // Azucena: seis pétalos en punta, pecas y estambres.
+    colores: [["#FFFDF6", "#F2C14E", "#B0225F"], ["#F8B6CF", "#FFE58A", "#8C1C3A"], ["#FFB067", "#FFE58A", "#8C1C3A"], ["#FFF1B8", "#F2C14E", "#C2410C"]],
+    dibujo:
+      TALLO_PIE +
+      `<g class="flor-cabeza"><g class="flor-petalos">${gira(6, 15, 11, `<path d="M15 11 C12.4 8 13 3.4 15 0.6 C17 3.4 17.6 8 15 11 Z" transform="G"/>`)}</g>` +
+      `<g stroke="none" style="fill:var(--flor-otro)">${gira(6, 15, 11, `<circle cx="15" cy="6.6" r="0.55" transform="G"/>`)}</g>` +
+      `<g stroke-width="0.8" style="stroke:var(--flor-otro)">${gira(3, 15, 11, `<path d="M15 11 L16.6 6.4" transform="G"/>`)}</g>` +
+      `<circle class="flor-centro" cx="15" cy="11" r="1.5"/></g>` + POLEN_PIE,
+  },
+  {
+    // Orquídea de pie: tres sépalos finos, dos pétalos anchos y el labio.
+    colores: [["#FFFDF6", "#D9508A"], ["#F6C9DC", "#B0225F"], ["#E3D4FF", "#8E5BD9"], ["#FFF1B8", "#E4572E"], ["#D8F0C8", "#B0225F"]],
+    dibujo:
+      TALLO_PIE +
+      `<g class="flor-cabeza"><g class="flor-petalos">${gira(3, 15, 11, `<ellipse cx="15" cy="4.8" rx="2.4" ry="5.4" transform="G"/>`)}` +
+      `<ellipse cx="9.2" cy="9.8" rx="5" ry="4.1"/><ellipse cx="20.8" cy="9.8" rx="5" ry="4.1"/></g>` +
+      `<path class="flor-centro" d="M15 11 C11.8 12.5 12.2 17 15 18.2 C17.8 17 18.2 12.5 15 11 Z"/>` +
+      `<circle cx="15" cy="10.6" r="1.4" fill="#FFE58A" stroke-width="0.7"/></g>` + POLEN_PIE,
+  },
 ];
-// Las que cuelgan son orquídeas: pétalos claros y el labio de otro color.
-const ORQUIDEAS = [
-  ["#FFFDF6", "#D9508A"], ["#F6C9DC", "#B0225F"], ["#E3D4FF", "#8E5BD9"], ["#FFF1B8", "#E4572E"],
+const VARA = `<path class="flor-tallo" pathLength="1" d="M17 0 C23 5 24 11 20 17"/>`;
+const HILO = `<path class="flor-tallo" pathLength="1" d="M17 0 C21 4 20 9 17 13"/>`;
+const CUELGAN = [
+  {
+    // Orquídea en vara arqueada, con su capullo.
+    colores: [["#FFFDF6", "#D9508A"], ["#F6C9DC", "#B0225F"], ["#E3D4FF", "#8E5BD9"], ["#FFF1B8", "#E4572E"]],
+    dibujo:
+      VARA +
+      `<ellipse class="flor-hoja flor-capullo" cx="23.4" cy="8.4" rx="1.9" ry="2.9" transform="rotate(-24 23.4 8.4)" style="transform-origin:22px 6px"/>` +
+      `<g class="flor-cabeza" style="transform-origin:19px 17px">` +
+      `<g class="flor-petalos" style="transform-origin:17px 23px">${gira(3, 17, 23, `<ellipse cx="17" cy="16.6" rx="2.5" ry="5.6" transform="G"/>`)}` +
+      `<ellipse cx="11" cy="21.8" rx="5.2" ry="4.3"/><ellipse cx="23" cy="21.8" rx="5.2" ry="4.3"/></g>` +
+      `<path class="flor-centro" d="M17 23 C13.6 24.6 14 29.4 17 30.6 C20 29.4 20.4 24.6 17 23 Z"/>` +
+      `<circle cx="17" cy="22.6" r="1.5" fill="#FFE58A" stroke-width="0.7"/></g>` + POLEN_CUELGA,
+  },
+  {
+    // Fucsia: la flor de los colibrís. Sépalos abiertos, falda de otro color y estambres largos.
+    colores: [["#E0457B", "#7B4BC9", "#E0457B"], ["#FFFDF6", "#F06C9B", "#D9508A"], ["#E4572E", "#8E5BD9", "#E4572E"], ["#F8B6CF", "#B0225F", "#B0225F"]],
+    dibujo:
+      HILO +
+      `<ellipse class="flor-hoja" cx="17" cy="14.4" rx="1.7" ry="2.2" style="transform-origin:17px 13px"/>` +
+      `<g class="flor-cabeza" style="transform-origin:17px 15px">` +
+      `<g stroke-width="0.8" style="stroke:var(--flor-otro)"><path d="M16 28 L14.6 33.4 M17 28 L17 35 M18 28 L19.400 33.4"/></g>` +
+      `<g stroke="none" style="fill:var(--flor-otro)"><circle cx="14.6" cy="33.6" r="0.8"/><circle cx="17" cy="35.2" r="0.8"/><circle cx="19.4" cy="33.6" r="0.8"/></g>` +
+      `<path class="flor-centro" d="M13.8 19.5 C13 23.5 14 27.6 17 28.6 C20 27.6 21 23.5 20.2 19.5 Z"/>` +
+      `<g class="flor-petalos" style="transform-origin:17px 17px">` +
+      `<path d="M17 16 C13 17 9.5 20 8 24.6 C12 23 15 20.6 17 18.2 Z"/><path d="M17 16 C21 17 24.5 20 26 24.6 C22 23 19 20.6 17 18.2 Z"/>` +
+      `<path d="M17 16 C15 18.4 13.6 21.6 13.4 25.2 C15.6 23 16.6 20.6 17 18.2 Z"/><path d="M17 16 C19 18.4 20.4 21.6 20.6 25.2 C18.4 23 17.400 20.6 17 18.2 Z"/></g></g>` +
+      POLEN_CUELGA,
+  },
+  {
+    // Trompeta de ángel: una campana larga que se abre hacia abajo.
+    colores: [["#FFD3B0", "#F0A070", "#F2C14E"], ["#FFFDF6", "#FFE58A", "#F2C14E"], ["#FFE58A", "#F2A541", "#C2410C"], ["#F8C6DC", "#E86AA6", "#FFE58A"]],
+    dibujo:
+      HILO +
+      `<ellipse class="flor-hoja" cx="17" cy="14" rx="1.9" ry="2" style="transform-origin:17px 13px"/>` +
+      `<g class="flor-cabeza" style="transform-origin:17px 15px">` +
+      `<g class="flor-petalos" style="transform-origin:17px 22px"><path d="M15.8 14.6 C15.2 20 12.4 24 8.6 28.4 C11.4 30.6 14 29 17 31 C20 29 22.6 30.6 25.4 28.4 C21.6 24 18.8 20 18.2 14.6 Z"/></g>` +
+      `<ellipse class="flor-centro" cx="17" cy="28.4" rx="5.4" ry="1.5"/>` +
+      `<g stroke="none" style="fill:var(--flor-otro)"><circle cx="15.4" cy="28.6" r="0.7"/><circle cx="17" cy="29" r="0.7"/><circle cx="18.6" cy="28.6" r="0.7"/></g></g>` +
+      POLEN_CUELGA,
+  },
+  {
+    // Glicinia: un racimo de florecitas que se va afinando.
+    colores: [["#C9B3F5", "#8E5BD9"], ["#F6C9DC", "#D9508A"], ["#CFE4FF", "#4D7FD8"], ["#FFFDF6", "#C9B3F5"]],
+    dibujo:
+      `<path class="flor-tallo" pathLength="1" d="M17 0 C18.4 9 16.6 20 17 31"/>` +
+      `<g class="flor-cabeza" style="transform-origin:17px 6px"><g class="flor-petalos" style="transform-origin:17px 20px">` +
+      `<circle cx="13.2" cy="8" r="3.3"/><circle cx="20.8" cy="8.6" r="3.3"/><circle cx="12.8" cy="14" r="3.4"/><circle cx="21" cy="14.6" r="3.4"/>` +
+      `<circle cx="13.6" cy="20" r="3.1"/><circle cx="20.4" cy="20.6" r="3.1"/><circle cx="14.4" cy="25.4" r="2.6"/><circle cx="19.6" cy="26" r="2.6"/>` +
+      `<circle cx="17" cy="30.400" r="2.1"/></g>` +
+      `<g class="flor-centro" stroke="none"><circle cx="13.2" cy="8.6" r="0.9"/><circle cx="20.8" cy="9.2" r="0.9"/><circle cx="12.8" cy="14.6" r="0.9"/><circle cx="21" cy="15.2" r="0.9"/>` +
+      `<circle cx="13.6" cy="20.6" r="0.9"/><circle cx="20.4" cy="21.2" r="0.9"/><circle cx="14.4" cy="25.900" r="0.8"/><circle cx="19.6" cy="26.5" r="0.8"/><circle cx="17" cy="30.8" r="0.7"/></g></g>` +
+      POLEN_CUELGA,
+  },
 ];
+const TAMANO = 1.35; // las flores se pintan algo más grandes que su lienzo
+const ALTO_FLOR = 23 * TAMANO; // del nacimiento del tallo al corazón de la flor
 
 const azar = (a, b) => a + Math.random() * (b - a);
 const limita = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -265,11 +369,12 @@ let volando = false, antes = 0, repaso = 0, olfato = 0, enviado = 0, pendiente =
 const flores = new Set(); // las que están abiertas ahora
 const descanso = new WeakMap(); // botón -> hasta cuándo no vuelve a florecer
 
-// (x, y) es donde nace el tallo. Hacia arriba crece una flor de prado; si arriba no cabe,
-// cuelga hacia abajo una orquídea, que es como crecen de verdad: en vara arqueada.
-function plantar(x, y, mira, t, abajo) {
-  const colores = abajo ? ORQUIDEAS : PETALOS;
-  const [petalo, centro] = colores[Math.floor(Math.random() * colores.length)];
+// (x, y) es donde nace el tallo. Hacia arriba crece una flor de pie; hacia abajo cuelga una
+// de las que cuelgan de verdad (orquídea, fucsia, trompeta, glicinia). `cual` elige la especie.
+export function plantar(x, y, mira, t, abajo, cual) {
+  const jardin = abajo ? CUELGAN : DE_PIE;
+  const flor_ = jardin[cual ?? Math.floor(Math.random() * jardin.length)];
+  const [petalo, centro, otro] = flor_.colores[Math.floor(Math.random() * flor_.colores.length)];
   const el = document.createElement("div");
   el.className = abajo ? "flor abajo" : "flor";
   el.setAttribute("aria-hidden", "true");
@@ -277,39 +382,18 @@ function plantar(x, y, mira, t, abajo) {
   el.style.top = `${y.toFixed(1)}px`;
   el.style.setProperty("--flor-petalo", petalo);
   el.style.setProperty("--flor-centro", centro);
-  const trazo = `fill="none" stroke="#2A2440" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"`;
-  if (abajo) {
-    // Orquídea: tres sépalos finos, dos pétalos anchos a los lados, el labio abajo y un capullo.
-    const sepalos = [0, 128, 232]
-      .map((g) => `<ellipse cx="17" cy="16.6" rx="2.5" ry="5.6" transform="rotate(${g} 17 23)"/>`)
-      .join("");
-    el.innerHTML =
-      `<svg viewBox="0 0 34 36" width="34" height="36" ${trazo}>` +
-      `<path class="flor-tallo" pathLength="1" d="M17 0 C23 5 24 11 20 17"/>` +
-      `<ellipse class="flor-hoja flor-capullo" cx="23.4" cy="8.4" rx="1.9" ry="2.9" transform="rotate(-24 23.4 8.4)" style="transform-origin:22px 6px"/>` +
-      `<g class="flor-cabeza" style="transform-origin:19px 17px">` +
-      `<g class="flor-petalos" style="transform-origin:17px 23px">${sepalos}` +
-      `<ellipse cx="11" cy="21.8" rx="5.2" ry="4.3"/><ellipse cx="23" cy="21.8" rx="5.2" ry="4.3"/></g>` +
-      `<path class="flor-centro" d="M17 23 C13.6 24.6 14 29.4 17 30.6 C20 29.4 20.400 24.6 17 23 Z"/>` +
-      `<circle cx="17" cy="22.6" r="1.5" fill="#FFE58A" stroke-width="0.7"/></g>` +
-      `<g class="flor-polen" stroke="none"><circle cx="17" cy="27" r="1"/><circle cx="14" cy="26" r="0.8"/><circle cx="20" cy="26" r="0.9"/></g>` +
-      `</svg>`;
-  } else {
-    const petalos = [0, 72, 144, 216, 288]
-      .map((g) => `<ellipse cx="15" cy="6.2" rx="3.3" ry="4.6" transform="rotate(${g} 15 11)"/>`)
-      .join("");
-    el.innerHTML =
-      `<svg viewBox="0 0 30 34" width="30" height="34" ${trazo}>` +
-      `<path class="flor-tallo" pathLength="1" d="M15 33 C13 27 17 22 15 15"/>` +
-      `<path class="flor-hoja" d="M15 27 C10 26 8 23 8 20 C12 20 15 23 15 27 Z"/>` +
-      `<g class="flor-cabeza"><g class="flor-petalos">${petalos}</g><circle class="flor-centro" cx="15" cy="11" r="2.6"/></g>` +
-      `<g class="flor-polen" stroke="none"><circle cx="15" cy="9" r="1"/><circle cx="12" cy="8" r="0.8"/><circle cx="18" cy="8" r="0.9"/></g>` +
-      `</svg>`;
-  }
+  el.style.setProperty("--flor-otro", otro || centro);
+  const [ancho, alto] = abajo ? [34, 36] : [30, 34];
+  const sitio = abajo
+    ? `left:${-17 * TAMANO}px;top:0;transform-origin:${17 * TAMANO}px 0`
+    : `left:${-15 * TAMANO}px;top:${-34 * TAMANO}px;transform-origin:${15 * TAMANO}px ${33 * TAMANO}px`;
+  el.innerHTML =
+    `<svg viewBox="0 0 ${ancho} ${alto}" width="${ancho * TAMANO}" height="${alto * TAMANO}" style="${sitio}" ` +
+    `fill="none" stroke="#2A2440" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round">${flor_.dibujo}</svg>`;
   document.body.appendChild(el);
   const flor = {
     x, // la cabeza de la flor, en coordenadas de la página
-    y: abajo ? y + 23 : y - 23,
+    y: abajo ? y + ALTO_FLOR : y - ALTO_FLOR,
     mira,
     hasta: t + azar(3200, 4800),
     cerrar() {
@@ -338,11 +422,12 @@ function olfatear(ave, t) {
   }
   if (!boton || (descanso.get(boton) || 0) > t) return;
   const r = boton.getBoundingClientRect();
-  if (r.width < 28 || r.height < 16 || r.width > 620) return;
+  if (r.width < 28 || r.height < 16 || r.width > 700) return;
   // La flor sale del borde de arriba, lo más cerca posible de donde está el ratón. En el menú,
   // pegado al techo, no cabe: ahí cuelga del borde de abajo.
-  const abajo = r.top < 40;
-  if (abajo && r.bottom > window.innerHeight - 50) return;
+  const cabe = r.bottom < window.innerHeight - 60;
+  const abajo = r.top < 52 || (cabe && Math.random() < 0.45);
+  if (abajo && !cabe) return;
   const fx = limita(cx, r.left + 12, r.right - 12);
   // El colibrí bebe del lado donde ya está, salvo que no quepa.
   let mira = ave.x - window.scrollX < fx ? 1 : -1;
@@ -369,6 +454,32 @@ function repartir() {
   // Cuantos más hay al fondo, más tenue cada uno: de 0,42 con uno solo a 0,14 con muchos.
   const tenue = sobran > 0 ? limita(0.42 - 0.012 * (sobran - 1), 0.14, 0.42) : 0.42;
   document.documentElement.style.setProperty("--pajaro-tenue", tenue.toFixed(2));
+}
+
+// Quien va con el teclado también tiene su flor: al enfocar algo, brota ahí y el colibrí acude.
+function alEnfocar(e) {
+  const boton = e.target instanceof Element && e.target.closest(FLORECE);
+  if (!boton || !mio) return;
+  if (!boton.matches(":focus-visible")) return; // con el ratón ya florece al acercarse
+  const t = performance.now();
+  // Si estaba bebiendo en otro sitio, deja esa flor y viene a la nueva.
+  if (mio.bebe) mio.dejarFlor(t);
+  if (flores.size >= FLORES_A_LA_VEZ) return;
+  const r = boton.getBoundingClientRect();
+  if (r.width < 28 || r.height < 16 || r.width > 700) return;
+  const ancho = document.documentElement.clientWidth;
+  const cabe = r.bottom < window.innerHeight - 60;
+  const abajo = r.top < 52 && cabe;
+  if (r.top < 52 && !cabe) return;
+  const fx = limita(r.left + Math.min(r.width / 2, 90), 30, ancho - 30);
+  const nace = (abajo ? r.bottom - 3 : r.top + 3) + window.scrollY;
+  const mira = fx > ancho - 80 ? 1 : fx < 80 ? -1 : mio.x - window.scrollX < fx ? 1 : -1;
+  descanso.set(boton, t + azar(8000, 14000));
+  // Para el colibrí, su persona está ahora donde está el foco (hasta que mueva el ratón).
+  raton = { x: fx, y: nace - window.scrollY + (abajo ? ALTO_FLOR : -ALTO_FLOR) };
+  mio.flor(fx + window.scrollX, nace + (abajo ? ALTO_FLOR : -ALTO_FLOR), t);
+  mio.beber(plantar(fx + window.scrollX, nace, mira, t, abajo));
+  arrancar();
 }
 
 function bucle(t) {
@@ -468,6 +579,7 @@ function iniciar(el) {
   // Al deslizar la página, el ratón queda sobre otra cosa: el colibrí va detrás.
   window.addEventListener("scroll", seguir, { passive: true });
   document.addEventListener("visibilitychange", arrancar);
+  document.addEventListener("focusin", alEnfocar);
 }
 
 function llega({ id, c, ...sitio }) {
