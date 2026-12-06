@@ -41,17 +41,35 @@ jobs:
       group: pr-${{ github.event.number }}
     env:
       FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
-      FLY_REGION: cdg
       FLY_ORG: ${{ vars.FLY_ORG || 'personal' }}
+      APP: beijaflor-pr-${{ github.event.number }}
+    # Con flyctl a mano, como en prod.yml. La acción superfly/fly-pr-review-apps usa
+    # `flyctl launch`, que al ver un proyecto Elixir intenta ejecutar `mix` y ahí no lo hay.
     steps:
       - uses: actions/checkout@v4
-      - name: Crear, actualizar o borrar la app de prueba
-        id: deploy
-        uses: superfly/fly-pr-review-apps@1.2.1
-        with:
-          name: beijaflor-pr-${{ github.event.number }}
-          config: fly.review.toml
-          secrets: SECRET_KEY_BASE=${{ secrets.PREVIEW_SECRET_KEY_BASE }} BEIJAFLOR_TOKEN=${{ secrets.PREVIEW_TOKEN }}
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - name: Al cerrar el pull request, borrar la app de prueba
+        if: github.event.action == 'closed'
+        run: flyctl apps destroy "$APP" --yes || true
+      - name: La primera vez, crear la app y sus secretos
+        if: github.event.action != 'closed'
+        env:
+          PREVIEW_SECRET_KEY_BASE: ${{ secrets.PREVIEW_SECRET_KEY_BASE }}
+          PREVIEW_TOKEN: ${{ secrets.PREVIEW_TOKEN }}
+        run: |
+          flyctl status --app "$APP" >/dev/null 2>&1 || flyctl apps create "$APP" --org "$FLY_ORG"
+          # Los secretos de GitHub si están puestos; si no, una clave nueva para esta app.
+          if ! flyctl secrets list --app "$APP" --json | grep -q SECRET_KEY_BASE; then
+            flyctl secrets set --app "$APP" --stage SECRET_KEY_BASE="${PREVIEW_SECRET_KEY_BASE:-$(openssl rand -hex 64)}"
+          fi
+          # La clave de la trastienda de las previews (sin ella, /admin queda cerrado).
+          if [ -n "$PREVIEW_TOKEN" ]; then
+            flyctl secrets set --app "$APP" --stage BEIJAFLOR_TOKEN="$PREVIEW_TOKEN"
+          fi
+      # Una sola máquina y sin volumen: la base de datos es desechable (fly.review.toml).
+      - name: Desplegar la app de prueba
+        if: github.event.action != 'closed'
+        run: flyctl deploy --remote-only --ha=false --config fly.review.toml --app "$APP"
       - name: Dejar la dirección en el pull request
         if: github.event.action == 'opened' || github.event.action == 'reopened'
         env:
@@ -59,4 +77,4 @@ jobs:
         # En bloque: en una sola línea, los dos puntos de «lista: » rompían el YAML y este
         # workflow no llegaba a arrancar.
         run: |
-          gh pr comment ${{ github.event.number }} --repo ${{ github.repository }} --body "Preview lista: ${{ steps.deploy.outputs.url }}"
+          gh pr comment ${{ github.event.number }} --repo ${{ github.repository }} --body "Preview lista: https://$APP.fly.dev"
