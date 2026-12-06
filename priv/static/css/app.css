@@ -290,7 +290,8 @@ html.lenguas-abierta{overflow:hidden}
 }
 @media (prefers-reduced-motion: reduce){.lenguas-panel,.lenguas[open]::before{animation:none}}
 /* El buzón: dejar un mensaje escrito o de voz sin teléfono, y pedir un idioma que falta. */
-.buzon-trampa{position:absolute !important;left:-9999px;width:1px;height:1px;opacity:0}
+/* Fuera de la vista hacia el lado donde empieza la línea: con left, en árabe, urdu y dhivehi la página se podía arrastrar de lado hacia el vacío. */
+.buzon-trampa{position:absolute !important;inset-inline-start:-9999px;width:1px;height:1px;opacity:0}
 .buzon-estado{margin:0;min-height:1.2em;font-weight:700}
 .buzon-estado:empty{display:none}
 .lenguas-falta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:12px;border-top:1.5px dashed var(--tinta)}
