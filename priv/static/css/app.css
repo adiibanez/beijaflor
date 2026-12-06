@@ -137,8 +137,12 @@ a.idioma:hover{color:var(--tinta);background:var(--papel-tostado)}
 .sensor-recorrido li[aria-current="step"]{background:var(--tinta);color:var(--papel);font-weight:700}
 @media (prefers-reduced-motion: reduce){.sensor-luz{animation:none !important}}
 /* El colibrí que acompaña. No se puede tocar ni tapa nada que se pueda pulsar. */
-.pajaro{position:fixed;left:0;top:0;z-index:50;pointer-events:none;will-change:transform;transition:opacity .5s}
+/* Los colibrís y las flores van «detrás» de lo escrito: se funden con el papel (multiply), así
+   que nunca aclaran ni tapan una letra. El texto se lee igual con uno encima; sobre un botón
+   oscuro, se esconden. */
+.pajaro{position:fixed;left:0;top:0;z-index:50;pointer-events:none;will-change:transform;transition:opacity .5s;mix-blend-mode:multiply;opacity:.9}
 .pajaro-ajeno{z-index:49}
+.pajaro.sobre-texto{opacity:.38}
 .pajaro.asoma{opacity:.6}
 /* Cuando hay muchos, los que llevan más rato quietos pasan al fondo: pequeños y translúcidos. */
 .pajaro.fondo{z-index:48;opacity:var(--pajaro-tenue,.4);filter:saturate(.55)}
@@ -157,7 +161,7 @@ a.idioma:hover{color:var(--tinta);background:var(--papel-tostado)}
 @keyframes pajaro-ala-frente{from{transform:scaleY(1)}to{transform:scaleY(.35)}}
 @keyframes pajaro-brillo{0%,100%{opacity:.2}50%{opacity:.85}}
 /* Las flores que brotan junto a los botones cuando un colibrí se acerca (colibries.js). */
-.flor{position:absolute;z-index:47;width:0;height:0;pointer-events:none}
+.flor{position:absolute;z-index:47;width:0;height:0;pointer-events:none;mix-blend-mode:multiply;opacity:.92}
 .flor.abajo svg{left:-17px;top:0;transform-origin:17px 0}
 .flor.abajo .flor-capullo{fill:var(--flor-petalo,#FFFDF6)}
 .flor.abajo .flor-polen circle{animation-name:flor-polen-cae}
@@ -177,7 +181,7 @@ a.idioma:hover{color:var(--tinta);background:var(--papel-tostado)}
 .flor-viento{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
 .flor.racha .flor-viento{animation:flor-racha 1.7s ease-in-out}
 .flor.abajo.racha .flor-viento{animation-name:flor-racha-cuelga}
-.petalo-suelto{position:absolute;z-index:47;width:8px;height:5px;border-radius:60% 40% 60% 40%;border:.8px solid #2A2440;pointer-events:none;animation:petalo-vuela 2.5s cubic-bezier(.2,.6,.4,1) forwards}
+.petalo-suelto{mix-blend-mode:multiply;position:absolute;z-index:47;width:8px;height:5px;border-radius:60% 40% 60% 40%;border:.8px solid #2A2440;pointer-events:none;animation:petalo-vuela 2.5s cubic-bezier(.2,.6,.4,1) forwards}
 @keyframes flor-racha{0%,100%{transform:rotate(0)}22%{transform:rotate(19deg)}45%{transform:rotate(-7deg)}68%{transform:rotate(9deg)}85%{transform:rotate(-3deg)}}
 @keyframes flor-racha-cuelga{0%,100%{transform:rotate(0)}22%{transform:rotate(-24deg)}45%{transform:rotate(10deg)}68%{transform:rotate(-12deg)}85%{transform:rotate(4deg)}}
 @keyframes petalo-vuela{0%{opacity:0;transform:translate(0,0) rotate(0)}12%{opacity:1}55%{transform:translate(calc(var(--vuela-x)*.6),calc(var(--vuela-y) - 18px)) rotate(260deg)}100%{opacity:0;transform:translate(var(--vuela-x),calc(var(--vuela-y) + 46px)) rotate(560deg)}}

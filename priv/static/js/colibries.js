@@ -508,6 +508,20 @@ function alEnfocar(e) {
   arrancar();
 }
 
+// Leer va primero. Si el colibrí está parado encima de algo escrito, se vuelve casi
+// transparente; en cuanto sale a un hueco, o se pone a beber, recupera el color.
+const ESCRITO = "p, h1, h2, h3, h4, li, label, blockquote, figcaption, summary, a, button, input, textarea, select, dt, dd";
+function apartar(ave) {
+  if (!ave.visto || ave.adios) return;
+  const x = ave.x - window.scrollX, y = ave.y - window.scrollY;
+  const debajo = x >= 0 && y >= 0 ? document.elementFromPoint(x, y) : null;
+  const encima = Boolean(debajo && !ave.bebe && debajo.closest(ESCRITO));
+  if (ave.encima !== encima) {
+    ave.encima = encima;
+    ave.el.classList.toggle("sobre-texto", encima);
+  }
+}
+
 // ---------- el viento ----------
 // De vez en cuando pasa una racha, de izquierda a derecha: las flores se doblan una detrás de
 // otra, alguna suelta un pétalo que se va volando, y a los colibrís los empuja un poco.
@@ -561,8 +575,8 @@ function bucle(t) {
   }
   if (t - olfato > 180) {
     olfato = t;
-    if (mio) olfatear(mio, t);
-    otros.forEach((o) => olfatear(o.ave, t));
+    if (mio) { olfatear(mio, t); apartar(mio); }
+    otros.forEach((o) => { olfatear(o.ave, t); if (!o.ave.fondo) apartar(o.ave); });
     // Las flores que ya han vivido lo suyo se deshojan (si nadie está bebiendo de ellas).
     const ocupadas = new Set([mio && mio.bebe, ...[...otros.values()].map((o) => o.ave.bebe)]);
     flores.forEach((f) => { if (t > f.muere && !ocupadas.has(f)) f.cerrar(); });
