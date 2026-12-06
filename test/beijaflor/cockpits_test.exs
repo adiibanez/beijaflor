@@ -136,6 +136,32 @@ defmodule Beijaflor.CockpitsTest do
     assert Enum.map(admin.assigns.cockpits, & &1.nombre) == ~w(Dinero Orden)
   end
 
+  test "el correo sale por SMTP2GO con los parámetros de Sensocto" do
+    alias Beijaflor.Correo
+    refute Correo.configurado?()
+    assert Correo.enviar("a@b.org", "x", "y") == {:error, :sin_servicio}
+    assert Correo.remitente() == "Beija Flor <hello@adrianibanez.info>"
+
+    System.put_env("SMTP2GO_APIKEY", "api-de-prueba")
+    System.put_env("MAILER_FROM_NAME", "Colibrí")
+    System.put_env("MAILER_FROM_EMAIL", "hola@ejemplo.org")
+
+    on_exit(fn ->
+      for v <- ~w(SMTP2GO_APIKEY MAILER_FROM_NAME MAILER_FROM_EMAIL), do: System.delete_env(v)
+    end)
+
+    assert Correo.configurado?()
+
+    assert Correo.cuerpo("luis@ejemplo.org", "Asunto", "Texto") == %{
+             sender: "Colibrí <hola@ejemplo.org>",
+             to: ["luis@ejemplo.org"],
+             subject: "Asunto",
+             text_body: "Texto"
+           }
+
+    assert Beijaflor.I18n.textos("de")["kCorreoAsunto"] =~ "Beija Flor"
+  end
+
   test "Google: sin credenciales no se ofrece; la ficha se lee y se comprueba", %{conn: conn} do
     refute Google.configurado?()
     assert conn |> get("/entrar/google") |> redirected_to() == "/cockpit"

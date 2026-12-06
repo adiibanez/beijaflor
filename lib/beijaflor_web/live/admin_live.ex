@@ -176,7 +176,7 @@ defmodule BeijaflorWeb.AdminLive do
           <div :if={@enlaces != []} class="caja">
             <strong>Enlaces para entrar que aún no se pudieron mandar</strong>
             <p class="gris">
-              Todavía no hay servicio de correo. Pásaselo tú a la persona; vale un cuarto de hora.
+              No se pudo mandar el correo. Pásaselo tú a la persona; vale un cuarto de hora.
             </p>
             <p :for={{correo, url, _} <- @enlaces}>
               <b>{correo}</b> <br /><code class="admin-enlace">{url}</code>

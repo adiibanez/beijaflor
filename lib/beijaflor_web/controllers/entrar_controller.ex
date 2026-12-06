@@ -20,12 +20,16 @@ defmodule BeijaflorWeb.EntrarController do
       true ->
         enlace = url(~p"/entrar/#{Cockpits.ficha(correo)}")
 
-        if Correo.configurado?() do
-          Correo.enviar(correo, "Beija Flor", enlace)
-          redirect(conn, to: "/cockpit?aviso=enviado")
-        else
-          Cockpits.apuntar_pendiente(correo, enlace)
-          redirect(conn, to: "/cockpit?aviso=apuntado")
+        t = Beijaflor.I18n.textos(get_session(conn, :lang) || Beijaflor.I18n.defecto())
+
+        # Si no hay servicio de correo, o falla, el enlace no se pierde: queda en la trastienda.
+        case Correo.enviar(correo, t["kCorreoAsunto"], t["kCorreoTexto"] <> "\n\n" <> enlace) do
+          :ok ->
+            redirect(conn, to: "/cockpit?aviso=enviado")
+
+          {:error, _} ->
+            Cockpits.apuntar_pendiente(correo, enlace)
+            redirect(conn, to: "/cockpit?aviso=apuntado")
         end
     end
   end

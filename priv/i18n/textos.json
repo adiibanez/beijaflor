@@ -492,7 +492,7 @@
   "kGoogle": "Mit Google eintreten",
   "kGuardamos": "Wir speichern nur deine E-Mail, um dich wiederzuerkennen und dir antworten zu können. Keine Passwörter.",
   "kEnviado": "Schau in deine E-Mails: Wir haben dir einen Link geschickt. Er gilt eine Viertelstunde.",
-  "kApuntado": "Notiert. Wir können noch keine E-Mails senden: Adrián gibt dir den Link selbst.",
+  "kApuntado": "Notiert. Wir konnten dir die E-Mail nicht senden: Adrián gibt dir den Link selbst.",
   "kCaducado": "Dieser Link gilt nicht mehr. Fordere einen neuen an.",
   "kCorreoMal": "Das sieht nicht nach einer E-Mail aus.",
   "kEspera": "Zu viele Versuche. Warte zehn Minuten.",
@@ -508,7 +508,9 @@
   "kPedidas": "Was du angefragt hast",
   "kPendiente": "wartet",
   "kAceptada": "drin",
-  "kRechazada": "diesmal nicht"
+  "kRechazada": "diesmal nicht",
+  "kCorreoAsunto": "Dein Link zum Eintreten bei Beija Flor",
+  "kCorreoTexto": "Hallo.\n\nJemand, hoffentlich du, möchte mit dieser E-Mail bei Beija Flor eintreten. Dieser Link bringt dich hinein und gilt eine Viertelstunde. Wenn du es nicht warst, tu einfach nichts."
  },
  "en": {
   "alt": "A hummingbird approaches a flower in a wide, calm landscape with mesas in the distance and a large sun",
@@ -679,7 +681,7 @@
   "kGoogle": "Sign in with Google",
   "kGuardamos": "We keep only your email, to recognise you and be able to answer you. No passwords.",
   "kEnviado": "Check your email: we sent you a link to get in. It is valid for fifteen minutes.",
-  "kApuntado": "Noted. We cannot send emails yet: Adrián will pass you the link himself.",
+  "kApuntado": "Noted. We could not send you the email: Adrián will pass you the link himself.",
   "kCaducado": "That link is no longer valid. Ask for another one.",
   "kCorreoMal": "That does not look like an email.",
   "kEspera": "Too many attempts. Wait ten minutes.",
@@ -695,7 +697,9 @@
   "kPedidas": "What you have asked for",
   "kPendiente": "waiting",
   "kAceptada": "in",
-  "kRechazada": "not this time"
+  "kRechazada": "not this time",
+  "kCorreoAsunto": "Your link to get into Beija Flor",
+  "kCorreoTexto": "Hello.\n\nSomeone, we hope you, asked to get into Beija Flor with this email. This link lets you in and is valid for fifteen minutes. If it was not you, do nothing."
  },
  "es": {
   "alt": "Un colibrí se acerca a una flor en un paisaje amplio y tranquilo, con mesetas al fondo y un sol grande",
@@ -866,7 +870,7 @@
   "kGoogle": "Entrar con Google",
   "kGuardamos": "Guardamos solo tu correo, para reconocerte y poder contestarte. Sin contraseñas.",
   "kEnviado": "Mira tu correo: te hemos mandado un enlace para entrar. Vale un cuarto de hora.",
-  "kApuntado": "Apuntado. Todavía no podemos mandar correos: Adrián te pasará el enlace él mismo.",
+  "kApuntado": "Apuntado. No hemos podido mandarte el correo: Adrián te pasará el enlace él mismo.",
   "kCaducado": "Ese enlace ya no vale. Pide otro.",
   "kCorreoMal": "Eso no parece un correo.",
   "kEspera": "Demasiados intentos. Espera diez minutos.",
@@ -882,7 +886,9 @@
   "kPedidas": "Lo que has pedido",
   "kPendiente": "esperando",
   "kAceptada": "dentro",
-  "kRechazada": "esta vez no"
+  "kRechazada": "esta vez no",
+  "kCorreoAsunto": "Tu enlace para entrar en Beija Flor",
+  "kCorreoTexto": "Hola.\n\nAlguien, esperamos que tú, ha pedido entrar en Beija Flor con este correo. Este enlace te deja dentro y vale un cuarto de hora. Si no fuiste tú, no hagas nada."
  },
  "fr": {
   "alt": "Un colibri s'approche d'une fleur dans un paysage vaste et calme, avec des mesas au loin et un grand soleil",
