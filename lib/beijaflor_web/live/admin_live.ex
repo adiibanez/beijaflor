@@ -9,7 +9,7 @@ defmodule BeijaflorWeb.AdminLive do
   este navegador entra directo. Si se cambia `BEIJAFLOR_TOKEN`, todos los sellos caducan.
   """
   use BeijaflorWeb, :live_view
-  alias Beijaflor.{Mensajes, Pulso}
+  alias Beijaflor.{Cockpits, Mensajes, Pulso}
 
   @impl true
   def mount(params, session, socket) do
@@ -25,7 +25,10 @@ defmodule BeijaflorWeb.AdminLive do
         mensajes: [],
         pedidos: [],
         sin_ver: %{},
-        sonando: nil
+        sonando: nil,
+        solicitudes: [],
+        cockpits: [],
+        enlaces: []
       )
 
     {:ok, if(dentro, do: cargar(socket), else: socket)}
@@ -48,7 +51,7 @@ defmodule BeijaflorWeb.AdminLive do
   @impl true
   def handle_event(_evento, _datos, %{assigns: %{dentro: false}} = socket), do: {:noreply, socket}
 
-  def handle_event("pestana", %{"id" => id}, socket) when id in ~w(mensaje idioma),
+  def handle_event("pestana", %{"id" => id}, socket) when id in ~w(mensaje idioma cockpit),
     do: {:noreply, socket |> assign(pestana: id, sonando: nil) |> cargar()}
 
   def handle_event("oir", %{"id" => id}, socket) do
@@ -67,13 +70,52 @@ defmodule BeijaflorWeb.AdminLive do
 
   def handle_event("recargar", _datos, socket), do: {:noreply, cargar(socket)}
 
+  # ---------- cockpits ----------
+  def handle_event("aceptar", %{"solicitud" => id, "cockpit" => cual}, socket) do
+    cockpit = if cual == "nuevo", do: :nuevo, else: String.to_integer(cual)
+    Cockpits.aceptar(String.to_integer(id), cockpit)
+    {:noreply, cargar(socket)}
+  end
+
+  def handle_event("rechazar", %{"id" => id}, socket) do
+    Cockpits.rechazar(String.to_integer(id))
+    {:noreply, cargar(socket)}
+  end
+
+  def handle_event("crear-cockpit", %{"nombre" => nombre}, socket) do
+    Cockpits.crear(nombre)
+    {:noreply, cargar(socket)}
+  end
+
+  def handle_event("sacar", %{"id" => id}, socket) do
+    Cockpits.sacar(String.to_integer(id))
+    {:noreply, cargar(socket)}
+  end
+
+  def handle_event("borrar-cockpit", %{"id" => id}, socket) do
+    Cockpits.borrar(String.to_integer(id))
+    {:noreply, cargar(socket)}
+  end
+
+  defp cargar(%{assigns: %{pestana: "cockpit"}} = socket) do
+    assign(socket,
+      mensajes: [],
+      solicitudes: Cockpits.solicitudes_pendientes(),
+      cockpits: Cockpits.todos(),
+      enlaces: Cockpits.pendientes(),
+      sin_ver: sin_ver()
+    )
+  end
+
   defp cargar(socket) do
     assign(socket,
       mensajes: Mensajes.listar(socket.assigns.pestana),
       pedidos: Mensajes.idiomas_pedidos(),
-      sin_ver: Mensajes.sin_ver()
+      sin_ver: sin_ver()
     )
   end
+
+  defp sin_ver, do: Map.put(Mensajes.sin_ver(), "cockpit", Cockpits.cuantas_pendientes())
 
   defp fecha(ms) do
     ms |> DateTime.from_unix!(:millisecond) |> Calendar.strftime("%d.%m.%Y %H:%M UTC")
@@ -98,7 +140,13 @@ defmodule BeijaflorWeb.AdminLive do
       <div :if={@dentro} class="admin-dentro">
         <div class="fila">
           <button
-            :for={{id, nombre} <- [{"mensaje", "Mensajes"}, {"idioma", "Idiomas que piden"}]}
+            :for={
+              {id, nombre} <- [
+                {"mensaje", "Mensajes"},
+                {"idioma", "Idiomas que piden"},
+                {"cockpit", "Cockpits"}
+              ]
+            }
             type="button"
             class="idioma"
             phx-click="pestana"
@@ -124,7 +172,63 @@ defmodule BeijaflorWeb.AdminLive do
           </p>
         </div>
 
-        <p :if={@mensajes == []} class="gris">Todavía no hay nada.</p>
+        <div :if={@pestana == "cockpit"} class="admin-dentro">
+          <div :if={@enlaces != []} class="caja">
+            <strong>Enlaces para entrar que aún no se pudieron mandar</strong>
+            <p class="gris">
+              No se pudo mandar el correo. Pásaselo tú a la persona; vale un cuarto de hora.
+            </p>
+            <p :for={{correo, url, _} <- @enlaces}>
+              <b>{correo}</b> <br /><code class="admin-enlace">{url}</code>
+            </p>
+          </div>
+
+          <strong>Quieren ser copilotos</strong>
+          <p :if={@solicitudes == []} class="gris">Nadie ha pedido sitio.</p>
+          <article :for={s <- @solicitudes} id={"s-#{s.id}"} class="caja">
+            <p class="gris">{fecha(s.creado)} · <b>{s.nombre || s.correo}</b> · {s.correo}</p>
+            <p dir="auto"><b>Tema:</b> {s.tema}</p>
+            <p :if={s.texto} dir="auto" class="admin-texto">{s.texto}</p>
+            <form phx-submit="aceptar" class="fila">
+              <input type="hidden" name="solicitud" value={s.id} />
+              <select name="cockpit" aria-label="Cockpit">
+                <option value="nuevo">Crear el cockpit «{s.tema}»</option>
+                <option :for={c <- @cockpits} value={c.id}>Sentarle en «{c.nombre}»</option>
+              </select>
+              <button type="submit" class="idioma">Sí</button>
+              <button type="button" class="idioma" phx-click="rechazar" phx-value-id={s.id}>
+                Esta vez no
+              </button>
+            </form>
+          </article>
+
+          <strong>Tus cockpits</strong>
+          <form phx-submit="crear-cockpit" class="fila">
+            <input type="text" name="nombre" maxlength="80" placeholder="Nuevo cockpit" required />
+            <button type="submit" class="idioma">Crear</button>
+          </form>
+          <article :for={c <- @cockpits} id={"c-#{c.id}"} class="caja">
+            <p><b dir="auto">{c.nombre}</b></p>
+            <p :if={c.copilotos == []} class="gris">Sin copilotos todavía.</p>
+            <p :for={k <- c.copilotos} class="fila">
+              <span>{k.nombre || k.correo} · {k.correo}</span>
+              <button type="button" class="idioma" phx-click="sacar" phx-value-id={k.id}>
+                Fuera (zumo de tomate)
+              </button>
+            </p>
+            <button
+              type="button"
+              class="idioma"
+              phx-click="borrar-cockpit"
+              phx-value-id={c.id}
+              data-confirm="¿Borrar este cockpit?"
+            >
+              Borrar cockpit
+            </button>
+          </article>
+        </div>
+
+        <p :if={@mensajes == [] and @pestana != "cockpit"} class="gris">Todavía no hay nada.</p>
 
         <article :for={m <- @mensajes} id={"m-#{m.id}"} class={["caja", m.visto && "admin-visto"]}>
           <p class="gris">
