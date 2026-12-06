@@ -40,8 +40,9 @@ defmodule BeijaflorWeb.Endpoint do
   plug Plug.Parsers,
     parsers: [:urlencoded, :multipart, :json],
     pass: ["*/*"],
-    # Lo más grande que llega es un vídeo de diez minutos dejado en el buzón (Beijaflor.Mensajes).
-    length: 15_000_000,
+    # Lo más grande que llega es un vídeo de diez minutos dejado en el buzón, que puede venir
+    # con un mensaje escrito de hasta un millón de letras (Beijaflor.Mensajes).
+    length: 20_000_000,
     json_decoder: Phoenix.json_library()
 
   plug Plug.MethodOverride

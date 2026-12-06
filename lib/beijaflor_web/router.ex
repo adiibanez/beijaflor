@@ -54,5 +54,6 @@ defmodule BeijaflorWeb.Router do
     post "/admin/entrar", AdminController, :entrar
     post "/admin/salir", AdminController, :salir
     get "/admin/medio/:id", AdminController, :medio
+    get "/admin/texto/:id", AdminController, :texto
   end
 end

@@ -28,9 +28,9 @@ defmodule Beijaflor.MensajesTest do
     grande = :binary.copy(<<0>>, Mensajes.max_audio() + 1)
     assert {:error, :audio_grande} = Mensajes.guardar(%{voz | audio: grande})
 
-    # Lo demasiado largo se recorta, no se rechaza.
+    # Un mensaje largo se guarda entero: lo escrito no se recorta.
     assert {:ok, largo} = Mensajes.guardar(%{tipo: "mensaje", texto: String.duplicate("a", 5000)})
-    assert String.length(largo.texto) == 2000
+    assert String.length(largo.texto) == 5000
 
     assert [
              %{texto: "aaaa" <> _},
@@ -50,6 +50,66 @@ defmodule Beijaflor.MensajesTest do
     assert Mensajes.sin_ver()["mensaje"] == 2
     Mensajes.borrar(m.id)
     assert length(Mensajes.listar("mensaje")) == 2
+  end
+
+  test "lo escrito no se recorta: entra entero o se rechaza entero", %{conn: conn} do
+    # Una carta de más de 2.000 letras con lo importante al final: antes ese final se perdía.
+    final = "Y si quieres hablar conmigo, estoy en la biblioteca los martes."
+    carta = String.duplicate("Una línea de una carta larga.\r\n", 200) <> final
+    assert String.length(carta) > 2000
+    ip = put_req_header(conn, "fly-client-ip", "largo-#{System.unique_integer()}")
+    escrito = %{"tipo" => "mensaje", "texto" => carta, "contacto" => "Ana"}
+    assert %{"ok" => true} = ip |> post("/mensajes", escrito) |> json_response(200)
+    assert [%{id: id, texto: ^carta, contacto: "Ana"}] = Mensajes.listar("mensaje")
+    assert Mensajes.texto(id) == carta
+
+    # Un millón de letras cabe. Una más, no: y entonces no se guarda nada, ni un trozo.
+    millon = String.duplicate("a", Mensajes.max_texto())
+    assert Mensajes.max_texto() == 1_000_000
+    assert {:ok, m} = Mensajes.guardar(%{tipo: "mensaje", texto: millon})
+    assert Mensajes.texto(m.id) == millon
+    assert {:error, :largo} = Mensajes.guardar(%{tipo: "mensaje", texto: millon <> "b"})
+    pasado = %{"tipo" => "mensaje", "texto" => millon <> "b"}
+    assert %{"error" => "largo"} = ip |> post("/mensajes", pasado) |> json_response(422)
+    assert length(Mensajes.listar("mensaje")) == 2
+
+    # El contacto tampoco se recorta: es lo que permite responder.
+    senas = String.duplicate("c", 300)
+    assert {:ok, %{contacto: ^senas}} = Mensajes.guardar(%{tipo: "mensaje", contacto: senas, texto: "x"})
+    sobra = String.duplicate("c", Mensajes.max_contacto() + 1)
+    assert {:error, :largo} = Mensajes.guardar(%{tipo: "mensaje", contacto: sobra, texto: "x"})
+    # El nombre de un idioma sí es corto.
+    assert {:ok, idioma} = Mensajes.guardar(%{tipo: "idioma", texto: String.duplicate("i", 500)})
+    assert String.length(idioma.texto) == 120
+
+    # La lista de la trastienda trae el principio de un escrito muy largo y cuántas letras tiene;
+    # entero se pide aparte, y solo lo ve quien tiene la clave.
+    grande = Enum.find(Mensajes.listar("mensaje"), &(&1.id == m.id))
+    assert grande.letras == 1_000_000
+    assert String.length(grande.texto) == Mensajes.vista()
+    assert conn |> get("/admin/texto/#{m.id}") |> response(404)
+    dentro = ip |> post("/admin/entrar", %{"clave" => "secreto-test"}) |> recycle()
+    entero = get(dentro, "/admin/texto/#{m.id}")
+    assert response(entero, 200) == millon
+    assert get_resp_header(entero, "content-type") == ["text/plain; charset=utf-8"]
+    assert dentro |> get("/admin/texto/999999") |> response(404)
+    assert dentro |> get("/admin/texto/x") |> response(404)
+
+    {:ok, vista} =
+      BeijaflorWeb.AdminLive.mount(
+        %{},
+        %{"admin" => BeijaflorWeb.AdminLive.sello()},
+        %Phoenix.LiveView.Socket{}
+      )
+
+    html =
+      vista.assigns
+      |> BeijaflorWeb.AdminLive.render()
+      |> Phoenix.LiveViewTest.rendered_to_string()
+
+    assert html =~ ~s(href="/admin/texto/#{m.id}")
+    assert html =~ "1000000 letras"
+    refute html =~ ~s(href="/admin/texto/#{id}")
   end
 
   test "un vídeo corto se guarda y solo lo ve quien tiene la clave", %{conn: conn} do
@@ -192,7 +252,16 @@ defmodule Beijaflor.MensajesTest do
     assert html =~ "Fehlt deine Sprache?"
     assert html =~ ~s(name="tipo" value="idioma")
     assert html =~ ~s(name="tipo" value="mensaje")
-    assert File.read!(Application.app_dir(:beijaflor, "priv/static/js/app.js")) =~ "/mensajes"
+    # El texto y el contacto no llevan maxlength (el navegador cortaría en silencio lo que se
+    # pega): llevan cuánto cabe, y el texto, su contador a la vista.
+    refute html =~ ~s(maxlength="2000")
+    refute html =~ ~s(maxlength="200")
+    assert html =~ ~s(data-max="1000000")
+    assert html =~ ~s(data-max="2000")
+    assert html =~ ~s(id="dejar-cuenta")
+    js = File.read!(Application.app_dir(:beijaflor, "priv/static/js/app.js"))
+    assert js =~ "/mensajes"
+    assert js =~ "data-max"
   end
 
   test "la clave de la trastienda se mete una vez y el navegador se queda dentro", %{conn: conn} do
