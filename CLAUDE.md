@@ -17,3 +17,8 @@ Adrián solo habla. Tú haces el resto y le enseñas el resultado.
 - La app usa SQLite en un volumen: una sola máquina, siempre `--ha=false`.
 - El nombre es Beija Flor (B-E-I-J-A), nunca «Bella».
 - Responde en el idioma en que habla, con frases cortas.
+
+## Modelos propios y lo que cuestan
+- `Beijaflor.Modelos` habla con cualquier servidor compatible con la API de OpenAI (vLLM, Ollama…). Secretos de Fly: `MODELO_URL` (hasta `/v1`), `MODELO_NOMBRE`, `MODELO_CLAVE`. Sin `MODELO_URL` no hay modelo.
+- No lleva filtros añadidos: por eso solo se usa desde la trastienda (`/admin`, pestaña «Modelo propio»). Abrirlo a la gente es una decisión de Adrián, con pull request.
+- Cada uso se apunta (modelo, tokens, tiempo; nunca el texto ni la persona) y se ve en `/consumo`. Datos del servidor por entorno: `SERVIDOR_NOMBRE`, `SERVIDOR_LUGAR`, `SERVIDOR_EUR_MES`, `SERVIDOR_VATIOS`, `SERVIDOR_PUE` (1,13 si no se pone), `SERVIDOR_G_CO2_KWH`. Lo que no se sabe no se pone: la página dice «sin dato todavía». No inventes vatios ni CO2.

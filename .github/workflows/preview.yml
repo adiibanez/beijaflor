@@ -16,6 +16,29 @@ permissions:
   pull-requests: write
 
 jobs:
+  # Las mismas pruebas que en main, antes de unir.
+  pruebas:
+    name: Pruebas
+    if: github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    env:
+      MIX_ENV: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: erlef/setup-beam@v1
+        with:
+          otp-version: "27"
+          elixir-version: "1.18"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            deps
+            _build
+          key: mix-${{ runner.os }}-${{ hashFiles('mix.lock') }}
+          restore-keys: mix-${{ runner.os }}-
+      - run: mix deps.get
+      - run: mix test
+
   preview:
     name: App de prueba
     runs-on: ubuntu-latest

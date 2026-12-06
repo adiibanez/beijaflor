@@ -21,6 +21,39 @@ pulso =
 
 config :beijaflor, :pulso, pulso
 
+# El servidor de modelos propios (DeepSeek u otro modelo abierto) y lo que se sabe de él para
+# hacer las cuentas de /consumo. Todo es opcional: lo que falta, la página lo dice.
+texto = fn nombre ->
+  case System.get_env(nombre) do
+    v when v in [nil, ""] -> nil
+    v -> String.trim(v)
+  end
+end
+
+numero = fn nombre ->
+  case Float.parse(texto.(nombre) || "") do
+    {n, ""} when n >= 0 -> n
+    _ -> nil
+  end
+end
+
+config :beijaflor, :modelos,
+  url: texto.("MODELO_URL"),
+  nombre: texto.("MODELO_NOMBRE"),
+  clave: texto.("MODELO_CLAVE")
+
+config :beijaflor, :consumo,
+  nombre: texto.("SERVIDOR_NOMBRE"),
+  lugar: texto.("SERVIDOR_LUGAR"),
+  # Lo que cuesta el servidor al mes, en euros, se use o no.
+  eur_mes: numero.("SERVIDOR_EUR_MES"),
+  # Lo que gasta trabajando, en vatios. Hay que medirlo; no se supone.
+  vatios: numero.("SERVIDOR_VATIOS"),
+  # Lo que el centro de datos añade encima. Hetzner publica 1,13 de media.
+  pue: numero.("SERVIDOR_PUE") || 1.13,
+  # Gramos de CO2 por kWh de la electricidad que usa. Con fuente, o sin poner.
+  g_co2_kwh: numero.("SERVIDOR_G_CO2_KWH")
+
 if config_env() == :prod do
   database_path =
     System.get_env("DATABASE_PATH") ||
