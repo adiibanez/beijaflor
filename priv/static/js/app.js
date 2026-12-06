@@ -97,6 +97,31 @@ if (lenguas) {
 document.querySelectorAll("form.buzon").forEach((form) => {
   const estado = form.querySelector(".buzon-estado");
   const voz = form.querySelector(".dejar-voz");
+
+  // Nada de lo que alguien escribe se corta. Los campos con data-max no llevan maxlength (el
+  // navegador recortaría en silencio lo que se pega): lo escrito se cuenta a la vista y, si no
+  // cabe, no se envía y se queda donde está, entero, para que la persona decida qué hacer.
+  const medidos = [...form.querySelectorAll("[data-max]")];
+  const miles = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");
+  const medir = (campo) => {
+    const max = Number(campo.dataset.max), hay = campo.value.length, sobra = hay > max;
+    if (sobra) campo.setAttribute("aria-invalid", "true"); else campo.removeAttribute("aria-invalid");
+    const cuenta = document.getElementById(campo.getAttribute("aria-describedby") || "");
+    if (cuenta) {
+      cuenta.textContent = `${sobra ? "⚠ " : ""}${miles(hay)} / ${miles(max)}`;
+      cuenta.classList.toggle("sobra", sobra);
+    }
+    return !sobra;
+  };
+  const cabeTodo = () => medidos.map(medir).every(Boolean);
+  medidos.forEach((campo) => campo.addEventListener("input", () => {
+    // Si el aviso era porque algo no cabía y ya cabe, se quita.
+    if (cabeTodo() && estado.textContent === "✕") estado.textContent = "";
+  }));
+  // Al vaciarse el formulario tras enviar, y al volver atrás (el navegador repone lo escrito).
+  form.addEventListener("reset", () => setTimeout(cabeTodo));
+  window.addEventListener("pageshow", cabeTodo);
+  cabeTodo();
   // Lo grabado: { blob, video } o nada. Una sola cosa por mensaje: o voz, o vídeo.
   let grabacion = null, grabadora = null, reloj = null, terminando = null;
 
@@ -212,6 +237,12 @@ document.querySelectorAll("form.buzon").forEach((form) => {
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (grabadora && grabadora.state !== "inactive") return;
+    // Algo no cabe: no se manda ni se toca. El contador dice cuánto sobra.
+    if (!cabeTodo()) {
+      estado.textContent = "✕";
+      medidos.find((campo) => campo.hasAttribute("aria-invalid")).focus();
+      return;
+    }
     const enviar = form.querySelector("[type=submit]");
     if (terminando) { enviar.disabled = true; estado.textContent = "…"; await terminando; enviar.disabled = false; }
     const datos = new FormData(form);

@@ -710,7 +710,18 @@
             <input type="hidden" name="lang" value={@lang} />
             <input type="text" name="web" tabindex="-1" autocomplete="off" class="buzon-trampa" />
             <label for="dejar-texto">{@t["dTexto"]}</label>
-            <textarea id="dejar-texto" name="texto" rows="4" maxlength="2000" dir="auto"></textarea>
+            <%!-- Sin maxlength: el navegador recortaría en silencio lo que se pega. Lo escrito se
+               cuenta a la vista (.dejar-cuenta, lo pinta app.js) y, si no cabe, no se envía y se
+               queda como estaba. --%>
+            <textarea
+              id="dejar-texto"
+              name="texto"
+              rows="4"
+              dir="auto"
+              data-max={Beijaflor.Mensajes.max_texto()}
+              aria-describedby="dejar-cuenta"
+            ></textarea>
+            <p id="dejar-cuenta" class="dejar-cuenta" dir="ltr" aria-live="off"></p>
             <div class="dejar-voz" hidden>
               <button type="button" class="idioma dejar-grabar dejar-audio" aria-pressed="false">
                 <span aria-hidden="true">●</span>
@@ -746,7 +757,13 @@
               <input type="hidden" name="transcripcion" />
             </div>
             <label for="dejar-contacto">{@t["dContacto"]}</label>
-            <input id="dejar-contacto" type="text" name="contacto" maxlength="200" dir="auto" />
+            <input
+              id="dejar-contacto"
+              type="text"
+              name="contacto"
+              dir="auto"
+              data-max={Beijaflor.Mensajes.max_contacto()}
+            />
             <button type="submit" class="idioma dejar-enviar">{@t["dEnviar"]}</button>
             <p class="buzon-estado" role="status"></p>
           </form>
