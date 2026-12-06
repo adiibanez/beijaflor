@@ -1,10 +1,10 @@
 # TEMPORAL. Solo vive en la rama diagnostico-borrado y no va a main.
 #
-# Segunda vuelta. La primera enseñó que el borrado en sí funciona: con la misma clave, la app de
-# prueba del pull request 2 se borró en un segundo. Esta repite las condiciones de cuando se
-# colgó: dentro del repositorio (con su fly.toml), una app de prueba recién desplegada con su
-# máquina ya dormida, y la misma orden, tal cual, sin tope propio y sin tocarle la entrada.
-# La app se llama beijaflor-diag-1 y se borra al final pase lo que pase.
+# Tercera vuelta. Las dos primeras no consiguieron que se colgara: el borrado tarda un segundo,
+# también dentro del repositorio y con la máquina dormida. Queda una diferencia con aquella vez:
+# entonces el borrado fue la PRIMERA orden de flyctl en una máquina de GitHub recién estrenada.
+# Aquí un job prepara la app de prueba (beijaflor-diag-2) y otro, en otra máquina, hace solo lo
+# que hizo aquel: bajar el repositorio, instalar flyctl y borrar.
 # No imprime claves ni respuestas enteras: solo direcciones, códigos y tiempos.
 name: Diagnóstico · por qué se cuelga el borrado de una app de prueba
 
@@ -15,26 +15,25 @@ on:
 permissions:
   contents: read
 
+env:
+  FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+  FLY_ORG: ${{ vars.FLY_ORG || 'personal' }}
+  APP: beijaflor-diag-2
+
 jobs:
-  repetir:
-    name: Repetir las condiciones de cuando se colgó
+  preparar:
+    name: Preparar una app de prueba con la máquina dormida
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    env:
-      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
-      FLY_ORG: ${{ vars.FLY_ORG || 'personal' }}
-      APP: beijaflor-diag-1
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: superfly/flyctl-actions/setup-flyctl@master
-      - name: Crear y desplegar una app de prueba, como hace preview.yml
+      - name: Crear, desplegar y dormir
         run: |
           set -o pipefail
           flyctl status --app "$APP" >/dev/null 2>&1 || flyctl apps create "$APP" --org "$FLY_ORG"
           flyctl secrets set --app "$APP" --stage SECRET_KEY_BASE="$(openssl rand -hex 64)" >/dev/null
-          flyctl deploy --remote-only --ha=false --config fly.review.toml --app "$APP" 2>&1 | tail -4
-      - name: Dormir su máquina, como la duerme Fly cuando nadie la visita
-        run: |
+          flyctl deploy --remote-only --ha=false --config fly.review.toml --app "$APP" 2>&1 | tail -3
           maquina=$(flyctl machines list --app "$APP" --json | jq -r '.[0].id')
           flyctl machines stop "$maquina" --app "$APP"
           for i in 1 2 3 4 5 6 7 8 9 10; do
@@ -43,15 +42,22 @@ jobs:
             [ "$estado" = "stopped" ] && break
             sleep 3
           done
-      # La misma línea que se colgó: sin `timeout`, sin tocar la entrada. Lo único añadido es que
-      # flyctl apunta cada llamada. Si se cuelga, a los 4 minutos corta el paso y queda escrito
-      # en qué llamada estaba.
-      - name: La misma orden que se colgó, tal cual
+
+  borrar:
+    name: En una máquina recién estrenada, lo mismo que aquel job
+    needs: preparar
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      # La primera orden de flyctl en esta máquina, como entonces. Lo único añadido es que
+      # apunta cada llamada. Si se cuelga, a los 4 minutos corta y queda escrito dónde estaba.
+      - name: La misma orden que se colgó, como primera orden de flyctl
         timeout-minutes: 4
         continue-on-error: true
         run: |
           tapar() { sed -u -E 's/(FlyV1 |fm2_|fm1r_|fm1a_|fo1_)[A-Za-z0-9_,=+\/.-]+/[clave]/g; s/\?[^ ]*//g; s/[A-Za-z0-9_=-]{40,}/[…]/g'; }
-          pwd; ls fly.toml
           date -u +"%T empieza"
           set +e
           LOG_LEVEL=debug flyctl apps destroy "$APP" --yes 2>&1 \
@@ -61,10 +67,16 @@ jobs:
             | while IFS= read -r linea; do echo "$(date -u +%T) ${linea:0:200}"; done
           echo "salida de flyctl: ${PIPESTATUS[0]}"
           date -u +"%T acaba"
-      - name: Pase lo que pase, que no quede la app de prueba
-        if: always()
-        timeout-minutes: 5
-        run: |
+
+  recoger:
+    name: Pase lo que pase, que no quede la app de prueba
+    needs: [preparar, borrar]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - run: |
           for maquina in $(timeout 60 flyctl machines list --app "$APP" --json </dev/null 2>/dev/null | jq -r '.[].id' 2>/dev/null); do
             timeout 90 flyctl machines destroy "$maquina" --app "$APP" --force </dev/null || true
           done
