@@ -101,7 +101,9 @@ defmodule Beijaflor.ConsumoTest do
     con_servidor(@servidor ++ [nombre: "GEX45", lugar: "Helsinki"])
     {:ok, _} = Consumo.apuntar(%{modelo: "m", tokens_entrada: 1, tokens_salida: 2, ms: 3_600_000})
     html = conn |> get("/consumo") |> html_response(200)
-    assert html =~ "GEX45, en Helsinki"
+    assert html =~ "GEX45"
+    assert html =~ "en Helsinki"
+    refute html =~ "Todavía no hay servidor."
     assert html =~ "<b>0,3537</b>"
     assert html =~ "<b>0,1695</b>"
     assert html =~ ~r{<b>5,0[89]</b>}

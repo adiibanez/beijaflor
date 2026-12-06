@@ -62,7 +62,7 @@ defmodule BeijaflorWeb.ConsumoLive do
 
       <div class="caja" id="consumo-servidor">
         <strong>El servidor</strong>
-        <p :if={!@hay_modelo} class="gris">
+        <p :if={!@hay_modelo and !@servidor[:nombre]} class="gris">
           Todavía no hay servidor. Cuando lo haya, aquí saldrán sus datos y las cuentas de arriba.
         </p>
         <p :if={@servidor[:nombre]}>

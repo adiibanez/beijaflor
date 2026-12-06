@@ -44,9 +44,20 @@ defmodule Beijaflor.Modelos do
       resultado = http.(url, cabeceras, cuerpo)
       ms = System.monotonic_time(:millisecond) - antes
 
-      with {:ok, 200, respuesta} <- resultado,
-           {:ok, %{"choices" => [%{"message" => %{"content" => dicho}} | _]} = todo}
-           when is_binary(dicho) <- Jason.decode(respuesta) do
+      case resultado do
+        {:ok, 200, respuesta} -> leer(respuesta, modelo, ms)
+        {:ok, estado, _} when is_integer(estado) -> {:error, {:estado, estado}}
+        {:error, motivo} -> {:error, motivo}
+        _ -> {:error, :respuesta_rara}
+      end
+    end
+  end
+
+  # Saca lo dicho de la respuesta y apunta el uso. Si no es lo esperado, no se apunta nada.
+  defp leer(respuesta, modelo, ms) do
+    case Jason.decode(respuesta) do
+      {:ok, %{"choices" => [%{"message" => %{"content" => dicho}} | _]} = todo}
+      when is_binary(dicho) ->
         uso = todo["usage"] || %{}
 
         Consumo.apuntar(%{
@@ -57,11 +68,9 @@ defmodule Beijaflor.Modelos do
         })
 
         {:ok, dicho}
-      else
-        {:ok, estado, _} when is_integer(estado) -> {:error, {:estado, estado}}
-        {:error, motivo} -> {:error, motivo}
-        _ -> {:error, :respuesta_rara}
-      end
+
+      _ ->
+        {:error, :respuesta_rara}
     end
   end
 
