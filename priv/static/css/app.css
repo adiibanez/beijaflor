@@ -174,6 +174,13 @@ a.idioma:hover{color:var(--tinta);background:var(--papel-tostado)}
 .flor.se-va .flor-polen{display:none}
 .flor.se-va .flor-petalos{transform-origin:15px 11px;animation:flor-deshoja .8s ease-in forwards}
 .flor.se-va .flor-centro,.flor.se-va .flor-tallo,.flor.se-va .flor-hoja{transition:opacity .5s .35s;opacity:0}
+.flor-viento{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
+.flor.racha .flor-viento{animation:flor-racha 1.7s ease-in-out}
+.flor.abajo.racha .flor-viento{animation-name:flor-racha-cuelga}
+.petalo-suelto{position:absolute;z-index:47;width:8px;height:5px;border-radius:60% 40% 60% 40%;border:.8px solid #2A2440;pointer-events:none;animation:petalo-vuela 2.5s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes flor-racha{0%,100%{transform:rotate(0)}22%{transform:rotate(19deg)}45%{transform:rotate(-7deg)}68%{transform:rotate(9deg)}85%{transform:rotate(-3deg)}}
+@keyframes flor-racha-cuelga{0%,100%{transform:rotate(0)}22%{transform:rotate(-24deg)}45%{transform:rotate(10deg)}68%{transform:rotate(-12deg)}85%{transform:rotate(4deg)}}
+@keyframes petalo-vuela{0%{opacity:0;transform:translate(0,0) rotate(0)}12%{opacity:1}55%{transform:translate(calc(var(--vuela-x)*.6),calc(var(--vuela-y) - 18px)) rotate(260deg)}100%{opacity:0;transform:translate(var(--vuela-x),calc(var(--vuela-y) + 46px)) rotate(560deg)}}
 @keyframes flor-crece{to{stroke-dashoffset:0}}
 @keyframes flor-abre{to{transform:scale(1)}}
 @keyframes flor-mece{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}

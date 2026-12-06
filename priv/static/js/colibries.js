@@ -37,7 +37,9 @@ const ANCLAS = "[id^='panel-'], #quien-texto, #colibries, section[id]";
 // Junto a qué brotan las flores: todo lo que se puede tocar o enfocar.
 const FLORECE =
   "a[href], button, summary, [role=tab], input:not([type=hidden]), textarea, select, [tabindex]:not([tabindex='-1'])";
-const FLORES_A_LA_VEZ = 5;
+const FLORES_A_LA_VEZ = 9;
+// También brotan donde alguien se queda mirando: una tarjeta, un panel, un título, una imagen.
+const COSAS = ".vineta, .caja, .bocadillo, [role=tabpanel], article, figure, h1, h2, h3, blockquote";
 // ---------- el jardín ----------
 // Cada flor es un dibujo pequeño con su tallo, sus pétalos (.flor-petalos), su corazón
 // (.flor-centro) y a veces un tercer color (--flor-otro) para estambres. Las de pie caben en
@@ -193,9 +195,8 @@ class Colibri {
   // Se acabó: la flor se deshoja y él vuelve con su persona.
   dejarFlor(t) {
     if (!this.bebe) return;
-    this.bebe.cerrar();
-    this.bebe = null;
-    this.sed = t + azar(5000, 9000);
+    this.bebe = null; // la flor se queda: se deshoja ella sola cuando le toca
+    this.sed = t + azar(2500, 7000);
     this.pfx = this.fx + 999; // que vuelva a buscar el ratón
     this.reaccion = 0;
     this.libre = 0;
@@ -274,7 +275,7 @@ class Colibri {
   // Se va: sale disparado hacia arriba y desaparece.
   despedir() {
     this.adios = true;
-    if (this.bebe) { this.bebe.cerrar(); this.bebe = null; }
+    this.bebe = null;
     this.px = this.x + azar(-220, 220);
     this.py = this.y - 520;
     this.viveza = 9;
@@ -390,12 +391,20 @@ export function plantar(x, y, mira, t, abajo, cual) {
   el.innerHTML =
     `<svg viewBox="0 0 ${ancho} ${alto}" width="${ancho * TAMANO}" height="${alto * TAMANO}" style="${sitio}" ` +
     `fill="none" stroke="#2A2440" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round">${flor_.dibujo}</svg>`;
+  // Una capa más, que es la que dobla el viento cuando pasa una racha.
+  el.innerHTML = `<div class="flor-viento">${el.innerHTML}</div>`;
   document.body.appendChild(el);
+  // El colibrí bebe lo que le apetece: a veces un sorbo de dos segundos, a veces se queda diez.
+  const sorbo = Math.random() < 0.35 ? azar(1800, 3200) : azar(3500, 10000);
   const flor = {
+    el,
     x, // la cabeza de la flor, en coordenadas de la página
     y: abajo ? y + ALTO_FLOR : y - ALTO_FLOR,
     mira,
-    hasta: t + azar(3200, 4800),
+    petalo,
+    hasta: t + sorbo,
+    // La flor dura más que la visita: se queda sola un rato, meciéndose.
+    muere: t + sorbo + azar(1500, 7000),
     cerrar() {
       if (!flores.delete(flor)) return;
       el.classList.add("se-va");
@@ -420,21 +429,38 @@ function olfatear(ave, t) {
     boton = debajo && debajo.closest(FLORECE);
     if (boton) break;
   }
+  // Si no hay botón a mano, vale cualquier cosa en la que se haya quedado mirando.
+  let suelto = false;
+  if (!boton) {
+    const debajo = document.elementFromPoint(cx, cy);
+    boton = debajo && debajo.closest(COSAS);
+    suelto = Boolean(boton);
+  }
   if (!boton || (descanso.get(boton) || 0) > t) return;
   const r = boton.getBoundingClientRect();
-  if (r.width < 28 || r.height < 16 || r.width > 700) return;
-  // La flor sale del borde de arriba, lo más cerca posible de donde está el ratón. En el menú,
-  // pegado al techo, no cabe: ahí cuelga del borde de abajo.
+  if (r.width < 28 || r.height < 16) return;
   const cabe = r.bottom < window.innerHeight - 60;
-  const abajo = r.top < 52 || (cabe && Math.random() < 0.45);
-  if (abajo && !cabe) return;
+  let abajo, nace;
+  if (suelto && cy - r.top > 110 && (r.bottom - cy > 90 || !cabe)) {
+    // En mitad de una tarjeta grande, lejos de los bordes: la flor brota ahí mismo, a sus pies.
+    if (cy < 80) return;
+    abajo = false;
+    nace = cy + ALTO_FLOR + 4;
+  } else {
+    // Sale del borde de arriba, o cuelga del de abajo: en el menú, pegado al techo, solo cabe
+    // colgando; en lo demás, a veces una cosa y a veces otra.
+    const lejosArriba = cy - r.top > 110;
+    abajo = r.top < 52 || lejosArriba || (cabe && !suelto && Math.random() < 0.45);
+    if (abajo && !cabe) return;
+    nace = abajo ? r.bottom - 3 : r.top + 3;
+  }
+  // Lo más cerca posible de donde está el ratón.
   const fx = limita(cx, r.left + 12, r.right - 12);
   // El colibrí bebe del lado donde ya está, salvo que no quepa.
   let mira = ave.x - window.scrollX < fx ? 1 : -1;
   if (fx < 70) mira = -1;
   if (fx > ancho - 70) mira = 1;
   descanso.set(boton, t + azar(8000, 14000));
-  const nace = abajo ? r.bottom - 3 : r.top + 3;
   ave.beber(plantar(fx + window.scrollX, nace + window.scrollY, mira, t, abajo));
 }
 
@@ -463,7 +489,7 @@ function alEnfocar(e) {
   if (!boton.matches(":focus-visible")) return; // con el ratón ya florece al acercarse
   const t = performance.now();
   // Si estaba bebiendo en otro sitio, deja esa flor y viene a la nueva.
-  if (mio.bebe) mio.dejarFlor(t);
+  if (mio.bebe) { mio.bebe.muere = Math.min(mio.bebe.muere, t + 1500); mio.dejarFlor(t); }
   if (flores.size >= FLORES_A_LA_VEZ) return;
   const r = boton.getBoundingClientRect();
   if (r.width < 28 || r.height < 16 || r.width > 700) return;
@@ -480,6 +506,41 @@ function alEnfocar(e) {
   mio.flor(fx + window.scrollX, nace + (abajo ? ALTO_FLOR : -ALTO_FLOR), t);
   mio.beber(plantar(fx + window.scrollX, nace, mira, t, abajo));
   arrancar();
+}
+
+// ---------- el viento ----------
+// De vez en cuando pasa una racha, de izquierda a derecha: las flores se doblan una detrás de
+// otra, alguna suelta un pétalo que se va volando, y a los colibrís los empuja un poco.
+let racha = 0;
+function soplar(t) {
+  racha = t + azar(5000, 13000);
+  if (!flores.size) return;
+  const ancho = document.documentElement.clientWidth;
+  flores.forEach((f) => {
+    const cuando = limita((f.x - window.scrollX) / ancho, 0, 1) * 700;
+    setTimeout(() => {
+      f.el.classList.remove("racha");
+      void f.el.offsetWidth;
+      f.el.classList.add("racha");
+      if (Math.random() < 0.6) soltarPetalo(f);
+    }, cuando);
+  });
+  const empuja = (ave) => { if (ave.visto && !ave.adios) { ave.vx += azar(90, 170); ave.vy -= azar(10, 50); } };
+  if (mio) empuja(mio);
+  otros.forEach((o) => { if (!o.ave.fondo) empuja(o.ave); });
+}
+
+function soltarPetalo(f) {
+  const p = document.createElement("div");
+  p.className = "petalo-suelto";
+  p.setAttribute("aria-hidden", "true");
+  p.style.left = `${f.x.toFixed(1)}px`;
+  p.style.top = `${f.y.toFixed(1)}px`;
+  p.style.background = f.petalo;
+  p.style.setProperty("--vuela-x", `${azar(160, 320).toFixed(0)}px`);
+  p.style.setProperty("--vuela-y", `${azar(-70, 60).toFixed(0)}px`);
+  document.body.appendChild(p);
+  setTimeout(() => p.remove(), 2600);
 }
 
 function bucle(t) {
@@ -502,6 +563,10 @@ function bucle(t) {
     olfato = t;
     if (mio) olfatear(mio, t);
     otros.forEach((o) => olfatear(o.ave, t));
+    // Las flores que ya han vivido lo suyo se deshojan (si nadie está bebiendo de ellas).
+    const ocupadas = new Set([mio && mio.bebe, ...[...otros.values()].map((o) => o.ave.bebe)]);
+    flores.forEach((f) => { if (t > f.muere && !ocupadas.has(f)) f.cerrar(); });
+    if (t > racha) soplar(t);
   }
   if (mio) mio.paso(t, dt);
   otros.forEach((o) => o.ave.paso(t, dt));
