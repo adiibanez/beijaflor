@@ -1,26 +1,48 @@
-# Cada pull request tiene su propia app de prueba en Fly.
-# Duerme cuando nadie la visita y se borra al cerrar el pull request.
-name: Preview · app de prueba por pull request
+# Cada pull request pasa las pruebas y tiene su propia app de prueba en Fly.
+# La app duerme cuando nadie la visita y se borra al cerrar el pull request.
+name: Preview · pruebas y app de prueba por pull request
 
 on:
   pull_request:
     types: [opened, reopened, synchronize, closed]
-
-env:
-  FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
-  FLY_REGION: cdg
-  FLY_ORG: ${{ vars.FLY_ORG || 'personal' }}
 
 permissions:
   contents: read
   pull-requests: write
 
 jobs:
+  # Las mismas pruebas que pasa main antes de desplegar (dev.yml), para saberlo antes de unir.
+  pruebas:
+    name: Pruebas
+    if: github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    env:
+      MIX_ENV: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: erlef/setup-beam@v1
+        with:
+          otp-version: "27"
+          elixir-version: "1.18"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            deps
+            _build
+          key: mix-${{ runner.os }}-${{ hashFiles('mix.lock') }}
+          restore-keys: mix-${{ runner.os }}-
+      - run: mix deps.get
+      - run: mix test
+
   preview:
     name: App de prueba
     runs-on: ubuntu-latest
     concurrency:
       group: pr-${{ github.event.number }}
+    env:
+      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+      FLY_REGION: cdg
+      FLY_ORG: ${{ vars.FLY_ORG || 'personal' }}
     steps:
       - uses: actions/checkout@v4
       - name: Crear, actualizar o borrar la app de prueba
@@ -34,4 +56,7 @@ jobs:
         if: github.event.action == 'opened' || github.event.action == 'reopened'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh pr comment ${{ github.event.number }} --repo ${{ github.repository }} --body "Preview lista: ${{ steps.deploy.outputs.url }}"
+        # En bloque: en una sola línea, los dos puntos de «lista: » rompían el YAML y este
+        # workflow no llegaba a arrancar.
+        run: |
+          gh pr comment ${{ github.event.number }} --repo ${{ github.repository }} --body "Preview lista: ${{ steps.deploy.outputs.url }}"
