@@ -1,0 +1,91 @@
+# TEMPORAL. Solo vive en la rama diagnostico-borrado y no va a main.
+# Averigua por qué `flyctl apps destroy` se quedó esperando sin fin al cerrar el pull request 2:
+# repite ese mismo borrado de la app de prueba (la que preview.yml debía borrar), pero con tope
+# de tiempo y apuntando cada llamada que hace. No imprime claves ni respuestas enteras: solo
+# direcciones, códigos y tiempos.
+name: Diagnóstico · por qué se cuelga el borrado de una app de prueba
+
+on:
+  push:
+    branches: [diagnostico-borrado]
+
+permissions:
+  contents: read
+
+jobs:
+  mirar:
+    name: Repetir el borrado con tope de tiempo
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+      APP: beijaflor-pr-2
+    steps:
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - name: Qué versión y qué clase de clave
+        run: |
+          flyctl version
+          # Solo la clase de clave y cuántas partes tiene; nunca su contenido.
+          case "$FLY_API_TOKEN" in
+            "FlyV1 "*) echo "clave: FlyV1 (macaroon)";;
+            fm2_*|fm1r_*|fm1a_*) echo "clave: macaroon sin prefijo";;
+            fo1_*) echo "clave: personal antigua (fo1)";;
+            "") echo "clave: VACÍA";;
+            *) echo "clave: otra clase";;
+          esac
+          echo "partes de la clave: $(printf '%s' "$FLY_API_TOKEN" | tr ',' '\n' | wc -l)"
+      - name: Cómo está la app ahora
+        run: |
+          date -u +"%T"
+          timeout 60 flyctl machines list --app "$APP" </dev/null 2>&1 | cut -c1-160 || true
+      - name: La API, directamente (solo leer)
+        run: |
+          cabecera() {
+            case "$FLY_API_TOKEN" in
+              "FlyV1 "*) printf 'Authorization: %s' "$FLY_API_TOKEN";;
+              fm2_*|fm1r_*|fm1a_*) printf 'Authorization: FlyV1 %s' "$FLY_API_TOKEN";;
+              *) printf 'Authorization: Bearer %s' "$FLY_API_TOKEN";;
+            esac
+          }
+          date -u +"%T"
+          curl -sS -m 30 -o /tmp/app.json -w 'GET /v1/apps/APP → %{http_code} en %{time_total}s\n' \
+            -H "$(cabecera)" "https://api.machines.dev/v1/apps/$APP" || echo "curl: salida $?"
+          jq -r '"estado de la app: \(.status // .error // "?")"' /tmp/app.json 2>/dev/null || true
+      - name: El mismo borrado que se colgó, con tope de 100 s y apuntando cada llamada
+        run: |
+          # De lo que flyctl cuenta en modo detallado se dejan solo las líneas de petición
+          # («--> MÉTODO dirección») y de respuesta («<-- código dirección»), más sus mensajes
+          # normales. Los cuerpos de las respuestas no se imprimen, y lo que parezca una clave
+          # o un identificador largo se tapa.
+          tapar() { sed -u -E 's/(FlyV1 |fm2_|fm1r_|fm1a_|fo1_)[A-Za-z0-9_,=+\/.-]+/[clave]/g; s/\?[^ ]*//g; s/[A-Za-z0-9_=-]{40,}/[…]/g'; }
+          date -u +"%T empieza"
+          set +e
+          LOG_LEVEL=debug timeout 100 flyctl apps destroy "$APP" --yes </dev/null 2>&1 \
+            | sed -u -E 's/\x1b\[[0-9;]*m//g' \
+            | grep --line-buffered -E -- '^DEBUG (--> [A-Z]+ https?://|<-- [0-9]{3} )|^Destroyed|^[^D{} "\[]' \
+            | tapar \
+            | while IFS= read -r linea; do echo "$(date -u +%T) ${linea:0:200}"; done
+          echo "salida de flyctl: ${PIPESTATUS[0]} (0 = borrada; 124 = se agotó el tope de tiempo)"
+          date -u +"%T acaba"
+      - name: Si sigue viva, pedir el borrado a la API directamente, con tope de 100 s
+        run: |
+          cabecera() {
+            case "$FLY_API_TOKEN" in
+              "FlyV1 "*) printf 'Authorization: %s' "$FLY_API_TOKEN";;
+              fm2_*|fm1r_*|fm1a_*) printf 'Authorization: FlyV1 %s' "$FLY_API_TOKEN";;
+              *) printf 'Authorization: Bearer %s' "$FLY_API_TOKEN";;
+            esac
+          }
+          tapar() { sed -E 's/(FlyV1 |fm2_|fm1r_|fm1a_|fo1_)[A-Za-z0-9_,=+\/.-]+/[clave]/g; s/[A-Za-z0-9_=-]{40,}/[…]/g'; }
+          date -u +"%T"
+          estado=$(curl -sS -m 30 -o /dev/null -w '%{http_code}' -H "$(cabecera)" "https://api.machines.dev/v1/apps/$APP" || true)
+          echo "antes: GET → $estado"
+          if [ "$estado" = "200" ]; then
+            curl -sS -m 100 -X DELETE -o /tmp/borrado.txt -w 'DELETE /v1/apps/APP → %{http_code} en %{time_total}s\n' \
+              -H "$(cabecera)" "https://api.machines.dev/v1/apps/$APP" || echo "curl: salida $? (28 = se agotó el tope de tiempo)"
+            head -c 300 /tmp/borrado.txt 2>/dev/null | tr -d '\n' | tapar; echo
+            sleep 5
+            curl -sS -m 30 -o /dev/null -w 'después: GET → %{http_code}\n' -H "$(cabecera)" "https://api.machines.dev/v1/apps/$APP" || true
+          else
+            echo "La app ya no está (o la API no la enseña): no hace falta pedirlo otra vez."
+          fi
