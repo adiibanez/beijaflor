@@ -15,7 +15,7 @@ defmodule Beijaflor.MixProject do
   end
 
   def application do
-    [mod: {Beijaflor.Application, []}, extra_applications: [:logger, :runtime_tools]]
+    [mod: {Beijaflor.Application, []}, extra_applications: [:logger, :runtime_tools, :inets, :ssl, :public_key]]
   end
 
   defp elixirc_paths(:test), do: ["lib", "test/support"]

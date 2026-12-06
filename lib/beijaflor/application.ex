@@ -5,6 +5,7 @@ defmodule Beijaflor.Application do
   @impl true
   def start(_type, _args) do
     Beijaflor.Mensajes.preparar()
+    Beijaflor.Cockpits.preparar()
 
     children = [
       Beijaflor.Repo,

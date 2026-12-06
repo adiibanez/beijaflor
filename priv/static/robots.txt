@@ -3,3 +3,5 @@ User-agent: *
 Allow: /
 Disallow: /yo
 Disallow: /admin
+Disallow: /cockpit
+Disallow: /entrar

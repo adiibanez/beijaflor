@@ -330,6 +330,13 @@ html.lenguas-abierta{overflow:hidden}
 .admin-trans{white-space:pre-wrap;border-inline-start:3px solid var(--tinta);padding-inline-start:12px}
 .dejar-enviar{align-self:flex-start;font-size:17px;padding:10px 24px}
 @media (prefers-reduced-motion: reduce){.dejar-grabar[aria-pressed="true"]>span:first-child{animation:none}}
+/* /cockpit */
+.cockpit{max-width:680px}
+.cockpit .caja{display:flex;flex-direction:column;gap:10px}
+.cockpit input[type=email],.cockpit input[type=text],.cockpit textarea,.admin select,.admin input[type=text]{font:inherit;font-size:17px;min-height:46px;box-sizing:border-box;padding:8px 14px;border:1.5px solid var(--tinta);border-radius:14px;background:var(--papel);color:var(--tinta);width:100%}
+.cockpit-fila{display:flex;flex-direction:column;gap:8px}
+.cockpit ul{margin:0;padding-inline-start:20px}
+.admin select,.admin input[type=text]{width:auto;flex:1 1 180px}
 /* La trastienda (/admin) */
 .admin{max-width:760px}
 .admin .fila{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -339,3 +346,4 @@ html.lenguas-abierta{overflow:hidden}
 .admin-visto{opacity:.6}
 .admin-pedido{display:inline-block;margin:0 10px 6px 0}
 .admin audio{width:100%}
+.admin-enlace{word-break:break-all;font-size:13px}

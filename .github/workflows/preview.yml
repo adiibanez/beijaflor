@@ -34,4 +34,5 @@ jobs:
         if: github.event.action == 'opened' || github.event.action == 'reopened'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh pr comment ${{ github.event.number }} --repo ${{ github.repository }} --body "Preview lista: ${{ steps.deploy.outputs.url }}"
+        run: |
+          gh pr comment ${{ github.event.number }} --repo ${{ github.repository }} --body "Preview lista: ${{ steps.deploy.outputs.url }}"

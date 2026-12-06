@@ -48,11 +48,19 @@ defmodule BeijaflorWeb.Router do
       live "/", InicioLive
       live "/yo", YoLive
       live "/admin", AdminLive
+      live "/cockpit", CockpitLive
     end
 
     # La clave de la trastienda se mete una vez y este navegador se queda dentro.
     post "/admin/entrar", AdminController, :entrar
     post "/admin/salir", AdminController, :salir
     get "/admin/medio/:id", AdminController, :medio
+
+    # Entrar: enlace mágico al correo o Google. Ver BeijaflorWeb.EntrarController.
+    post "/entrar", EntrarController, :pedir
+    get "/entrar/google", EntrarController, :google
+    get "/entrar/google/vuelta", EntrarController, :google_vuelta
+    get "/entrar/:ficha", EntrarController, :llegar
+    post "/salir", EntrarController, :salir
   end
 end
