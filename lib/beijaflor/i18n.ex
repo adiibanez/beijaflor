@@ -23,6 +23,7 @@ defmodule Beijaflor.I18n do
     {"zh", "中文"},
     {"ar", "العربية"},
     {"hi", "हिन्दी"},
+    {"ta", "தமிழ்"},
     {"ur", "اردو"},
     {"dv", "ދިވެހި"},
     {"am", "አማርኛ"},
@@ -48,6 +49,7 @@ defmodule Beijaflor.I18n do
        {%{"es" => "Eslavas", "en" => "Slavic", "de" => "Slawisch"}, ~w(ru uk pl)},
        {%{"es" => "Indoarias", "en" => "Indo-Aryan", "de" => "Indoarisch"}, ~w(hi ur dv)}
      ]},
+    {%{"es" => "Drávida", "en" => "Dravidian", "de" => "Dravidisch"}, [{nil, ~w(ta)}]},
     {%{"es" => "Afroasiática", "en" => "Afro-Asiatic", "de" => "Afroasiatisch"},
      [{%{"es" => "Semíticas", "en" => "Semitic", "de" => "Semitisch"}, ~w(ar am ti)}]},
     {%{"es" => "Sinotibetana", "en" => "Sino-Tibetan", "de" => "Sinotibetisch"},
@@ -72,6 +74,7 @@ defmodule Beijaflor.I18n do
     "uk" => "українська ucraniano ukrainian ukrainisch ukrainska",
     "pl" => "polski polaco polish polnisch polen polska polonia",
     "hi" => "हिन्दी hindi",
+    "ta" => "தமிழ் tamil tamoul tamilisch tamilnadu sri lanka india",
     "ur" => "اردو urdu",
     "dv" => "ދިވެހި dhivehi divehi maldivo maldivian maldives",
     "ar" => "العربية árabe arabic arabisch arabi",
