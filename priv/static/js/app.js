@@ -321,7 +321,7 @@ let leyendo = null;
 // (casi siempre inglesa). Aquí se busca una voz del idioma de la página y, entre ellas, una de
 // mujer y de las buenas; las de broma de Apple (Bad News, Bubbles…) no se cogen nunca.
 const REGION = { de: "de-DE", en: "en-GB", fr: "fr-FR", it: "it-IT", pt: "pt-PT", ca: "ca-ES", ru: "ru-RU",
-  ja: "ja-JP", ko: "ko-KR", zh: "zh-CN", ar: "ar-SA", hi: "hi-IN", uk: "uk-UA", ur: "ur-PK", dv: "dv-MV", am: "am-ET", ti: "ti-ER", gsw: "de-CH", wae: "de-CH", es: "es-ES" };
+  ja: "ja-JP", ko: "ko-KR", zh: "zh-CN", ar: "ar-SA", hi: "hi-IN", ta: "ta-IN", uk: "uk-UA", ur: "ur-PK", dv: "dv-MV", am: "am-ET", ti: "ti-ER", gsw: "de-CH", wae: "de-CH", es: "es-ES" };
 // Los dialectos suizos los lee una voz alemana: del dialecto no hay.
 const VOZ_DE = { gsw: "de", wae: "de" };
 const DE_MUJER = /female|frau|mujer|anna|petra|helena|marlene|vicki|katja|hedda|amelie|am[eé]lie|audrey|marie|aurelie|aurélie|alice|federica|elsa|paola|joana|catarina|luciana|montserrat|montse|milena|katya|irina|kyoko|o-?ren|yuna|sora|tingting|ting-ting|meijia|mei-jia|laila|lekha|swara|kalpana|samantha|serena|kate|martha|karen|moira|tessa|fiona|victoria|google/i;
@@ -329,7 +329,7 @@ const DE_BROMA = /eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|albert|bad n
 let voces = [];
 // Para el divehi, el amárico y el tigriña casi ningún aparato trae voz: sin una voz suya, el botón
 // de escuchar no sale, porque otra voz leería la escritura thaana o la etíope mal, o no leería nada.
-const SOLO_CON_VOZ = ["dv", "am", "ti"];
+const SOLO_CON_VOZ = ["dv", "am", "ti", "ta"];
 function cargarVoces() {
   voces = window.speechSynthesis.getVoices() || [];
   const raiz = document.documentElement;

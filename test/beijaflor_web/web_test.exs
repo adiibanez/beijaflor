@@ -673,7 +673,7 @@ defmodule BeijaflorWeb.WebTest do
 
   test "el cuarto valor, la libertad de elegir, está en todos los idiomas", %{conn: conn} do
     textos = "priv/i18n/textos.json" |> File.read!() |> Jason.decode!()
-    assert map_size(textos) == 21
+    assert map_size(textos) == 22
 
     for {idioma, t} <- textos, clave <- ~w(v1 v2 v3 v4 v1p v2p v3p v4p) do
       assert is_binary(t[clave]) and t[clave] != "", "falta #{clave} en #{idioma}"
