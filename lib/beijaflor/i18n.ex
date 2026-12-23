@@ -1,6 +1,6 @@
 defmodule Beijaflor.I18n do
   @moduledoc """
-  Los textos de la página, en veinticinco idiomas, leídos de `priv/i18n/textos.json`
+  Los textos de la página, en veintiséis idiomas, leídos de `priv/i18n/textos.json`
   al compilar. Para añadir o corregir un texto se edita ese archivo.
   """
   @archivo Path.expand("../../priv/i18n/textos.json", __DIR__)
@@ -18,6 +18,7 @@ defmodule Beijaflor.I18n do
     {"uk", "Українська"},
     {"pl", "Polski"},
     {"ca", "Català"},
+    {"ro", "Română"},
     {"ja", "日本語"},
     {"ko", "한국어"},
     {"zh", "中文"},
@@ -47,7 +48,7 @@ defmodule Beijaflor.I18n do
   @arbol [
     {%{"es" => "Indoeuropea", "en" => "Indo-European", "de" => "Indogermanisch"},
      [
-       {%{"es" => "Románicas", "en" => "Romance", "de" => "Romanisch"}, ~w(es ca pt fr it)},
+       {%{"es" => "Románicas", "en" => "Romance", "de" => "Romanisch"}, ~w(es ca pt fr it ro)},
        {%{"es" => "Germánicas", "en" => "Germanic", "de" => "Germanisch"}, ~w(en de gsw wae)},
        {%{"es" => "Eslavas", "en" => "Slavic", "de" => "Slawisch"}, ~w(ru uk pl)},
        {%{"es" => "Indoarias", "en" => "Indo-Aryan", "de" => "Indoarisch"}, ~w(hi ur dv)},
@@ -69,6 +70,7 @@ defmodule Beijaflor.I18n do
     "pt" => "português portugués portuguese portugiesisch brasil",
     "fr" => "français francés french französisch",
     "it" => "italiano italian italienisch",
+    "ro" => "română romana rumano romanian rumänisch roumain românia moldova",
     "en" => "english inglés englisch anglais",
     "de" => "deutsch alemán german allemand hochdeutsch",
     "gsw" =>

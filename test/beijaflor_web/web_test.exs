@@ -21,6 +21,7 @@ defmodule BeijaflorWeb.WebTest do
     assert conn |> get("/?lang=fa") |> html_response(200) =~ ~s(<html lang="fa" dir="rtl")
     assert conn |> get("/?lang=ckb") |> html_response(200) =~ ~s(<html lang="ckb" dir="rtl")
     assert conn |> get("/?lang=ku") |> html_response(200) =~ "Bila her kes baş be."
+    assert conn |> get("/?lang=ro") |> html_response(200) =~ "Să fie toți bine."
     assert conn |> get("/?lang=uk") |> html_response(200) =~ "Щоб усім було добре."
     assert conn |> get("/?lang=xx") |> html_response(200) =~ "Que todos estén bien."
   end
@@ -676,7 +677,7 @@ defmodule BeijaflorWeb.WebTest do
 
   test "el cuarto valor, la libertad de elegir, está en todos los idiomas", %{conn: conn} do
     textos = "priv/i18n/textos.json" |> File.read!() |> Jason.decode!()
-    assert map_size(textos) == 25
+    assert map_size(textos) == 26
 
     for {idioma, t} <- textos, clave <- ~w(v1 v2 v3 v4 v1p v2p v3p v4p) do
       assert is_binary(t[clave]) and t[clave] != "", "falta #{clave} en #{idioma}"

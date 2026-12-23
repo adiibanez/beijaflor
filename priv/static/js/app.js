@@ -320,7 +320,7 @@ let leyendo = null;
 // Sin elegir voz, muchos navegadores leen cualquier idioma con la voz por defecto del aparato
 // (casi siempre inglesa). Aquí se busca una voz del idioma de la página y, entre ellas, una de
 // mujer y de las buenas; las de broma de Apple (Bad News, Bubbles…) no se cogen nunca.
-const REGION = { de: "de-DE", en: "en-GB", fr: "fr-FR", it: "it-IT", pt: "pt-PT", ca: "ca-ES", ru: "ru-RU",
+const REGION = { de: "de-DE", en: "en-GB", fr: "fr-FR", it: "it-IT", pt: "pt-PT", ca: "ca-ES", ro: "ro-RO", ru: "ru-RU",
   ja: "ja-JP", ko: "ko-KR", zh: "zh-CN", ar: "ar-SA", hi: "hi-IN", ta: "ta-IN", uk: "uk-UA", ur: "ur-PK", fa: "fa-IR", ku: "ku-TR", ckb: "ckb-IQ", dv: "dv-MV", am: "am-ET", ti: "ti-ER", gsw: "de-CH", wae: "de-CH", es: "es-ES" };
 // Los dialectos suizos los lee una voz alemana: del dialecto no hay.
 const VOZ_DE = { gsw: "de", wae: "de" };
