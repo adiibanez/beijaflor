@@ -1,6 +1,6 @@
 defmodule Beijaflor.I18n do
   @moduledoc """
-  Los textos de la página, en veintiséis idiomas, leídos de `priv/i18n/textos.json`
+  Los textos de la página, en veintisiete idiomas, leídos de `priv/i18n/textos.json`
   al compilar. Para añadir o corregir un texto se edita ese archivo.
   """
   @archivo Path.expand("../../priv/i18n/textos.json", __DIR__)
@@ -17,6 +17,7 @@ defmodule Beijaflor.I18n do
     {"ru", "Русский"},
     {"uk", "Українська"},
     {"pl", "Polski"},
+    {"mk", "Македонски"},
     {"ca", "Català"},
     {"ro", "Română"},
     {"ja", "日本語"},
@@ -50,7 +51,7 @@ defmodule Beijaflor.I18n do
      [
        {%{"es" => "Románicas", "en" => "Romance", "de" => "Romanisch"}, ~w(es ca pt fr it ro)},
        {%{"es" => "Germánicas", "en" => "Germanic", "de" => "Germanisch"}, ~w(en de gsw wae)},
-       {%{"es" => "Eslavas", "en" => "Slavic", "de" => "Slawisch"}, ~w(ru uk pl)},
+       {%{"es" => "Eslavas", "en" => "Slavic", "de" => "Slawisch"}, ~w(ru uk pl mk)},
        {%{"es" => "Indoarias", "en" => "Indo-Aryan", "de" => "Indoarisch"}, ~w(hi ur dv)},
        {%{"es" => "Iranias", "en" => "Iranian", "de" => "Iranisch"}, ~w(fa ku ckb)}
      ]},
@@ -79,6 +80,7 @@ defmodule Beijaflor.I18n do
     "ru" => "русский ruso russian russisch russkiy",
     "uk" => "українська ucraniano ukrainian ukrainisch ukrainska",
     "pl" => "polski polaco polish polnisch polen polska polonia",
+    "mk" => "македонски macedonio makedonski macedonian mazedonisch macédonien makedonija",
     "hi" => "हिन्दी hindi",
     "ta" => "தமிழ் tamil tamoul tamilisch tamilnadu sri lanka india",
     "ur" => "اردو urdu",
