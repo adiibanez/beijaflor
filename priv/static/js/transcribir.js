@@ -11,7 +11,7 @@
 // El idioma en que se le dice a Whisper que escuche: el de la página. Los dialectos suizos se
 // escuchan como alemán. Tigriña y dhivehi no los sabe: ahí no se ofrece.
 const IDIOMAS = {
-  es: "es", ca: "ca", de: "de", en: "en", fr: "fr", it: "it", pt: "pt", ru: "ru", uk: "uk", pl: "pl", ro: "ro",
+  es: "es", ca: "ca", de: "de", en: "en", fr: "fr", it: "it", pt: "pt", ru: "ru", uk: "uk", pl: "pl", mk: "mk", ro: "ro",
   ja: "ja", ko: "ko", zh: "zh", ar: "ar", hi: "hi", ta: "ta", ur: "ur", fa: "fa", am: "am", gsw: "de", wae: "de",
 };
 const HZ = 16000;
