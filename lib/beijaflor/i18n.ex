@@ -1,6 +1,6 @@
 defmodule Beijaflor.I18n do
   @moduledoc """
-  Los textos de la página, en veintisiete idiomas, leídos de `priv/i18n/textos.json`
+  Los textos de la página, en veintinueve idiomas, leídos de `priv/i18n/textos.json`
   al compilar. Para añadir o corregir un texto se edita ese archivo.
   """
   @archivo Path.expand("../../priv/i18n/textos.json", __DIR__)
@@ -28,6 +28,8 @@ defmodule Beijaflor.I18n do
     {"ta", "தமிழ்"},
     {"ur", "اردو"},
     {"fa", "فارسی"},
+    {"prs", "دری"},
+    {"ps", "پښتو"},
     {"ku", "Kurdî (Kurmancî)"},
     {"ckb", "کوردی (سۆرانی)"},
     {"dv", "ދިވެހި"},
@@ -41,7 +43,7 @@ defmodule Beijaflor.I18n do
   def idiomas, do: @idiomas
   def defecto, do: "es"
   def valido?(codigo), do: codigo in @codigos
-  def direccion(codigo) when codigo in ~w(ar ur dv fa ckb), do: "rtl"
+  def direccion(codigo) when codigo in ~w(ar ur dv fa ckb prs ps), do: "rtl"
   def direccion(_), do: "ltr"
 
   # El árbol de lenguas del selector: familia, rama e idiomas de la página en cada rama.
@@ -53,7 +55,7 @@ defmodule Beijaflor.I18n do
        {%{"es" => "Germánicas", "en" => "Germanic", "de" => "Germanisch"}, ~w(en de gsw wae)},
        {%{"es" => "Eslavas", "en" => "Slavic", "de" => "Slawisch"}, ~w(ru uk pl mk)},
        {%{"es" => "Indoarias", "en" => "Indo-Aryan", "de" => "Indoarisch"}, ~w(hi ur dv)},
-       {%{"es" => "Iranias", "en" => "Iranian", "de" => "Iranisch"}, ~w(fa ku ckb)}
+       {%{"es" => "Iranias", "en" => "Iranian", "de" => "Iranisch"}, ~w(fa prs ps ku ckb)}
      ]},
     {%{"es" => "Drávida", "en" => "Dravidian", "de" => "Dravidisch"}, [{nil, ~w(ta)}]},
     {%{"es" => "Afroasiática", "en" => "Afro-Asiatic", "de" => "Afroasiatisch"},
@@ -86,6 +88,8 @@ defmodule Beijaflor.I18n do
     "ur" => "اردو urdu",
     "ku" => "kurdî kurmancî kurmanji kurdo kurdish kurdisch kurde kurdistan bakur rojava",
     "ckb" => "کوردی سۆرانی kurdî soranî sorani kurdo kurdish kurdisch kurde kurdistan başûr rojhilat",
+    "prs" => "دری dari darí afgano afghan afghanisch afghanistan afganistán persa farsi",
+    "ps" => "پښتو pashto pastún paschtu paschto pashtu afgano afghan afghanisch afghanistan afganistán",
     "fa" => "فارسی farsi persa persian persisch persan parsi dari iran afganistán afghanistan",
     "dv" => "ދިވެހި dhivehi divehi maldivo maldivian maldives",
     "ar" => "العربية árabe arabic arabisch arabi",
