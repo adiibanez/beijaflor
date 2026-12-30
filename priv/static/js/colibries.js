@@ -182,6 +182,8 @@ class Colibri {
     this.bebe = null; // la flor de la que está bebiendo
     this.sed = 0; // hasta cuándo no le apetece otra
     this.goloso = true; // si las flores le llaman (el propio, siempre)
+    this.grande = 1; // cuánto crece (el fénix es mayor que el colibrí)
+    this.talla = 1;
   }
 
   // Ha brotado una flor a su lado: se arrima a beber.
@@ -342,7 +344,8 @@ class Colibri {
     const s = t / 1000 + this.fase, calma = (1 - rapidez) * (bebiendo ? 0.3 : 1);
     let sx = this.x + (Math.sin(s * 5.2) * 1.6 + Math.sin(s * 1.3) * 2.4) * calma - window.scrollX;
     let sy = this.y + (Math.sin(s * 10.4) * 1.1 + Math.cos(s * 1.7) * 2.6) * calma - window.scrollY;
-    let escala = this.fondo ? 0.58 : 1;
+    this.talla += (this.grande - this.talla) * Math.min(1, dt * 4);
+    let escala = (this.fondo ? 0.58 : 1) * this.talla;
     if (!this.propio && !this.adios) {
       // Quien está más arriba o más abajo de lo que ves se asoma por el borde.
       const alto = window.innerHeight;
@@ -639,8 +642,66 @@ function avisar(ya) {
   red.pushEvent("vuelo", anclar(raton.x, raton.y));
 }
 
+// ---------- el fénix ----------
+// En las páginas kurdas el colibrí propio llega un momento como pájaro de fuego: del gris de la
+// ceniza prende, vuela unos segundos con plumas de llama y ascuas, y vuelve a ser colibrí. Es un
+// saludo: el fuego de Newroz, y el ave que sale de la ceniza. Solo lo ve quien abre la página.
+const CON_FENIX = ["ku", "ckb"];
+const LLAMAS = `<g class="fenix-llamas" stroke="none">
+<defs>
+<linearGradient id="fenix-fuego" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".45" stop-color="#FF9A1F"/><stop offset="1" stop-color="#D4241A" stop-opacity=".85"/></linearGradient>
+<linearGradient id="fenix-fuego2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFD35A"/><stop offset=".55" stop-color="#FF7A1A"/><stop offset="1" stop-color="#E0301E" stop-opacity=".55"/></linearGradient>
+</defs>
+<path class="fenix-pluma p1" d="M94 27 C80 22 64 15 49 19 C40 21.5 35 28 36.5 35.5 C40 29.5 46 26.5 54 26.5 C68 26.5 82 31 94 29.5 Z"/>
+<path class="fenix-pluma p2" d="M94 28.5 C80 30 66 27 53 34 C45 38.5 41 46 44.5 52.5 C45.5 45.5 50.5 41.5 58.5 39.5 C70.5 36.5 84 36.5 94.5 30.5 Z"/>
+<path class="fenix-pluma p3" d="M95 29.5 C85 36 75 40.5 67.5 50 C63.5 55 63.5 61 67.5 65 C67.5 59 70.5 54 76.5 49 C84 42.5 91.5 38.5 96 31.5 Z"/>
+<path class="fenix-llama l1" d="M86 13 C81 6 87 -1 83 -9 C91 -3.5 93 4 90 10.5 C93 7.5 94 3.5 93 -0.5 C98 6.5 97 14 92 19 Z"/>
+<path class="fenix-llama l2" d="M96 12 C93 7 97 2.5 95 -3 C100.500 1 101.500 6.500 99.500 11 C101.500 9 102.200 6.500 101.800 4 C105 9 104 14.500 100 18 Z"/>
+<path class="fenix-llama l3" d="M78 20 C73 15.500 77 10 73 4.500 C80 8 82.500 13.500 81 18.500 C83 16.500 84 14 83.500 11.500 C87.500 16.500 86.500 22 82.500 25.500 Z"/>
+<path class="fenix-llama l4" d="M112 16.500 C110.300 12.500 113 9 111.300 5 C116 8 117 12.300 115.300 15.800 C117 14 117.800 11.800 117.500 9.800 C120 13 119.300 16.500 117 18.200 Z"/>
+</g>`;
+
+export function fenix(ave, dura = 7000) {
+  const el = ave && ave.el;
+  const lado = el && el.querySelector(".lado");
+  if (!lado || el.classList.contains("fenix")) return;
+  if (!lado.querySelector(".fenix-llamas")) lado.insertAdjacentHTML("afterbegin", LLAMAS);
+  el.classList.remove("fenix-fin");
+  el.classList.add("fenix");
+  ave.grande = 1.7;
+  // Las ascuas suben desde donde vuela y se apagan solas.
+  const ascuas = setInterval(() => {
+    if (el.hidden || document.hidden || document.querySelectorAll(".ascua").length > 40) return;
+    const r = el.getBoundingClientRect();
+    const a = document.createElement("i");
+    a.className = "ascua";
+    a.style.setProperty("--x", `${(r.left + azar(0.05, 0.95) * r.width).toFixed(1)}px`);
+    a.style.setProperty("--y", `${(r.top + azar(0.2, 0.9) * r.height).toFixed(1)}px`);
+    a.style.setProperty("--dx", `${azar(-34, 34).toFixed(1)}px`);
+    a.style.setProperty("--dy", `${azar(46, 120).toFixed(1)}px`);
+    a.style.setProperty("--dura", `${azar(0.9, 1.9).toFixed(2)}s`);
+    a.style.setProperty("--talla", `${azar(2.5, 5.5).toFixed(1)}px`);
+    a.addEventListener("animationend", () => a.remove());
+    document.body.appendChild(a);
+  }, 75);
+  setTimeout(() => {
+    clearInterval(ascuas);
+    el.classList.add("fenix-fin");
+    ave.grande = 1;
+    setTimeout(() => el.classList.remove("fenix", "fenix-fin"), 1300);
+  }, dura);
+}
+
+let fenixVisto = false;
+function saludoKurdo() {
+  if (fenixVisto || !mio || !CON_FENIX.includes(document.documentElement.lang)) return;
+  fenixVisto = true;
+  setTimeout(() => fenix(mio), 900); // primero entra volando, como siempre
+}
+
 function seguir() {
   if (!mio || !raton) return;
+  saludoKurdo();
   mio.flor(raton.x + window.scrollX, raton.y + window.scrollY, performance.now());
   arrancar();
   avisar(false);
