@@ -115,6 +115,62 @@ defmodule Beijaflor.I18n do
     end
   end
 
+  # Dónde se habla cada idioma, para el globo del selector: unos pocos sitios (latitud, longitud)
+  # y los países, dichos en español, inglés y alemán. No es un censo: es para que quien viene de
+  # allí encuentre su idioma mirando el mapa.
+  @lugares %{
+    "es" => {[{40.4, -3.7}, {19.4, -99.1}, {4.7, -74.1}, {-34.6, -58.4}],
+             %{"es" => "España, América Latina", "en" => "Spain, Latin America", "de" => "Spanien, Lateinamerika"}},
+    "en" => {[{51.5, -0.1}, {39.0, -98.0}, {-33.9, 151.2}],
+             %{"es" => "Reino Unido, EE. UU., Australia", "en" => "UK, USA, Australia", "de" => "Grossbritannien, USA, Australien"}},
+    "de" => {[{52.5, 13.4}, {48.2, 16.4}],
+             %{"es" => "Alemania, Austria, Suiza", "en" => "Germany, Austria, Switzerland", "de" => "Deutschland, Österreich, Schweiz"}},
+    "fr" => {[{48.9, 2.3}, {-4.3, 15.3}, {14.7, -17.4}],
+             %{"es" => "Francia, África occidental y central", "en" => "France, West and Central Africa", "de" => "Frankreich, West- und Zentralafrika"}},
+    "it" => {[{41.9, 12.5}], %{"es" => "Italia", "en" => "Italy", "de" => "Italien"}},
+    "pt" => {[{38.7, -9.1}, {-15.8, -47.9}, {-8.8, 13.2}],
+             %{"es" => "Portugal, Brasil, Angola", "en" => "Portugal, Brazil, Angola", "de" => "Portugal, Brasilien, Angola"}},
+    "ru" => {[{55.8, 37.6}, {55.0, 82.9}], %{"es" => "Rusia", "en" => "Russia", "de" => "Russland"}},
+    "uk" => {[{50.5, 30.5}], %{"es" => "Ucrania", "en" => "Ukraine", "de" => "Ukraine"}},
+    "pl" => {[{52.2, 21.0}], %{"es" => "Polonia", "en" => "Poland", "de" => "Polen"}},
+    "mk" => {[{42.0, 21.4}], %{"es" => "Macedonia del Norte", "en" => "North Macedonia", "de" => "Nordmazedonien"}},
+    "ca" => {[{41.4, 2.2}], %{"es" => "Cataluña, Valencia, Baleares", "en" => "Catalonia, Valencia, Balearic Islands", "de" => "Katalonien, Valencia, Balearen"}},
+    "ro" => {[{44.4, 26.1}, {47.0, 28.9}], %{"es" => "Rumanía, Moldavia", "en" => "Romania, Moldova", "de" => "Rumänien, Moldau"}},
+    "ja" => {[{35.7, 139.7}], %{"es" => "Japón", "en" => "Japan", "de" => "Japan"}},
+    "ko" => {[{37.6, 127.0}], %{"es" => "Corea", "en" => "Korea", "de" => "Korea"}},
+    "zh" => {[{39.9, 116.4}, {31.2, 121.5}], %{"es" => "China, Taiwán", "en" => "China, Taiwan", "de" => "China, Taiwan"}},
+    "ar" => {[{30.0, 31.2}, {24.7, 46.7}, {33.3, 44.4}, {34.0, -6.8}],
+             %{"es" => "De Marruecos a Irak", "en" => "From Morocco to Iraq", "de" => "Von Marokko bis Irak"}},
+    "hi" => {[{28.6, 77.2}], %{"es" => "India", "en" => "India", "de" => "Indien"}},
+    "ta" => {[{13.1, 80.3}, {9.7, 80.0}], %{"es" => "India (Tamil Nadu), Sri Lanka", "en" => "India (Tamil Nadu), Sri Lanka", "de" => "Indien (Tamil Nadu), Sri Lanka"}},
+    "ur" => {[{33.7, 73.1}, {24.9, 67.0}], %{"es" => "Pakistán", "en" => "Pakistan", "de" => "Pakistan"}},
+    "fa" => {[{35.7, 51.4}], %{"es" => "Irán", "en" => "Iran", "de" => "Iran"}},
+    "prs" => {[{34.5, 69.2}, {34.3, 62.2}], %{"es" => "Afganistán", "en" => "Afghanistan", "de" => "Afghanistan"}},
+    "ps" => {[{31.6, 65.7}, {34.0, 71.5}], %{"es" => "Afganistán, Pakistán", "en" => "Afghanistan, Pakistan", "de" => "Afghanistan, Pakistan"}},
+    "ku" => {[{37.9, 40.2}, {37.05, 41.2}, {36.9, 43.0}],
+             %{"es" => "Kurdistán: Turquía, Siria, norte de Irak", "en" => "Kurdistan: Turkey, Syria, northern Iraq", "de" => "Kurdistan: Türkei, Syrien, Nordirak"}},
+    "ckb" => {[{35.56, 45.43}, {36.19, 44.01}, {35.3, 47.0}],
+              %{"es" => "Kurdistán: Irak (Slemani, Hewlêr, Halabja), Irán", "en" => "Kurdistan: Iraq (Slemani, Hewlêr, Halabja), Iran", "de" => "Kurdistan: Irak (Slemani, Hewlêr, Halabdscha), Iran"}},
+    "dv" => {[{4.2, 73.5}], %{"es" => "Maldivas", "en" => "Maldives", "de" => "Malediven"}},
+    "am" => {[{9.0, 38.75}], %{"es" => "Etiopía", "en" => "Ethiopia", "de" => "Äthiopien"}},
+    "ti" => {[{15.3, 38.9}, {13.5, 39.5}], %{"es" => "Eritrea, Etiopía (Tigray)", "en" => "Eritrea, Ethiopia (Tigray)", "de" => "Eritrea, Äthiopien (Tigray)"}},
+    "gsw" => {[{47.05, 8.3}], %{"es" => "Suiza (Lucerna)", "en" => "Switzerland (Lucerne)", "de" => "Schweiz (Luzern)"}},
+    "wae" => {[{46.4, 7.8}], %{"es" => "Suiza (Lötschental, Valais)", "en" => "Switzerland (Lötschental, Valais)", "de" => "Schweiz (Lötschental, Wallis)"}}
+  }
+
+  @doc "Dónde se habla un idioma, para el globo: «lat,lon;lat,lon»."
+  def lugar(codigo) do
+    {sitios, _} = Map.get(@lugares, codigo, {[], %{}})
+    Enum.map_join(sitios, ";", fn {lat, lon} -> "#{lat},#{lon}" end)
+  end
+
+  @doc "Los países donde se habla, dichos en el idioma de la página si se puede (si no, en inglés)."
+  def pais(codigo, lang) do
+    {_, paises} = Map.get(@lugares, codigo, {[], %{}})
+    en = if lang in ~w(gsw wae), do: "de", else: lang
+    paises[en] || paises["en"] || ""
+  end
+
   @doc "Palabras por las que se encuentra un idioma en el buscador del selector."
   def busca(codigo), do: Map.get(@busca, codigo, "") <> " " <> codigo
 

@@ -50,6 +50,8 @@ if (lenguas) {
     // En el móvil la hoja tapa la página: mientras está abierta, la página de debajo no se mueve.
     document.documentElement.classList.toggle("lenguas-abierta", lenguas.open);
     if (lenguas.open) { busca.value = ""; filtrar(); if (window.matchMedia("(hover: hover)").matches) busca.focus(); }
+    // El globo (dónde se habla cada idioma) se carga la primera vez que se abre.
+    if (lenguas.open) import("./globo.js").then((m) => m.abrir(lenguas)).catch(() => {});
   });
   lenguas.querySelector(".lenguas-cerrar").addEventListener("click", () => { lenguas.open = false; });
   document.addEventListener("keydown", (e) => {
