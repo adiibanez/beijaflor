@@ -1,6 +1,6 @@
 defmodule Beijaflor.I18n do
   @moduledoc """
-  Los textos de la página, en veintinueve idiomas, leídos de `priv/i18n/textos.json`
+  Los textos de la página, en treinta idiomas, leídos de `priv/i18n/textos.json`
   al compilar. Para añadir o corregir un texto se edita ese archivo.
   """
   @archivo Path.expand("../../priv/i18n/textos.json", __DIR__)
@@ -35,6 +35,7 @@ defmodule Beijaflor.I18n do
     {"dv", "ދިވެހި"},
     {"am", "አማርኛ"},
     {"ti", "ትግርኛ"},
+    {"tw", "Twi (Asante)"},
     {"gsw", "Lozärndütsch"},
     {"wae", "Wallisertitsch (Lötschental)"}
   ]
@@ -58,6 +59,7 @@ defmodule Beijaflor.I18n do
        {%{"es" => "Iranias", "en" => "Iranian", "de" => "Iranisch"}, ~w(fa prs ps ku ckb)}
      ]},
     {%{"es" => "Drávida", "en" => "Dravidian", "de" => "Dravidisch"}, [{nil, ~w(ta)}]},
+    {%{"es" => "Nigerocongoleña", "en" => "Niger–Congo", "de" => "Niger-Kongo"}, [{nil, ~w(tw)}]},
     {%{"es" => "Afroasiática", "en" => "Afro-Asiatic", "de" => "Afroasiatisch"},
      [{%{"es" => "Semíticas", "en" => "Semitic", "de" => "Semitisch"}, ~w(ar am ti)}]},
     {%{"es" => "Sinotibetana", "en" => "Sino-Tibetan", "de" => "Sinotibetisch"},
@@ -93,6 +95,7 @@ defmodule Beijaflor.I18n do
     "fa" => "فارسی farsi persa persian persisch persan parsi dari iran afganistán afghanistan",
     "dv" => "ދިވެހި dhivehi divehi maldivo maldivian maldives",
     "ar" => "العربية árabe arabic arabisch arabi",
+    "tw" => "twi asante ashanti akan fante ghana gana kumasi accra ak",
     "am" => "አማርኛ amárico amharic amharisch etiopía ethiopia",
     "ti" => "ትግርኛ tigriña tigrinya eritrea eritreo",
     "zh" => "中文 chino chinese chinesisch mandarín zhongwen",
@@ -152,6 +155,7 @@ defmodule Beijaflor.I18n do
     "ckb" => {[{35.56, 45.43}, {36.19, 44.01}, {35.3, 47.0}],
               %{"es" => "Kurdistán: Irak (Slemani, Hewlêr, Halabja), Irán", "en" => "Kurdistan: Iraq (Slemani, Hewlêr, Halabja), Iran", "de" => "Kurdistan: Irak (Slemani, Hewlêr, Halabdscha), Iran"}},
     "dv" => {[{4.2, 73.5}], %{"es" => "Maldivas", "en" => "Maldives", "de" => "Malediven"}},
+    "tw" => {[{6.69, -1.62}, {5.6, -0.19}], %{"es" => "Ghana", "en" => "Ghana", "de" => "Ghana"}},
     "am" => {[{9.0, 38.75}], %{"es" => "Etiopía", "en" => "Ethiopia", "de" => "Äthiopien"}},
     "ti" => {[{15.3, 38.9}, {13.5, 39.5}], %{"es" => "Eritrea, Etiopía (Tigray)", "en" => "Eritrea, Ethiopia (Tigray)", "de" => "Eritrea, Äthiopien (Tigray)"}},
     "gsw" => {[{47.05, 8.3}], %{"es" => "Suiza (Lucerna)", "en" => "Switzerland (Lucerne)", "de" => "Schweiz (Luzern)"}},

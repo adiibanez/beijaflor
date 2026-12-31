@@ -227,6 +227,19 @@ a.idioma:hover{color:var(--tinta);background:var(--papel-tostado)}
 @keyframes fenix-ondea{from{transform:rotate(-5deg) scaleX(.95)}to{transform:rotate(6deg) scaleX(1.06)}}
 @keyframes fenix-arde{from{transform:scale(.9,.82) skewX(-5deg)}to{transform:scale(1.06,1.18) skewX(6deg)}}
 @keyframes ascua-sube{from{opacity:1;transform:translate(var(--x),var(--y)) scale(1)}to{opacity:0;transform:translate(calc(var(--x) + var(--dx)),calc(var(--y) - var(--dy))) scale(.3)}}
+/* La batata de la página de Ghana (priv/static/js/colibries.js): el colibrí carga una batata cocida
+   que humea y pesa demasiado. Aletea más deprisa; la batata se balancea; el vapor sube. */
+.batata-carga{opacity:0;transition:opacity .5s}
+.pajaro.batata svg{overflow:visible}
+.pajaro.batata .batata-carga{opacity:1}
+.pajaro.batata .ala-mini{animation-duration:.05s}
+.batata-cuerpo{transform-box:fill-box;transform-origin:50% -60%;animation:batata-pendulo .62s ease-in-out infinite alternate}
+.batata-vapor{opacity:0;animation:batata-vapor 1.6s ease-out infinite}
+.batata-vapor.v2{animation-delay:-.55s}
+.batata-vapor.v3{animation-delay:-1.1s}
+.pajaro.batata.batata-fin .batata-carga{opacity:0;transform:translateY(60px) rotate(25deg);transition:opacity .9s ease-in,transform .9s ease-in}
+@keyframes batata-pendulo{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes batata-vapor{0%{opacity:0;transform:translateY(4px)}30%{opacity:.6}100%{opacity:0;transform:translateY(-9px)}}
 @media (prefers-reduced-motion: reduce){.pajaro{display:none !important}}
 @media (prefers-reduced-motion: reduce){.ascua{display:none !important}}
 /* Escribir a Adrián (WhatsApp, Telegram, Instagram) mientras Beija Flor no puede escuchar. */

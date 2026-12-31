@@ -184,6 +184,8 @@ class Colibri {
     this.goloso = true; // si las flores le llaman (el propio, siempre)
     this.grande = 1; // cuánto crece (el fénix es mayor que el colibrí)
     this.talla = 1;
+    this.peso = 0; // la carga que lleva (la batata): lo hunde y lo hace bregar
+    this.hundido = 0;
   }
 
   // Ha brotado una flor a su lado: se arrima a beber.
@@ -355,6 +357,13 @@ class Colibri {
     }
     this.el.classList.toggle("al-reves", this.mira < 0);
     this.el.classList.toggle("veloz", v > 450);
+    // Con carga vuela más bajo, se hunde a ratos y remonta a tirones.
+    this.hundido += (this.peso - this.hundido) * Math.min(1, dt * 3);
+    if (this.hundido > 0.01) {
+      const s = t / 1000;
+      sy += this.hundido * (9 + 8 * Math.sin(s * 2.3) + 2.5 * Math.sin(s * 19));
+      sx += this.hundido * 1.5 * Math.sin(s * 23);
+    }
     this.el.style.transform =
       `translate(${(sx - 34).toFixed(1)}px, ${(sy - 20).toFixed(1)}px) ` +
       `rotate(${(this.inclina * this.mira).toFixed(1)}deg) scale(${escala})`;
@@ -692,6 +701,49 @@ export function fenix(ave, dura = 7000) {
   }, dura);
 }
 
+// ---------- la batata ----------
+// En la página de Ghana (twi) el colibrí propio llega cargando una batata gorda, recién cocida,
+// que humea y pesa mucho más que él. Es fuerte: aletea como un loco, se hunde y remonta, y no
+// la suelta. Al cabo de un rato la deja y sigue como siempre.
+const CON_BATATA = ["tw"];
+const BATATA = `<g class="batata-carga" stroke="#2A2440" stroke-linecap="round" stroke-linejoin="round">
+<path d="M100.500 26 L98.500 42 M106 26.500 L106.500 42" fill="none" stroke-width="1.2"/>
+<g transform="translate(0 8)">
+<g class="batata-cuerpo">
+<path d="M80 44 C79.500 36 90 33 103 33.500 C116 34 127 36.500 129 42 C131 48 124 54 110 55.500 C95 57 80.500 53 80 44 Z" fill="#B4532A" stroke-width="1.4"/>
+<path d="M93 37.500 C99 35.500 111 36 118 39 C113 43.500 100 44 93 37.500 Z" fill="#F59A23" stroke-width="1"/>
+<path d="M86 46 l3.500 1 M103 50.500 l4.500 -.5 M118 47.500 l3.500 1 M95 51 l2 .8" fill="none" stroke-width="1" opacity=".55"/>
+</g>
+<path class="batata-vapor v1" d="M82 35 C79 31 85 28.500 82 24.500 C80 21.500 84 19.500 83 16.500" fill="none" stroke-width="1.3"/>
+<path class="batata-vapor v2" d="M126 34 C123 30.500 129 28 126 24 C124 21 128 19.500 127 17" fill="none" stroke-width="1.3"/>
+<path class="batata-vapor v3" d="M75 40 C72 36.500 77 34 74.500 30.500 C73 28 76 26.500 75.500 24" fill="none" stroke-width="1.1"/>
+</g>
+</g>`;
+
+export function batata(ave, dura = 16000) {
+  const el = ave && ave.el;
+  const lado = el && el.querySelector(".lado");
+  if (!lado || el.classList.contains("batata")) return;
+  if (!lado.querySelector(".batata-carga")) lado.insertAdjacentHTML("beforeend", BATATA);
+  el.classList.remove("batata-fin");
+  el.classList.add("batata");
+  ave.peso = 1;
+  ave.grande = 1.3;
+  setTimeout(() => {
+    el.classList.add("batata-fin"); // la deja: cae, y él sube de golpe
+    ave.peso = 0;
+    ave.grande = 1;
+    setTimeout(() => el.classList.remove("batata", "batata-fin"), 1100);
+  }, dura);
+}
+
+let batataVista = false;
+function saludoDeGhana() {
+  if (batataVista || !mio || !CON_BATATA.includes(document.documentElement.lang)) return;
+  batataVista = true;
+  setTimeout(() => batata(mio), 500);
+}
+
 let fenixVisto = false;
 function saludoKurdo() {
   if (fenixVisto || !mio || !CON_FENIX.includes(document.documentElement.lang)) return;
@@ -702,6 +754,7 @@ function saludoKurdo() {
 function seguir() {
   if (!mio || !raton) return;
   saludoKurdo();
+  saludoDeGhana();
   mio.flor(raton.x + window.scrollX, raton.y + window.scrollY, performance.now());
   arrancar();
   avisar(false);
