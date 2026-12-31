@@ -954,4 +954,13 @@ defmodule BeijaflorWeb.WebTest do
     ru = Enum.find_index(codigos, &(&1 == "ru"))
     assert Enum.at(codigos, ru + 1) == "uk"
   end
+
+  test "cada idioma tiene su sitio en el globo y sus países" do
+    for {codigo, _} <- Beijaflor.I18n.idiomas() do
+      assert Beijaflor.I18n.lugar(codigo) =~ ~r/^-?\d+(\.\d+)?,-?\d+(\.\d+)?(;|$)/, codigo
+      assert Beijaflor.I18n.pais(codigo, "de") != "", codigo
+      assert Beijaflor.I18n.pais(codigo, "ta") == Beijaflor.I18n.pais(codigo, "en"), codigo
+    end
+  end
+
 end

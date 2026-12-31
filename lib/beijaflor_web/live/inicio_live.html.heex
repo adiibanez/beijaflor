@@ -90,6 +90,8 @@
                   lang={codigo}
                   href={"/?lang=" <> codigo}
                   data-busca={Beijaflor.I18n.busca(codigo)}
+                  data-lugar={Beijaflor.I18n.lugar(codigo)}
+                  data-pais={Beijaflor.I18n.pais(codigo, @lang)}
                   aria-current={if codigo == @lang, do: "true"}
                 >{nombre}</a>
               </div>
